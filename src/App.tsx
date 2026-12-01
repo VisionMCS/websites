@@ -1,6 +1,6 @@
 import { site, page } from "./content";
 import { Header } from "./components/Header";
-import { Footer } from "./components/Footer";
+import { Contact } from "./sections/Contact";
 import registry from "./pages/registry.json";
 import { components } from "./pages/components";
 export function App() {
@@ -12,11 +12,14 @@ export function App() {
       <a className="skip-link" href="#main">
         {site.ui.skip}
       </a>
+      <div id="scroll-progress" aria-hidden="true">
+        <div className="bar" />
+      </div>
       <Header />
       <main id="main">
         <Page />
+        <Contact />
       </main>
-      <Footer />
     </div>
   );
 }

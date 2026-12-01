@@ -6,55 +6,24 @@
     "title": "meta.title"
   },
   {
-    "id": "services",
-    "path": "services/",
-    "component": "ServicesPage",
-    "title": "services.pageTitle",
-    "description": "services.pageDescription"
+    "id": "collections",
+    "path": "collections/",
+    "component": "CollectionsPage",
+    "title": "collections.pageTitle"
   },
   {
-    "id": "service",
-    "path": "services/{id}/",
-    "component": "ServicePage",
-    "collection": "services.items",
-    "title": "title",
-    "description": "summary"
-  },
-  {
-    "id": "industries",
-    "path": "industries/",
-    "component": "IndustriesPage",
-    "title": "industries.pageTitle",
-    "description": "industries.pageDescription"
-  },
-  {
-    "id": "industry",
-    "path": "industries/{id}/",
-    "component": "IndustryPage",
-    "collection": "industries.items",
+    "id": "collection",
+    "path": "collections/{id}/",
+    "component": "CollectionPage",
+    "collection": "collections.items",
     "title": "name",
     "description": "summary"
   },
   {
-    "id": "cases",
-    "path": "case-studies/",
-    "component": "CasesPage",
-    "title": "cases.pageTitle",
-    "description": "cases.pageDescription"
-  },
-  {
-    "id": "case",
-    "path": "case-studies/{id}/",
-    "component": "CasePage",
-    "collection": "cases.items",
-    "title": "name",
-    "description": "summary"
-  },
-  {
-    "id": "contact",
-    "path": "contact/",
-    "component": "ContactPage",
-    "title": "contact.title",
-    "description": "contact.description"
+    "id": "story",
+    "path": "story/",
+    "component": "StoryPage",
+    "title": "story.title",
+    "description": "story.description"
   }
 ]

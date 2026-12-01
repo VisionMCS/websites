@@ -69,12 +69,12 @@ test("invalid language config and unsafe output paths fail before writes", () =>
   ])
     assert.throws(() => outputFile("/tmp/site-output", path));
   assert.ok(
-    outputFile("/tmp/site-output", "projects/example/").endsWith(
-      "/site-output/projects/example/index.html",
+    outputFile("/tmp/site-output", "collections/example/").endsWith(
+      "/site-output/collections/example/index.html",
     ),
   );
 });
-test("single language, record additions and new pages derive from configuration", () => {
+test("single language, collection additions and new pages derive from configuration", () => {
   const single = {
     defaultLocale: config.defaultLocale,
     locales: config.locales.filter(
@@ -84,15 +84,10 @@ test("single language, record additions and new pages derive from configuration"
   validateConfig(single);
   assert.equal(routePath(single, single.defaultLocale), "");
   const modified = structuredClone(content);
-  modified.services.items.push({
-    ...modified.services.items[0],
-    id: "new-service",
-    title: "New service",
-  });
-  modified.cases.items.push({
-    ...modified.cases.items[0],
-    id: "new-case",
-    name: "New case",
+  modified.collections.items.push({
+    ...modified.collections.items[0],
+    id: "new-collection",
+    name: "New collection",
   });
   modified.nav.reverse();
   const definitions = [
@@ -101,28 +96,18 @@ test("single language, record additions and new pages derive from configuration"
       id: "about",
       path: "about/",
       component: "AboutPage",
-      title: "contact.title",
-      description: "contact.description",
+      title: "story.title",
     },
   ];
   const pages = expandPages(modified, definitions);
-  assert.ok(pages.some((page) => page.id === "new-service"));
-  assert.ok(pages.some((page) => page.id === "new-case"));
+  assert.ok(pages.some((page) => page.id === "new-collection"));
   assert.ok(pages.some((page) => page.page === "about"));
   assert.equal(
-    pages.find((page) => page.page === "services").title,
-    `${content.services.pageTitle} | ${content.meta.title}`,
-  );
-  assert.equal(
-    pages.find((page) => page.page === "contact").description,
-    content.contact.description,
+    pages.find((page) => page.page === "collections").title,
+    `${content.collections.pageTitle} | ${content.meta.title}`,
   );
   assert.equal(
     routePath(single, single.defaultLocale, "about", "", definitions),
     "about/",
-  );
-  assert.equal(
-    routePath(single, single.defaultLocale, "case", "new-case", definitions),
-    "case-studies/new-case/",
   );
 });

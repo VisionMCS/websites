@@ -1,28 +1,24 @@
 import { Hero } from "../sections/Hero";
-import { Capabilities } from "../sections/Capabilities";
-import { Services } from "../sections/Services";
-import { Industries } from "../sections/Industries";
-import { Process } from "../sections/Process";
-import { Quality } from "../sections/Quality";
-import { Cases } from "../sections/Cases";
-import { Insights } from "../sections/Insights";
-import { Faq } from "../sections/Faq";
-import { QuoteCta } from "../sections/QuoteCta";
+import { Marquee } from "../sections/Marquee";
+import { Reborn } from "../sections/Reborn";
+import { Heritage } from "../sections/Heritage";
+import { Archive } from "../sections/Archive";
+import { Stats } from "../sections/Stats";
+import { Collections } from "../sections/Collections";
+import { Story } from "../sections/Story";
 
-/** Home page: capability, services, industries, process, quality, cases, resources. */
 export function HomePage() {
   return (
     <>
       <Hero />
-      <Capabilities />
-      <Services />
-      <Industries />
-      <Process />
-      <Quality />
-      <Cases />
-      <Insights />
-      <Faq />
-      <QuoteCta />
+      <Marquee />
+      <Reborn />
+      <Heritage />
+      <Archive />
+      <Marquee alt />
+      <Stats />
+      <Collections />
+      <Story />
     </>
   );
 }

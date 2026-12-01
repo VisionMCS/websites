@@ -1,159 +1,98 @@
 [
   {
-    "file": "public/images/architecture.jpg",
-    "author": "Joel Filipe",
-    "source": "https://unsplash.com/photos/PFIeJh17SZo",
-    "license": "Unsplash License",
-    "licenseUrl": "https://unsplash.com/license"
+    "file": "public/images/hero.jpg",
+    "kind": "generated",
+    "author": "Built-in image generation API (this session)",
+    "source": "generated://image-api/hero-desert-ridge",
+    "license": "AI-generated demonstration artwork; no third-party license",
+    "prompt": "Ultra-wide cinematic photograph, moody grade, deep charcoal shadows, bone-white highlights, scarlet red accents, 35mm grain; rugged modern boxy electric off-road pickup in matte olive-green, three-quarter rear view, desert plateau ridge at dusk, glowing scarlet light bar, storm sky"
   },
   {
-    "file": "public/images/facade.jpg",
-    "author": "Joel Filipe",
-    "source": "https://unsplash.com/photos/DHSwX-GNG5g",
-    "license": "Unsplash License",
-    "licenseUrl": "https://unsplash.com/license"
+    "file": "public/images/reborn.jpg",
+    "kind": "generated",
+    "author": "Built-in image generation API (this session)",
+    "source": "generated://image-api/reborn-desert-wash",
+    "license": "AI-generated demonstration artwork; no third-party license",
+    "prompt": "Head-on low angle, boxy electric off-road SUV in graphite grey charging through shallow desert wash, rooster tail of dust, headlight beams cutting haze, sun flare silhouette"
   },
   {
-    "file": "public/images/glass.jpg",
-    "author": "Joel Filipe",
-    "source": "https://unsplash.com/photos/Y2lnILwr3nY",
-    "license": "Unsplash License",
-    "licenseUrl": "https://unsplash.com/license"
+    "file": "public/images/traveler.jpg",
+    "kind": "generated",
+    "author": "Built-in image generation API (this session)",
+    "source": "generated://image-api/traveler-studio",
+    "license": "AI-generated demonstration artwork; no third-party license",
+    "prompt": "Vertical studio portrait of a rugged modern boxy electric adventure pickup in matte sand-tan, dark charcoal seamless, scarlet rim light, floating dust, front skid plate, all-terrain tires"
   },
   {
-    "file": "public/images/hero-factory.jpg",
-    "author": "Matthew Henry",
-    "source": "https://www.shopify.com/stock-photos/photos/an-aerial-shot-of-a-factory-complex",
-    "license": "Burst Photo License (free for commercial and noncommercial use; attribution not required)",
-    "licenseUrl": "https://www.shopify.com/stock-photos/licenses/shopify-some-rights-reserved",
-    "note": "Photograph downloaded from the Burst photo page listed in source and resized for web delivery. Not a real customer project."
+    "file": "public/images/terra.jpg",
+    "kind": "generated",
+    "author": "Built-in image generation API (this session)",
+    "source": "generated://image-api/terra-studio",
+    "license": "AI-generated demonstration artwork; no third-party license",
+    "prompt": "Vertical studio portrait of a compact modern boxy electric off-road SUV in deep forest green, rear three-quarter, red accent tailgate light strip, roof rack with recovery boards"
   },
   {
-    "file": "public/images/capabilities.jpg",
-    "author": "Matthew Henry",
-    "source": "https://www.shopify.com/stock-photos/photos/an-industrial-complex-underneath-a-grey-sky",
-    "license": "Burst Photo License (free for commercial and noncommercial use; attribution not required)",
-    "licenseUrl": "https://www.shopify.com/stock-photos/licenses/shopify-some-rights-reserved",
-    "note": "Photograph downloaded from the Burst photo page listed in source and resized for web delivery. Not a real customer project."
+    "file": "public/images/heritage.jpg",
+    "kind": "generated",
+    "author": "Built-in image generation API (this session)",
+    "source": "generated://image-api/heritage-1961-farm",
+    "license": "AI-generated demonstration artwork; no third-party license",
+    "prompt": "Archival 1960s photograph look, faded Kodachrome, boxy two-tone beige-and-white vintage off-road utility vehicle beside a weathered barn on an American family farm, two farmers in work jeans"
   },
   {
-    "file": "public/images/quality.jpg",
-    "author": "Matthew Henry",
-    "source": "https://www.shopify.com/stock-photos/photos/jewelers-measuring-tools-on-workbench",
-    "license": "Burst Photo License (free for commercial and noncommercial use; attribution not required)",
-    "licenseUrl": "https://www.shopify.com/stock-photos/licenses/shopify-some-rights-reserved",
-    "note": "Photograph downloaded from the Burst photo page listed in source and resized for web delivery. Not a real customer project."
+    "file": "public/images/story.jpg",
+    "kind": "generated",
+    "author": "Built-in image generation API (this session)",
+    "source": "generated://image-api/story-grassland-convoy",
+    "license": "AI-generated demonstration artwork; no third-party license",
+    "prompt": "Vertical cinematic shot, two rugged boxy electric off-road vehicles driving single file through golden grassland under a bruised storm sky, dust trail to the horizon, backlight rim"
   },
   {
-    "file": "public/images/service-cnc-machining.jpg",
-    "author": "Shopify Partners",
-    "source": "https://www.shopify.com/stock-photos/photos/circles-in-metal",
-    "license": "Burst Photo License (free for commercial and noncommercial use; attribution not required)",
-    "licenseUrl": "https://www.shopify.com/stock-photos/licenses/shopify-some-rights-reserved",
-    "note": "Photograph downloaded from the Burst photo page listed in source and resized for web delivery. Not a real customer project."
+    "file": "public/images/icon-01.jpg",
+    "kind": "generated",
+    "author": "Built-in image generation API (this session)",
+    "source": "generated://image-api/archive-farm-crossing",
+    "license": "AI-generated demonstration artwork; no third-party license",
+    "prompt": "Vintage archival look, boxy vintage off-road utility vehicle pulling a small trailer through a flooded farm crossing at golden hour, soybean fields"
   },
   {
-    "file": "public/images/service-injection-molding.jpg",
-    "author": "Gabriela Juri",
-    "source": "https://www.shopify.com/stock-photos/photos/plastic-building-blocks-with-parts-scattered-around",
-    "license": "Burst Photo License (free for commercial and noncommercial use; attribution not required)",
-    "licenseUrl": "https://www.shopify.com/stock-photos/licenses/shopify-some-rights-reserved",
-    "note": "Photograph downloaded from the Burst photo page listed in source and resized for web delivery. Not a real customer project."
+    "file": "public/images/icon-02.jpg",
+    "kind": "generated",
+    "author": "Built-in image generation API (this session)",
+    "source": "generated://image-api/archive-dune-crest",
+    "license": "AI-generated demonstration artwork; no third-party license",
+    "prompt": "Vintage archival look, boxy two-tone vintage off-road vehicle cresting a vast sand dune with two hitchhiking campers aboard, huge 1970s sky"
   },
   {
-    "file": "public/images/service-3d-printing.jpg",
-    "author": "Matthew Henry",
-    "source": "https://www.shopify.com/stock-photos/photos/colorful-toy-gears",
-    "license": "Burst Photo License (free for commercial and noncommercial use; attribution not required)",
-    "licenseUrl": "https://www.shopify.com/stock-photos/licenses/shopify-some-rights-reserved",
-    "note": "Photograph downloaded from the Burst photo page listed in source and resized for web delivery. Not a real customer project."
+    "file": "public/images/icon-03.jpg",
+    "kind": "generated",
+    "author": "Built-in image generation API (this session)",
+    "source": "generated://image-api/archive-forest-trail",
+    "license": "AI-generated demonstration artwork; no third-party license",
+    "prompt": "Vintage archival look, boxy vintage off-road vehicle on a narrow forest dirt trail between tall pines, dog leaning out of the rear window"
   },
   {
-    "file": "public/images/service-sheet-metal.jpg",
-    "author": "Sergei Akulich",
-    "source": "https://www.shopify.com/stock-photos/photos/sheet-metal-waves",
-    "license": "Burst Photo License (free for commercial and noncommercial use; attribution not required)",
-    "licenseUrl": "https://www.shopify.com/stock-photos/licenses/shopify-some-rights-reserved",
-    "note": "Photograph downloaded from the Burst photo page listed in source and resized for web delivery. Not a real customer project."
+    "file": "public/images/icon-04.jpg",
+    "kind": "generated",
+    "author": "Built-in image generation API (this session)",
+    "source": "generated://image-api/archive-river-ford",
+    "license": "AI-generated demonstration artwork; no third-party license",
+    "prompt": "Vintage archival look, boxy vintage off-road vehicle fording a shallow mountain river, kid pointing ahead from the passenger window, snow-dusted peaks"
   },
   {
-    "file": "public/images/industry-aerospace.jpg",
-    "author": "Samantha Hurley",
-    "source": "https://www.shopify.com/stock-photos/photos/cessna-aircraft-on-tarmac",
-    "license": "Burst Photo License (free for commercial and noncommercial use; attribution not required)",
-    "licenseUrl": "https://www.shopify.com/stock-photos/licenses/shopify-some-rights-reserved",
-    "note": "Photograph downloaded from the Burst photo page listed in source and resized for web delivery. Not a real customer project."
+    "file": "public/images/icon-05.jpg",
+    "kind": "generated",
+    "author": "Built-in image generation API (this session)",
+    "source": "generated://image-api/archive-night-camp",
+    "license": "AI-generated demonstration artwork; no third-party license",
+    "prompt": "Vintage archival look, boxy vintage off-road vehicle parked on a high desert plain at night beside a campfire, brilliant star field, long-exposure film look"
   },
   {
-    "file": "public/images/industry-medical.jpg",
-    "author": "Matthew Henry",
-    "source": "https://www.shopify.com/stock-photos/photos/metal-dental-tools",
-    "license": "Burst Photo License (free for commercial and noncommercial use; attribution not required)",
-    "licenseUrl": "https://www.shopify.com/stock-photos/licenses/shopify-some-rights-reserved",
-    "note": "Photograph downloaded from the Burst photo page listed in source and resized for web delivery. Not a real customer project."
-  },
-  {
-    "file": "public/images/industry-automotive.jpg",
-    "author": "Matthew Henry",
-    "source": "https://www.shopify.com/stock-photos/photos/chrome-engine-close-up",
-    "license": "Burst Photo License (free for commercial and noncommercial use; attribution not required)",
-    "licenseUrl": "https://www.shopify.com/stock-photos/licenses/shopify-some-rights-reserved",
-    "note": "Photograph downloaded from the Burst photo page listed in source and resized for web delivery. Not a real customer project."
-  },
-  {
-    "file": "public/images/industry-robotics.jpg",
-    "author": "Sarah Pflug",
-    "source": "https://www.shopify.com/stock-photos/photos/robot-components",
-    "license": "Burst Photo License (free for commercial and noncommercial use; attribution not required)",
-    "licenseUrl": "https://www.shopify.com/stock-photos/licenses/shopify-some-rights-reserved",
-    "note": "Photograph downloaded from the Burst photo page listed in source and resized for web delivery. Not a real customer project."
-  },
-  {
-    "file": "public/images/industry-electronics.jpg",
-    "author": "Jeswin Thomas",
-    "source": "https://www.shopify.com/stock-photos/photos/adjusting-wires-on-a-circuit-board",
-    "license": "Burst Photo License (free for commercial and noncommercial use; attribution not required)",
-    "licenseUrl": "https://www.shopify.com/stock-photos/licenses/shopify-some-rights-reserved",
-    "note": "Photograph downloaded from the Burst photo page listed in source and resized for web delivery. Not a real customer project."
-  },
-  {
-    "file": "public/images/industry-industrial.jpg",
-    "author": "Thom Bradley",
-    "source": "https://www.shopify.com/stock-photos/photos/industrial-building-on-stilts-over-lake",
-    "license": "Burst Photo License (free for commercial and noncommercial use; attribution not required)",
-    "licenseUrl": "https://www.shopify.com/stock-photos/licenses/shopify-some-rights-reserved",
-    "note": "Photograph downloaded from the Burst photo page listed in source and resized for web delivery. Not a real customer project."
-  },
-  {
-    "file": "public/images/case-aerospace-bracket.jpg",
-    "author": "Brodie",
-    "source": "https://www.shopify.com/stock-photos/photos/drone-in-flight",
-    "license": "Burst Photo License (free for commercial and noncommercial use; attribution not required)",
-    "licenseUrl": "https://www.shopify.com/stock-photos/licenses/shopify-some-rights-reserved",
-    "note": "Photograph downloaded from the Burst photo page listed in source and resized for web delivery. Not a real customer project."
-  },
-  {
-    "file": "public/images/case-medical-housing.jpg",
-    "author": "Shopify Partners",
-    "source": "https://www.shopify.com/stock-photos/photos/scientist-in-lab-with-microscope",
-    "license": "Burst Photo License (free for commercial and noncommercial use; attribution not required)",
-    "licenseUrl": "https://www.shopify.com/stock-photos/licenses/shopify-some-rights-reserved",
-    "note": "Photograph downloaded from the Burst photo page listed in source and resized for web delivery. Not a real customer project."
-  },
-  {
-    "file": "public/images/case-robotics-joint.jpg",
-    "author": "Sarah Pflug",
-    "source": "https://www.shopify.com/stock-photos/photos/pieces-needed-for-building-a-robot",
-    "license": "Burst Photo License (free for commercial and noncommercial use; attribution not required)",
-    "licenseUrl": "https://www.shopify.com/stock-photos/licenses/shopify-some-rights-reserved",
-    "note": "Photograph downloaded from the Burst photo page listed in source and resized for web delivery. Not a real customer project."
-  },
-  {
-    "file": "public/favicon.svg",
-    "author": "Created for this template",
-    "source": "This project",
-    "license": "MIT (same as project code)",
-    "licenseUrl": null,
-    "note": "Original brand mark drawn for the fictional demonstration brand."
+    "file": "public/images/icon-06.jpg",
+    "kind": "generated",
+    "author": "Built-in image generation API (this session)",
+    "source": "generated://image-api/archive-mud-fender",
+    "license": "AI-generated demonstration artwork; no third-party license",
+    "prompt": "Vintage archival close-up, weathered vintage off-road vehicle front fender and round headlight splattered with trail mud, wooden fence, winter pasture"
   }
 ]

@@ -46,10 +46,10 @@ try {
   const content = await readJson(contentPath);
   content.brand.name = "Authoring fixture";
   content.nav.reverse();
-  content.services.items.push({
-    ...content.services.items[0],
-    id: "added-service",
-    title: "Added service",
+  content.collections.items.push({
+    ...content.collections.items[0],
+    id: "added-collection",
+    name: "Added collection",
   });
   await writeJson(contentPath, content);
   await writeJson("src/content/business.json", { email: "hello@example.com" });
@@ -58,14 +58,13 @@ try {
     id: "about",
     path: "about/",
     component: "AboutPage",
-    title: "contact.title",
-    description: "contact.description",
+    title: "story.title",
   });
   await writeJson("src/pages/registry.json", registry);
   await writeFile(
     join(fixture, "src/pages/AboutPage.tsx"),
     `import { site } from '../content';
-export function AboutPage() { return <section><h1>{site.contact.title}</h1><p>{site.contact.description}</p></section>; }
+export function AboutPage() { return <section><h1>{site.story.title}</h1><p>{site.story.description}</p></section>; }
 `,
   );
   const componentsPath = join(fixture, "src/pages/components.ts");
@@ -84,11 +83,11 @@ export function AboutPage() { return <section><h1>{site.contact.title}</h1><p>{s
   const homepage = await readFile(join(fixture, "dist/index.html"), "utf8");
   assert.ok(homepage.includes("mailto:hello@example.com"));
   const collection = await readFile(
-    join(fixture, "dist/services/index.html"),
+    join(fixture, "dist/collections/index.html"),
     "utf8",
   );
   assert.ok(collection.includes("Authoring fixture"));
-  assert.ok(collection.includes(`<h1>${content.services.pageTitle}</h1>`));
+  assert.ok(collection.includes(`<h1>${content.collections.pageTitle}</h1>`));
   assert.ok(
     (await readFile(join(fixture, "dist/about/index.html"), "utf8")).includes(
       "<h1>",
@@ -97,13 +96,13 @@ export function AboutPage() { return <section><h1>{site.contact.title}</h1><p>{s
   assert.ok(
     (
       await readFile(
-        join(fixture, "dist/services/added-service/index.html"),
+        join(fixture, "dist/collections/added-collection/index.html"),
         "utf8",
       )
-    ).includes("Added service"),
+    ).includes("Added collection"),
   );
   console.log(
-    "PASS: single-language build, removed translation, configured email, reordered navigation, replaced brand, added project and registered page.",
+    "PASS: single-language build, removed translation, configured email, reordered navigation, replaced brand, added collection and registered page.",
   );
 } finally {
   await rm(fixture, { recursive: true, force: true });
