@@ -1,6 +1,6 @@
-# Scout Motors Recreation / Scout Motors 复刻（动效品牌研究）
+# OVERRAND — 动效品牌概念研究 (Motion Brand Concept Study)
 
-An independent motion-first design study of the Scout Motors announcement site, built on the brand template with React, TypeScript and Vite. See `WEBSITE.md` for site-specific requirements.
+An independent, motion-first brand concept study for the fictional electric off-road marque “OVERRAND”, built on the brand template with React, TypeScript and Vite. All names, models, figures and imagery are original demonstration content, not affiliated with any real manufacturer. See `WEBSITE.md` for site-specific requirements.
 使用 React、TypeScript 和 Vite 构建的独立生活方式品牌展示模板；每个分支一个模板，本分支为 `templates/brand`。
 
 ## Commands / 命令
@@ -49,7 +49,7 @@ ASSET-CREDITS.json     Asset provenance / 素材来源
 Start with src/content/locales/*.json, then adjust components. Keep localized meta titles/descriptions and public/favicon.svg aligned with the brand.
 先修改 src/content/locales/*.json，再按需调整组件；同步各语言 meta 标题与描述以及 public/favicon.svg。
 
-business.email in src/content/business.json defaults to null. A real email enables the mail link; there is no simulated form, payment or successful submission. Photographs are AI-generated demonstration artwork recorded in ASSET-CREDITS.json; the site is a design study, not an official or commercial Scout Motors property.
+business.email in src/content/business.json defaults to null. A real email enables the mail link; there is no simulated form, payment or successful submission. Photographs are AI-generated demonstration artwork recorded in ASSET-CREDITS.json; OVERRAND is a fictional brand for a design study, not a real or commercial product.
 src/content/business.json 中的 business.email 默认为 null，配置真实邮箱后启用邮件链接；没有模拟表单、支付或提交成功。照片用于表达视觉方向，不代表真实 AUREL 商品或工坊记录；演示系列已标记。
 
 Code uses MIT; images have separate licenses recorded in ASSET-CREDITS.json. See DESIGN.md for design references.

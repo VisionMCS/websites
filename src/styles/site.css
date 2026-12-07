@@ -59,6 +59,10 @@ body::after {
   border: 1px solid #f2efe455;
   border-radius: 50%;
   pointer-events: none;
+  /* Plain outline ring, transparent fill: it floats over copy without ever
+     masking or recolouring the text beneath it.
+     纯描边空心环：浮在文字上不遮挡、不变色。 */
+  background: transparent;
   z-index: 110;
   transition:
     width 0.28s,
@@ -82,7 +86,7 @@ body::after {
   height: 76px;
   margin: -38px 0 0 -38px;
   border-color: var(--color-accent);
-  background: #e6332914;
+  background: transparent;
 }
 @media (pointer: coarse) {
   .cursor-dot {
@@ -190,8 +194,26 @@ body::after {
   letter-spacing: 0.16em;
   text-transform: uppercase;
 }
-.navigation a:hover {
-  color: var(--color-accent);
+.navigation a {
+  position: relative;
+}
+/* Keep nav text white on hover; signal interactivity with an underline, not
+   a colour change. 导航悬停保持白字，用下划线而非变色提示可点击。 */
+.navigation a:not(.nav-contact)::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 100%;
+  bottom: -4px;
+  height: 1px;
+  background: var(--color-ink);
+  transition: right 0.28s ease;
+}
+.navigation a:not(.nav-contact):hover {
+  color: var(--color-ink);
+}
+.navigation a:not(.nav-contact):hover::after {
+  right: 0;
 }
 .nav-contact {
   display: flex;
@@ -199,7 +221,7 @@ body::after {
   align-items: center;
   border: 1px solid var(--color-accent);
   padding: 11px 16px;
-  color: var(--color-accent);
+  color: var(--color-ink);
 }
 .nav-contact:hover {
   background: var(--color-accent);
@@ -946,6 +968,13 @@ body::after {
   padding-block: 12px;
   font-size: 13px;
   color: var(--color-muted);
+}
+/* Primary button text stays white even while the accent fill brightens.
+   主按钮文字在 hover 高亮时仍锁定白色。 */
+.button.primary,
+.button.primary:hover,
+.button.primary:focus-visible {
+  color: #fff;
 }
 .contact-action > p {
   font-size: 10px;

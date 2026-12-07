@@ -1,9 +1,9 @@
 {
   "brand": {
-    "name": "SCOUT",
-    "english": "MOTORS · RECREATION STUDY",
-    "descriptor": "Born from an American legend, retooled for a new era.",
-    "copyright": "Scout Motors Recreation · Design Study"
+    "name": "OVERRAND",
+    "english": "MOTORS · CONCEPT STUDY",
+    "descriptor": "A fictional marque for a motion-first design study.",
+    "copyright": "OVERRAND · Concept Design Study"
   },
   "nav": [
     {
@@ -24,72 +24,72 @@
     }
   ],
   "hero": {
-    "eyebrow": "AMERICAN BUILT — EST 2022",
-    "title": ["SCOUTS", "ALWAYS", "COME BACK"],
-    "description": "The new Scout Traveler and Terra models are here. Born from an American legend, retooled for a new era. Ready, willing and capable for the road ahead. Or far off it.",
+    "eyebrow": "A DESIGN CONCEPT — ALL-ELECTRIC",
+    "title": ["GO FAR", "ALWAYS", "COME HOME"],
+    "description": "Meet the OVERRAND Wayfarer and Basalt — a concept lineup built for the long way round. Ready, willing and capable for the road ahead. Or far off it.",
     "primary": "Be one of the pioneers",
     "secondary": "Explore the lineup",
     "image": "images/hero.jpg",
     "imageAlt": "A rugged boxy electric off-road truck on a desert ridge at dusk, dust drifting across its bodywork",
-    "caption": "TRAVELER · TERRA — 2027 TARGET",
-    "note": "ENTRY MODELS EXPECTED UNDER $60,000¹",
-    "badges": ["AMERICAN BUILT", "EST 2022"]
+    "caption": "WAYFARER · BASALT — CONCEPT LINEUP",
+    "note": "FIGURES SHOWN ARE ILLUSTRATIVE¹",
+    "badges": ["CONCEPT STUDY", "ALL-ELECTRIC"]
   },
   "marquee": [
     "BE ONE OF THE PIONEERS",
-    "BORN FROM AN AMERICAN LEGEND",
-    "RETIRED? NEVER. REBORN.",
+    "BUILT FOR THE LONG WAY ROUND",
+    "DUST IS A BADGE OF HONOR",
     "READY. WILLING. CAPABLE.",
     "FOR THE ROAD AHEAD. OR FAR OFF IT",
-    "SCOUTS ALWAYS COME BACK"
+    "GO FAR. ALWAYS COME HOME"
   ],
   "manifesto": {
-    "eyebrow": "1980 — 2027",
-    "title": "An off-road icon reborn.",
-    "description": "The spirit of the original, retooled and ready for a classic American comeback. The one that united work with play. The one that made “sport utility” a household term. The one to combine a farm tool with a family hauler — and from which all others have followed since.",
+    "eyebrow": "1948 — 2026",
+    "title": "A stubborn idea, rewired.",
+    "description": "A vehicle that refused to choose between work and wonder. That hauled the family by day and the gear by night. That treated the dirt as a destination, not a detour. OVERRAND is an invented marque built around that single, stubborn idea.",
     "image": "images/reborn.jpg",
     "imageAlt": "A boxy electric off-road SUV driving head-on through a desert wash, dust frozen mid-air",
-    "note": "THE ONETHATSTARTEDITALL"
+    "note": "THEONEBUILTTOGOBACK"
   },
   "heritage": {
-    "eyebrow": "THE ONE THAT STARTED IT ALL",
+    "eyebrow": "THE IDEA THAT STARTED IT ALL",
     "title": "Before “sport utility,” there was just one idea: go anywhere.",
-    "description": "Before 1961, International Harvester built tools that helped build, feed, and defend America. Then they shifted gears, producing sport utility vehicles that soon found a place in American driveways. The grit that defined the first generation of tractors and tools for the field translated seamlessly into a new era. That same ruggedness still drives Scout Motors today.",
-    "year": "1961",
+    "description": "Long before the badge, a small high-desert workshop bolted truck bodies onto farm-running chassis and sold them to anyone who needed to get out and get back. The machines were ugly, unkillable and quietly beloved. That same go-anywhere grit is the seed of the fictional marque you are looking at now.",
+    "year": "1971",
     "image": "images/heritage.jpg",
-    "imageAlt": "Archival photograph of a boxy two-tone off-road utility vehicle beside a weathered barn on a 1960s family farm",
+    "imageAlt": "Archival-style photograph of a boxy two-tone off-road utility vehicle beside a weathered barn on a family farm",
     "timeline": [
       {
-        "year": "1902",
+        "year": "1948",
         "title": "Tools first",
-        "text": "Harvester roots: machines built to work America’s fields before the word “utility” ever meant anything else."
+        "text": "A one-room workshop builds its first field-runner: a stripped, go-anywhere chassis made to work the land before “utility” was ever a marketing word."
       },
       {
-        "year": "1961",
+        "year": "1971",
         "title": "The original",
         "text": "A compact 4×4 that could plow a field by dawn and haul a family to the lake by dusk. Work and play, finally in one vehicle."
       },
       {
-        "year": "1980",
+        "year": "1989",
         "title": "The last of the line",
-        "text": "Production ends — but the legend only gets louder. A cult of owners keeps the icon alive for half a century."
+        "text": "The workshop falls quiet — but its owners never did. A small, devoted following keeps the idea alive for a generation."
       },
       {
-        "year": "2022",
-        "title": "Scout is founded",
-        "text": "An American automaker is reborn with one mandate: bring the icon back, electric and unrepentant."
+        "year": "2021",
+        "title": "The marque is imagined",
+        "text": "OVERRAND is conceived as a design study with one brief: bring that stubborn spirit back, electric and unrepentant."
       },
       {
-        "year": "2027",
+        "year": "2026",
         "title": "The comeback",
-        "text": "Traveler and Terra enter production. The spirit of the original, retooled for a new era.¹"
+        "text": "Wayfarer and Basalt are drawn up as concept models. The spirit of the original, retooled for a new era.¹"
       }
     ]
   },
   "gallery": {
     "eyebrow": "ARCHIVE",
-    "title": "An icon from day one.",
-    "description": "Six decades of the same stubborn idea: leave the road, keep the family, come home.",
+    "title": "An idea from day one.",
+    "description": "Decades of the same stubborn notion: leave the road, keep the family, come home.",
     "items": [
       {
         "index": "01",
@@ -130,26 +130,26 @@
     ]
   },
   "stats": {
-    "eyebrow": "THE COMEBACK, BY THE NUMBERS",
-    "title": "One legend. Two models. Zero detours.",
+    "eyebrow": "THE CONCEPT, BY THE NUMBERS",
+    "title": "One idea. Two models. Zero detours.",
     "items": [
       {
-        "value": "60000",
-        "prefix": "UNDER $",
-        "suffix": "",
-        "label": "Expected entry-model pricing¹"
-      },
-      {
-        "value": "2027",
+        "value": "500",
         "prefix": "",
-        "suffix": "",
-        "label": "Initial production target¹"
+        "suffix": " KM",
+        "label": "Target range on a charge¹"
       },
       {
-        "value": "66",
+        "value": "12",
+        "prefix": "",
+        "suffix": " S",
+        "label": "Illustrative 0–100, fully loaded¹"
+      },
+      {
+        "value": "78",
         "prefix": "",
         "suffix": " YEARS",
-        "label": "Since the icon first rolled out"
+        "label": "Since the first workshop idea"
       }
     ]
   },
@@ -157,61 +157,61 @@
     "eyebrow": "THE LINEUP",
     "title": "Two ways home.¹",
     "pageTitle": "The Lineup",
-    "intro": "Traveler and Terra — the first two chapters of the comeback, each born from the same blueprint: capability without compromise.",
+    "intro": "Wayfarer and Basalt — the first two chapters of this concept marque, each drawn from the same blueprint: capability without compromise.",
     "allLabel": "All",
     "items": [
       {
-        "id": "traveler",
-        "name": "Scout Traveler",
+        "id": "wayfarer",
+        "name": "OVERRAND Wayfarer",
         "category": "SPORT UTILITY PICKUP",
         "summary": "The bigger story. A three-row sport utility pickup built for the long haul — and the longer detour.",
         "image": "images/traveler.jpg",
         "imageAlt": "Studio portrait of a matte sand-tan boxy electric adventure pickup with scarlet rim light",
-        "detail": "Traveler carries the full family, the full kit and the full attitude of the original — with an all-electric drivetrain tuned for road, trail and everything in between. It is the one that started it all, grown up and never softened.",
+        "detail": "Wayfarer carries the full family, the full kit and the full attitude of the idea it grew from — with an all-electric drivetrain tuned for road, trail and everything in between. It is the big one, grown up and never softened.",
         "highlights": [
           "Three-row sport utility pickup",
-          "All-electric, American built",
+          "All-electric concept design",
           "Ready for the road ahead. Or far off it",
-          "Entry models expected under $60,000¹"
+          "Specs shown are illustrative¹"
         ]
       },
       {
-        "id": "terra",
-        "name": "Scout Terra",
+        "id": "basalt",
+        "name": "OVERRAND Basalt",
         "category": "SPORT UTILITY VEHICLE",
-        "summary": "The compact legend. Two rows, one mission: get out there and get back by dark.",
+        "summary": "The compact one. Two rows, a single mission: get out there and get back by dark.",
         "image": "images/terra.jpg",
         "imageAlt": "Studio portrait of a deep forest-green compact boxy electric off-road SUV from the rear three-quarter",
-        "detail": "Terra is the icon distilled — smaller, scrappier, just as stubborn. The roof racks the kayaks, the bedhead takes the dogs, the trail takes care of the rest. Born from an American legend, retooled for a new era.",
+        "detail": "Basalt is the idea distilled — smaller, scrappier, just as stubborn. The roof racks the kayaks, the bedhead takes the dogs, the trail takes care of the rest. A concept, built to be believed.",
         "highlights": [
           "Two-row sport utility vehicle",
-          "All-electric, American built",
+          "All-electric concept design",
           "The original footprint, reimagined",
-          "Entry models expected under $60,000¹"
+          "Specs shown are illustrative¹"
         ]
       }
     ]
   },
   "story": {
     "eyebrow": "THE LONG WAY BACK",
-    "title": "The spirit of the original, retooled.",
-    "description": "An off-road icon doesn’t retire. It waits. It gets passed down. It gets named in the same breath as the first road trip anyone in the family ever took.",
+    "title": "An idea worth rewiring.",
+    "description": "A go-anywhere vehicle doesn’t really retire. It waits. It gets passed down. It gets named in the same breath as the first road trip anyone in the family ever took.",
     "image": "images/story.jpg",
     "imageAlt": "Two boxy electric off-road vehicles driving through golden grassland under a storm sky",
     "link": "Read the full story",
     "paragraphs": [
-      "The original off-road icon united work with play. It made “sport utility” a household term. It combined a farm tool with a family hauler, and from it all others have followed since.",
-      "The grit that defined the first generation of tractors and tools for the field translated seamlessly into a new era. That same ruggedness still drives the name today.",
-      "Now the legend is being retooled for a new era — electric, American-built and ready, willing and capable for the road ahead. Or far off it."
+      "The idea that started it all refused to choose between work and play. It put a farm tool and a family hauler in the same body, and everyone since has been chasing it.",
+      "That stubborn, unkillable simplicity is what this design study is built around — retooled for a new era, electric and opinionated.",
+      "OVERRAND isn’t a real automaker. It’s a fictional marque invented to explore motion, type and tone — and it still tries to say something true about going far and coming home."
     ],
     "values": [
       {
-        "title": "Born from an American legend",
-        "description": "Not a reboot for the sake of it. The name earned its dust the hard way, and the comeback answers to that record."
+        "title": "Built to go back",
+        "description": "Not a reboot for the sake of it. The whole concept answers to one rule: get out there, and get yourself home."
       },
       {
         "title": "Work and play, one vehicle",
-        "description": "Farm tool on Monday, family hauler on Saturday. The original recipe, retooled for a new era."
+        "description": "Field runner on Monday, family hauler on Saturday. The same idea, retooled for a new era."
       },
       {
         "title": "Ready. Willing. Capable.",
@@ -223,30 +223,30 @@
     "title": "Straight answers, no detours.",
     "items": [
       {
-        "question": "When does production start?",
-        "answer": "Initial production is targeted for 2027, subject to change.¹ The first pioneers get in line before the trucks hit the road."
+        "question": "Is OVERRAND a real car company?",
+        "answer": "No. OVERRAND is an invented marque created for a motion-first design study. The vehicles, figures and imagery are fictional and made for demonstration."
       },
       {
-        "question": "What will it cost?",
-        "answer": "Entry-model pricing is expected to start under $60,000.¹ Final configurations and numbers will come from the manufacturer."
+        "question": "Are the numbers real?",
+        "answer": "They are illustrative concept targets, not specifications from a manufacturer. Nothing here should be read as pricing, range or availability."
       },
       {
-        "question": "What are Traveler and Terra?",
-        "answer": "The two models that lead the comeback — a larger three-row sport utility pickup and a compact two-row sport utility vehicle, both all-electric and American built."
+        "question": "What are Wayfarer and Basalt?",
+        "answer": "The two concept models of this study — a larger three-row sport utility pickup and a compact two-row sport utility vehicle, both imagined as all-electric."
       },
       {
-        "question": "Is this the official Scout Motors website?",
-        "answer": "No. This is an independent design recreation built for demonstration purposes, imitating the look, copy themes and motion of the published Scout Motors announcement site. It is not affiliated with, endorsed by or operated by Scout Motors."
+        "question": "Was this based on a real site?",
+        "answer": "It borrows the visual language of rugged EV launches in general, but every word, name and image here is original to this study. It is not affiliated with, endorsed by or modeled on any specific manufacturer."
       }
     ]
   },
   "contact": {
     "eyebrow": "BE ONE OF THE PIONEERS",
     "title": "The pioneers get there first.",
-    "description": "Be one of the first to hear when the lineup opens. The original will wait — but not for long.",
+    "description": "Be one of the first to hear when the concept lineup grows. It will keep going — one road at a time.",
     "emailLabel": "Contact us",
-    "placeholder": "Contact email is not configured for this design study",
-    "note": "Independent design recreation for demonstration only. Not an official Scout Motors product, dealer or announcement. Pricing and production figures are as published on the reference site and subject to change. Photography is AI-generated demonstration artwork."
+    "placeholder": "Contact email is not configured for this concept study",
+    "note": "OVERRAND is a fictional brand created for an independent design study. It is not a real product, company or announcement. All figures are illustrative concept targets. Photography is AI-generated demonstration artwork."
   },
   "ui": {
     "menu": "Menu",
@@ -263,12 +263,12 @@
     "allCollections": "All vehicles",
     "backCollections": "Back to the lineup",
     "notFound": "Vehicle not found",
-    "collectionIntro": "The comeback",
+    "collectionIntro": "The concept lineup",
     "scroll": "Scroll",
-    "claim": "¹ As published on the referenced announcement site. Demonstration content only."
+    "claim": "¹ Illustrative concept figures for a fictional design study. Not real specifications."
   },
   "meta": {
-    "title": "Scouts Always Come Back — Design Study",
-    "description": "An independent motion-first design recreation of the Scout Motors announcement site: Traveler, Terra and the original off-road icon reborn. Demonstration only."
+    "title": "OVERRAND — A Motion Design Concept Study",
+    "description": "OVERRAND is a fictional electric off-road marque created for a motion-first design study. Wayfarer and Basalt are concept models; all names, figures and imagery are original demonstration content."
   }
 }

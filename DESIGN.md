@@ -1,9 +1,11 @@
 # Design / 设计
 
-Reference: the published Scout Motors announcement site (scoutmotors.com),
-studied for layout, kinetic typography and scroll choreography. This is an
-independent recreation for demonstration; no affiliation or endorsement.
-参考 Scout Motors 官方发布页的版式、动能字体与滚动编排；独立复刻演示，无隶属关系。
+Design language: a rugged all-electric off-road launch aesthetic — studied
+generally for layout, kinetic typography and scroll choreography across EV
+brand sites. OVERRAND itself is a fictional marque invented for this motion
+study; no content, name or asset is copied from or affiliated with any real
+manufacturer.
+设计语言：硬派纯电越野发布类站点的通用版式、动能字体与滚动编排。OVERRAND 为本研究虚构的品牌；所有内容与素材均为原创，与任何真实厂商无复制或隶属关系。
 
 - Near-black bone-and-scarlet palette (#0c0d0b / #f2efe4 / #e63329), Archivo
   condensed display type (variable width axis), JetBrains Mono labels.

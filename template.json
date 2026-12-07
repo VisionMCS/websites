@@ -3,12 +3,12 @@
   "id": "brand",
   "category": "brand",
   "name": {
-    "en-US": "Scout Motors Recreation · Motion brand study",
-    "zh-CN": "Scout Motors 复刻 · 动效品牌研究"
+    "en-US": "OVERRAND · Motion brand concept study",
+    "zh-CN": "OVERRAND · 动效品牌概念研究"
   },
   "description": {
-    "en-US": "A motion-first design recreation of the Scout Motors announcement site: kinetic hero type, pinned horizontal archive, heritage timeline and the Traveler/Terra lineup. Independent study, not official.",
-    "zh-CN": "以动效优先复刻 Scout Motors 发布站版：动能首屏大字、横向钉住档案、传承时间线与 Traveler/Terra 车系。独立设计研究，非官方。"
+    "en-US": "A motion-first brand concept study for OVERRAND, a fictional all-electric off-road marque: kinetic hero type, pinned horizontal archive, heritage timeline and the Wayfarer/Basalt concept lineup. Original demonstration content.",
+    "zh-CN": "为虚构的纯电越野品牌 OVERRAND 打造的动效优先概念研究：动能首屏大字、横向钉住档案、传承时间线与 Wayfarer/Basalt 概念车系。全部为原创演示内容。"
   },
   "repository": "https://github.com/InYourWork/websites",
   "branch": "templates/brand",
