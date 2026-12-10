@@ -4,7 +4,7 @@ import { isSmall } from "../data/gallery";
 
 export interface GalleryConfig {
   onState: (s: { mode?: string; focusedGi?: number | null }) => void;
-  onOpenPrint: (gi: number, rect: { left: number; top: number; width: number; height: number }) => void;
+  onOpenPrint: (gi: number, rect: { left: number; top: number; width: number; height: number }, pi: number) => void;
   onEscape: () => void;
   isInteractive: () => boolean;
   onShowPill: (x: number, y: number) => void;
@@ -60,7 +60,7 @@ export function useGallery(cfg: GalleryConfig) {
       if (gi == null) { if (engine.mode === "focus") engine.stepBack(); return; }
       if (engine.mode === "walk") { engine.focusOn(gi); return; }
       if (engine.mode === "focus" && engine.focused) {
-        if (gi === engine.focused.gi) cbs.current.onOpenPrint(gi, engine.projectRect(gi));
+        if (gi === engine.focused.gi) cbs.current.onOpenPrint(gi, engine.projectRect(gi), engine.groups[gi].pi);
         else engine.focusOn(gi);
       }
     };

@@ -41,11 +41,21 @@ src/
     react.tsx                    #   CommerceProvider + useCommerce() hook (cart/checkout)
     providers/local.ts           #   built-in catalog demo (default)
     providers/shopify.ts         #   Shopify Storefront API adapter (opt-in)
-  components/ Nav Gui GalleryCanvas ProductPage BagDrawer ListView PrintTile WishlistPanel
+  components/ Nav Gui GalleryCanvas ProductPage PrintTile
+  pages/  GalleryPage ShopPage PrintDetailPage CartPage WishlistPage  # one route per page
   styles/ tokens.css global.css
 public/favicon.svg  .env.example
 tests/ catalog.test.mjs structure.test.mjs commerce.test.mjs
 ```
+
+## Multi-page routing / 多页面路由
+
+Split into real pages, each with its own URL, browser back/forward and shareable
+link (`react-router`, **HashRouter** so deep links survive a static host with no
+server rewrite): `/` gallery · `/shop` list (+`?q=`) · `/print/:id` detail ·
+`/cart` bag+checkout · `/wishlist` saved. The persistent top nav lives in
+`App.tsx`, shared by every page; the WebGL engine mounts only on `/`.
+按页面拆分，各有独立 URL、可前进后退、可分享（react-router + HashRouter，静态托管刷新不 404）。
 
 ## Commerce SDK / 电商 SDK
 

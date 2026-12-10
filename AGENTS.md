@@ -19,8 +19,8 @@ Read `README.md`, `DESIGN.md` and `template.json` before editing.
   目录、选项与贴图裁切数学放在 `src/data`（JSON 数据 + 带类型的 `gallery.ts`）。
 - The three.js ring-corridor scene lives in `src/three/engine.ts` as a framework-agnostic class.
   three.js 弧形画廊场景封装在 `src/three/engine.ts`，为框架无关的类。
-- React owns the DOM overlay and state in `src/App.tsx` and `src/components`; raw input wiring lives in `src/hooks/useGallery.ts`.
-  React 在 `src/App.tsx` 与 `src/components` 管理 DOM 叠层与状态；原始输入在 `src/hooks/useGallery.ts` 绑定。
+- React owns the DOM overlay and state in `src/App.tsx` (router shell + persistent `Nav`) and `src/pages` (one route per page: Gallery / Shop / PrintDetail / Cart / Wishlist); raw input wiring lives in `src/hooks/useGallery.ts` and the WebGL engine mounts only on the `/` route.
+  React 在 `src/App.tsx`（路由外壳 + 持久导航）与 `src/pages`（每路由一页）管理状态；原始输入在 `src/hooks/useGallery.ts`，WebGL 引擎仅在 `/` 路由挂载。
 - Shared pure logic lives in `src/utils` (`crop.ts`).
   纯逻辑共享放 `src/utils`（`crop.ts`）。
 - All e-commerce behaviour (catalog, cart, checkout) lives behind the swappable SDK in `src/commerce/`. UI reads buying state only through the `useCommerce()` hook; components must never import a concrete provider (`LocalCommerceProvider` / `ShopifyCommerceProvider`) directly — they go through `createCommerceProvider()`.

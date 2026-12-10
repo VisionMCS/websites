@@ -20,6 +20,7 @@ export interface Dict {
   wishAdded: string;
   hintWalk1: string; hintWalk2: string; hintFocus1: string; hintFocus2: string;
   kicker: string; headline: string; enter: string; pill: string;
+  gallery: string; list: string; backToGallery: string; continueShopping: string; viewFullList: string;
   paper: string; size: string; signature: string; frame: string;
   paperV: string[]; signatureV: string[]; frameV: string[];
   addToBag: string; viewRoom: string; tax: string; of: string;
@@ -40,6 +41,7 @@ export const DICT: Record<Lang, Dict> = {
     hintWalk1: "Scroll or drag to walk round", hintWalk2: "Click a painting to look closer",
     hintFocus1: "Click the painting to open it", hintFocus2: "Esc or click away to step back",
     kicker: "YOU ARE WALKING PAST", headline: "HAUNTED HALL", enter: "ENTER THE COLLECTION →", pill: "OPEN THE PRINT",
+    gallery: "GALLERY", list: "LIST", backToGallery: "← Back to the hall", continueShopping: "Continue shopping", viewFullList: "VIEW FULL LIST →",
     paper: "Paper", size: "Size", signature: "Signature", frame: "Frame",
     paperV: ["Art Paper", "Fine Art Paper", "Recycled Paper"],
     signatureV: ["Unsigned", "Signed and Numbered"],
@@ -65,6 +67,7 @@ export const DICT: Record<Lang, Dict> = {
     hintWalk1: "滚动或拖拽以走动", hintWalk2: "点击画作查看细节",
     hintFocus1: "点击画作打开它", hintFocus2: "按 Esc 或点击别处返回",
     kicker: "你正走过", headline: "闹鬼大厅", enter: "进入完整系列 →", pill: "打开这幅画",
+    gallery: "画廊", list: "列表", backToGallery: "← 返回大厅", continueShopping: "继续逛", viewFullList: "查看全部系列 →",
     paper: "纸张", size: "尺寸", signature: "签名", frame: "装裱",
     paperV: ["艺术纸", "美术纸", "再生纸"],
     signatureV: ["无签名", "签名并编号"],
@@ -90,6 +93,7 @@ export const DICT: Record<Lang, Dict> = {
     hintWalk1: "스크롤 또는 드래그로 이동", hintWalk2: "그림을 클릭해 자세히 보기",
     hintFocus1: "그림을 클릭해 열기", hintFocus2: "Esc 또는 바깥 클릭으로 물러나기",
     kicker: "지금 지나가는 중", headline: "고스트 홀", enter: "컬렉션 입장 →", pill: "프린트 열기",
+    gallery: "갤러리", list: "목록", backToGallery: "← 홀로 돌아가기", continueShopping: "쇼핑 계속", viewFullList: "전체 컬렉션 보기 →",
     paper: "용지", size: "크기", signature: "서명", frame: "액자",
     paperV: ["아트 페이퍼", "파인 아트 페이퍼", "리사이클드 페이퍼"],
     signatureV: ["무서명", "서명 및 넘버링"],

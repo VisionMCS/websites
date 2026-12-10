@@ -7,21 +7,24 @@
     "zh-CN": "Lanterns · 3D 烛光画廊回廊"
   },
   "description": {
-    "en-US": "A first-person three.js WebGL ring-corridor art gallery: scroll/drag to walk, click a print to focus and open a Shopify-like product page, bag drawer and flat list. Original demonstration content.",
-    "zh-CN": "第一人称 three.js WebGL 环形回廊画廊：滚动/拖拽走动，点击画作聚焦并打开类电商商品页、购物袋抽屉与平铺列表。原创演示内容。"
+    "en-US": "A first-person three.js WebGL ring-corridor art gallery with multi-page routing: scroll/drag to walk, click a print to open a real /print/:id product page, plus /shop, /cart and /wishlist pages with Shopify-like checkout. Original demonstration content.",
+    "zh-CN": "第一人称 three.js WebGL 环形回廊画廊 + 多页面路由：滚动/拖拽走动，点击画作进入独立 /print/:id 商品页，另有 /shop、/cart、/wishlist 页面与类电商结账。原创演示内容。"
   },
   "stack": "react-vite",
   "contentEntry": "src/data/catalog.json",
   "styleEntry": "src/styles/tokens.css",
   "outputDirectory": "dist",
   "rendering": "client-rendered",
-  "pages": { "home": "/" },
+  "pages": { "home": "/", "shop": "/shop", "print": "/print/:id", "cart": "/cart", "wishlist": "/wishlist" },
   "features": [
     "webgl-ring-corridor",
     "click-to-focus",
     "product-detail",
-    "bag-drawer",
-    "flat-list",
+    "cart-page",
+    "shop-list-page",
+    "wishlist-page",
+    "multi-page-routing",
+    "hash-router-static-safe",
     "sheet-crop",
     "reduced-motion",
     "commerce-sdk",

@@ -47,8 +47,9 @@ test("all source modules and assets are present", async () => {
     "src/styles/tokens.css", "src/styles/global.css",
     "src/components/Nav.tsx", "src/components/Gui.tsx",
     "src/components/GalleryCanvas.tsx", "src/components/ProductPage.tsx",
-    "src/components/BagDrawer.tsx", "src/components/ListView.tsx",
-    "src/components/PrintTile.tsx", "src/components/WishlistPanel.tsx",
+    "src/components/PrintTile.tsx",
+    "src/pages/GalleryPage.tsx", "src/pages/ShopPage.tsx",
+    "src/pages/PrintDetailPage.tsx", "src/pages/CartPage.tsx", "src/pages/WishlistPage.tsx",
     "src/commerce/types.ts", "src/commerce/provider.ts", "src/commerce/client.ts",
     "src/commerce/config.ts", "src/commerce/index.ts", "src/commerce/react.tsx",
     "src/commerce/providers/local.ts", "src/commerce/providers/shopify.ts",
@@ -64,4 +65,20 @@ test("favicon is a static SVG and no secrets are shipped", async () => {
   assert.match(svg.trim(), /^<svg/);
   assert.ok(!/<script|href="http/i.test(svg), "svg has no script or external reference");
   assert.ok(!(await exists(".env")), "no .env file");
+});
+
+test("multi-page routing is wired with react-router", async () => {
+  const pkg = JSON.parse(await read("package.json"));
+  assert.ok(pkg.dependencies["react-router-dom"], "react-router-dom is a dependency");
+  const main = await read("src/main.tsx");
+  assert.match(main, /HashRouter/); // static hosting: hash routing so deep links survive refresh
+  const app = await read("src/App.tsx");
+  assert.match(app, /<Routes>/);
+  for (const p of ['path="/"', 'path="/shop"', 'path="/print/:id"', 'path="/cart"', 'path="/wishlist"']) {
+    assert.ok(app.includes(p), `route ${p} missing`);
+  }
+  for (const f of ["src/pages/GalleryPage.tsx", "src/pages/ShopPage.tsx", "src/pages/PrintDetailPage.tsx", "src/pages/CartPage.tsx", "src/pages/WishlistPage.tsx"]) {
+    const src = await read(f);
+    assert.match(src, /react-router-dom/, `${f} should use the router`);
+  }
 });

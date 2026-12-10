@@ -60,13 +60,14 @@ test("local adapter preserves merge-by-product+size+frame and qty cap", async ()
 test("app is wired to the SDK as the cart source of truth", async () => {
   const app = await read("src/App.tsx");
   assert.match(app, /useCommerce\(\)/);
-  assert.match(app, /commerce\.add\(/);
   assert.ok(!/mergeBag/.test(app), "App no longer uses the old local bag helper");
+  const detail = await read("src/pages/PrintDetailPage.tsx");
+  assert.match(detail, /commerce\.add\(/);
   const main = await read("src/main.tsx");
   assert.match(main, /<CommerceAppProvider>/);
-  const drawer = await read("src/components/BagDrawer.tsx");
-  assert.match(drawer, /useCommerce\(\)/);
-  assert.match(drawer, /checkout\(\)/);
+  const cart = await read("src/pages/CartPage.tsx");
+  assert.match(cart, /useCommerce\(\)/);
+  assert.match(cart, /checkout\(\)/);
 });
 
 test("env typing exposes the commerce switches and no secret is committed", async () => {

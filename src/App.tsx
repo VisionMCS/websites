@@ -1,131 +1,55 @@
-import React, { useCallback, useRef, useState } from "react";
+import React from "react";
+import { Routes, Route, Navigate, useNavigate, useLocation } from "react-router-dom";
 import Nav from "./components/Nav";
-import Gui from "./components/Gui";
-import GalleryCanvas from "./components/GalleryCanvas";
-import ProductPage from "./components/ProductPage";
-import type { OpenRect } from "./components/ProductPage";
-import BagDrawer from "./components/BagDrawer";
-import ListView from "./components/ListView";
-import WishlistPanel from "./components/WishlistPanel";
-import { useGallery } from "./hooks/useGallery";
+import GalleryPage from "./pages/GalleryPage";
+import ShopPage from "./pages/ShopPage";
+import PrintDetailPage from "./pages/PrintDetailPage";
+import CartPage from "./pages/CartPage";
+import WishlistPage from "./pages/WishlistPage";
 import { useI18n } from "./i18n";
 import { useCommerce } from "./commerce";
-import { RM } from "./data/gallery";
 
+/**
+ * App shell: a persistent top nav shared by every page, plus the route table.
+ * 应用外壳：所有页面共用的持久导航 + 路由表。
+ *
+ *   /            the WebGL gallery hall (home)
+ *   /shop        flat collection grid (supports ?q= search)
+ *   /print/:id   product detail
+ *   /cart        shopping bag + checkout
+ *   /wishlist    saved prints
+ */
 export default function App() {
-  const { wish, t } = useI18n();
-  const [mode, setMode] = useState<string>("walk");
-  const [listOpen, setListOpen] = useState(false);
-  const [pageOpen, setPageOpen] = useState(false);
-  const [curPi, setCurPi] = useState(0);
-  const [openRect, setOpenRect] = useState<OpenRect | null>(null);
-  const [drawerOpen, setDrawerOpen] = useState(false);
-  const [wishOpen, setWishOpen] = useState(false);
-  const [query, setQuery] = useState("");
-  const [pill, setPill] = useState({ x: 0, y: 0, show: false });
+  const { wish } = useI18n();
   const commerce = useCommerce();
+  const navigate = useNavigate();
+  const location = useLocation();
 
-  const interactiveRef = useRef(true);
-  const curPiRef = useRef(0);
-  interactiveRef.current = !pageOpen && !listOpen;
-  curPiRef.current = curPi;
-
-  const onState = useCallback((s: { mode?: string }) => { if (s.mode) setMode(s.mode); }, []);
-
-  const showGallery = useCallback(() => {
-    setPill((p) => ({ ...p, show: false }));
-    setListOpen(false); setPageOpen(false);
-    if (engineRef.current && engineRef.current.introDone) engineRef.current.focusOn(engineRef.current.findOuterCopyFor(curPiRef.current));
-  }, []);
-  const showList = useCallback(() => {
-    setPill((p) => ({ ...p, show: false }));
-    setListOpen(true); setPageOpen(false);
-  }, []);
-  const closePage = useCallback(() => {
-    setPageOpen(false);
-    if (engineRef.current && engineRef.current.mode === "focus") engineRef.current.stepBack();
-  }, []);
-  const openPrintByPi = useCallback((pi: number) => {
-    const gi = engineRef.current!.findOuterCopyFor(pi);
-    setOpenRect(engineRef.current!.projectRect(gi));
-    setCurPi(pi); curPiRef.current = pi;
-    setPageOpen(true);
-  }, []);
-  const openFromList = useCallback((pi: number) => {
-    showGallery();
-    setTimeout(() => openPrintByPi(pi), RM ? 0 : 320);
-  }, [showGallery, openPrintByPi]);
-  const onOpenPrint = useCallback((gi: number, rect: OpenRect) => {
-    const pi = engineRef.current!.groups[gi].pi;
-    setPill((p) => ({ ...p, show: false }));
-    setCurPi(pi); curPiRef.current = pi;
-    setOpenRect(rect);
-    setPageOpen(true); setListOpen(false);
-  }, []);
-  const onSearch = useCallback((q: string) => {
-    setQuery(q);
-    if (q.trim()) { setPill((p) => ({ ...p, show: false })); setListOpen(true); setPageOpen(false); }
-  }, []);
-  const onEscape = useCallback(() => {
-    if (drawerOpen) setDrawerOpen(false);
-    else if (wishOpen) setWishOpen(false);
-    else if (pageOpen) closePage();
-    else if (listOpen) showGallery();
-    else if (engineRef.current && engineRef.current.mode === "focus") engineRef.current.stepBack();
-  }, [drawerOpen, wishOpen, pageOpen, listOpen, closePage, showGallery]);
-
-  const { engineRef, canvasRef, galleryRef } = useGallery({
-    onState,
-    onOpenPrint,
-    onEscape,
-    isInteractive: () => interactiveRef.current,
-    onShowPill: (x, y) => setPill({ x, y, show: true }),
-    onHidePill: () => setPill((p) => (p.show ? { ...p, show: false } : p)),
-  });
-
-  const addToBag = useCallback((item: { i: number; size: string; frame: string; qty: number }) => {
-    commerce.add(String(item.i), { size: item.size, frame: item.frame }, item.qty);
-    setDrawerOpen(true);
-  }, [commerce]);
-
-  const bagCount = commerce.count;
-  const scrolled = pageOpen || listOpen;
-  const guiHidden = pageOpen || listOpen;
+  const onGallery = location.pathname === "/";
+  const onSearch = (q: string) =>
+    navigate(q.trim() ? `/shop?q=${encodeURIComponent(q)}` : "/shop", { replace: true });
 
   return (
     <>
-      <Nav scrolled={scrolled} bagCount={bagCount} wishCount={wish.length}
-        onNav={(target) => { if (target === "gallery") showGallery(); else if (target === "list") showList(); }}
-        onBag={() => setDrawerOpen(true)}
-        onLogo={showGallery}
+      <Nav
+        scrolled={!onGallery}
+        bagCount={commerce.count}
+        wishCount={wish.length}
+        onNav={(target) => { if (target === "list") navigate("/shop"); else if (target === "gallery") navigate("/"); }}
+        onBag={() => navigate("/cart")}
+        onLogo={() => navigate("/")}
         onSearch={onSearch}
-        onOpenWishlist={() => setWishOpen(true)} />
+        onOpenWishlist={() => navigate("/wishlist")}
+      />
 
-      <GalleryCanvas canvasRef={canvasRef} galleryRef={galleryRef} />
-
-      <Gui mode={mode} hidden={guiHidden} listOn={listOpen}
-        onPrev={() => engineRef.current && engineRef.current.snap(1)}
-        onNext={() => engineRef.current && engineRef.current.snap(-1)}
-        onGallery={showGallery}
-        onList={showList}
-        onEnter={showList} />
-
-      <div className="pill" style={{ left: pill.x, top: pill.y, opacity: pill.show ? 1 : 0 }}>{t.pill}</div>
-
-      {pageOpen && <ProductPage printIndex={curPi} openRect={openRect}
-        onClose={closePage}
-        onOpenPrint={openPrintByPi}
-        onAddToBag={addToBag} />}
-
-      <ListView open={listOpen} onOpenPrint={openFromList} query={query} />
-
-      <WishlistPanel open={wishOpen} onClose={() => setWishOpen(false)} onOpenPrint={openFromList} />
-
-      {(drawerOpen || wishOpen) && (
-        <div className="drawer-backdrop" onClick={() => { setDrawerOpen(false); setWishOpen(false); }} />
-      )}
-
-      <BagDrawer open={drawerOpen} onClose={() => setDrawerOpen(false)} />
+      <Routes>
+        <Route path="/" element={<GalleryPage />} />
+        <Route path="/shop" element={<ShopPage />} />
+        <Route path="/print/:id" element={<PrintDetailPage />} />
+        <Route path="/cart" element={<CartPage />} />
+        <Route path="/wishlist" element={<WishlistPage />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Routes>
     </>
   );
 }
