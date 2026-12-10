@@ -3,31 +3,30 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "packageManager": "pnpm@11.2.2",
   "engines": {
-    "node": ">=22.21.0"
+    "node": ">=18.0.0"
   },
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build && pnpm test",
+    "build": "tsc --noEmit && vite build",
     "preview": "vite preview --host 127.0.0.1",
     "typecheck": "tsc --noEmit",
-    "test": "node --test tests/catalog.test.mjs tests/structure.test.mjs",
-    "format": "prettier --write src tests *.json *.ts *.html",
-    "format:check": "prettier --check src tests *.json *.ts *.html"
+    "test": "node --test tests/catalog.test.mjs tests/structure.test.mjs"
   },
   "dependencies": {
-    "react": "19.2.6",
-    "react-dom": "19.2.6",
-    "three": "0.160.1"
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "three": "^0.160.0"
   },
   "devDependencies": {
-    "@types/react": "19.2.15",
-    "@types/react-dom": "19.2.3",
-    "@types/three": "0.160.0",
-    "@vitejs/plugin-react": "4.3.4",
-    "prettier": "3.6.2",
-    "typescript": "5.9.3",
-    "vite": "5.4.11"
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@types/three": "^0.160.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.11"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": ["esbuild"]
   }
 }

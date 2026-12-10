@@ -22,7 +22,7 @@ pnpm typecheck    # tsc --noEmit
 pnpm test         # node --test (non-interactive) / 非交互测试
 ```
 
-Node >= 22.21 is required.
+Node >= 18 is required (Node 20/22 recommended). No specific package manager is pinned — use `pnpm install` or `npm install`.
 
 ## Structure / 结构
 

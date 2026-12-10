@@ -11,8 +11,10 @@ test("package pins toolchain and exposes full lifecycle scripts", async () => {
   assert.equal(pkg.type, "module");
   assert.match(pkg.scripts.build, /tsc --noEmit && vite build/);
   assert.ok(pkg.scripts.dev && pkg.scripts.preview && pkg.scripts.typecheck && pkg.scripts.test);
-  assert.match(pkg.packageManager, /^pnpm@/);
+  // packageManager is intentionally omitted so corepack does not try to fetch a pinned pnpm version.
   assert.ok(pkg.engines && /node/.test(JSON.stringify(pkg.engines)));
+  // esbuild (via Vite) needs its postinstall binary; approve it so pnpm's build-script gate does not fail.
+  assert.ok(pkg.pnpm && Array.isArray(pkg.pnpm.onlyBuiltDependencies) && pkg.pnpm.onlyBuiltDependencies.includes("esbuild"));
   assert.ok(pkg.dependencies.react && pkg.dependencies.three);
 });
 

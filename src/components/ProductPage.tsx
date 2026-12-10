@@ -51,13 +51,13 @@ export default function ProductPage({ printIndex, openRect, onClose, onOpenPrint
       <div className="chips">
         {k === "Frame"
           ? OPTS[k].map((o, ix) => (
-              <button key={ix} className={"fchip" + (ix === sel[k] ? " on" : "")} onClick={() => setSel((s) => ({ ...s, [k]: ix }))}>
+              <button key={ix} className={"fchip" + (ix === sel[k] ? " on" : "")} onClick={() => setSel((s) => ({ ...s, [k]: ix } as Sel))}>
                 <PrintTile i={printIndex} className={"thumb " + [" ", "ring1", "ring2"][ix]} />
                 <span>{o}</span>
               </button>
             ))
           : OPTS[k].map((o, ix) => (
-              <button key={ix} className={"chip" + (ix === sel[k] ? " on" : "")} onClick={() => setSel((s) => ({ ...s, [k]: ix }))}>{o}</button>
+              <button key={ix} className={"chip" + (ix === sel[k] ? " on" : "")} onClick={() => setSel((s) => ({ ...s, [k]: ix } as Sel))}>{o}</button>
             ))}
       </div>
     </div>
