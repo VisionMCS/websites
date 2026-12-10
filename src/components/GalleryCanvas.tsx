@@ -1,6 +1,6 @@
 import React from "react";
 
-export default function GalleryCanvas({ canvasRef, galleryRef }: { canvasRef: React.RefObject<HTMLCanvasElement | null>; galleryRef: React.RefObject<HTMLElement | null> }) {
+export default function GalleryCanvas({ canvasRef, galleryRef }: { canvasRef: React.Ref<HTMLCanvasElement>; galleryRef: React.Ref<HTMLElement> }) {
   return (
     <main id="gallery" ref={galleryRef}>
       <canvas id="gl" ref={canvasRef} />
