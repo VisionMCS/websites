@@ -1,0 +1,61 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFile, access } from "node:fs/promises";
+
+const root = new URL("../", import.meta.url);
+const read = (p) => readFile(new URL(p, root), "utf8");
+const exists = (p) => access(new URL(p, root)).then(() => true, () => false);
+
+test("package pins toolchain and exposes full lifecycle scripts", async () => {
+  const pkg = JSON.parse(await read("package.json"));
+  assert.equal(pkg.type, "module");
+  assert.match(pkg.scripts.build, /tsc --noEmit && vite build/);
+  assert.ok(pkg.scripts.dev && pkg.scripts.preview && pkg.scripts.typecheck && pkg.scripts.test);
+  assert.match(pkg.packageManager, /^pnpm@/);
+  assert.ok(pkg.engines && /node/.test(JSON.stringify(pkg.engines)));
+  assert.ok(pkg.dependencies.react && pkg.dependencies.three);
+});
+
+test("TypeScript config is strict and JSON-resolvable", async () => {
+  const ts = JSON.parse(await read("tsconfig.json"));
+  assert.equal(ts.compilerOptions.strict, true);
+  assert.equal(ts.compilerOptions.jsx, "react-jsx");
+  assert.equal(ts.compilerOptions.resolveJsonModule, true);
+  assert.equal(ts.compilerOptions.noEmit, true);
+});
+
+test("Vite uses relative base for subpath deployment", async () => {
+  const vite = await read("vite.config.ts");
+  assert.match(vite, /base:\s*["']\.\.\/["']|base:\s*["']\.\/["']/);
+});
+
+test("entry HTML mounts main.tsx with no inline module or importmap", async () => {
+  const html = await read("index.html");
+  assert.match(html, /\/src\/main\.tsx/);
+  assert.ok(!/<script type="module">/.test(html), "no inline module script");
+  assert.ok(!/importmap/.test(html), "no import map");
+});
+
+test("all source modules and assets are present", async () => {
+  const files = [
+    "src/main.tsx", "src/App.tsx", "src/vite-env.d.ts",
+    "src/data/catalog.json", "src/data/gallery.ts",
+    "src/three/engine.ts", "src/hooks/useGallery.ts",
+    "src/utils/crop.ts", "src/utils/bag.ts",
+    "src/styles/tokens.css", "src/styles/global.css",
+    "src/components/Nav.tsx", "src/components/Gui.tsx",
+    "src/components/GalleryCanvas.tsx", "src/components/ProductPage.tsx",
+    "src/components/BagDrawer.tsx", "src/components/ListView.tsx",
+    "src/components/PrintTile.tsx",
+    "public/favicon.svg",
+  ];
+  for (const f of files) assert.ok(await exists(f), `missing ${f}`);
+  assert.ok(!(await exists("src/index.html")), "no stray single-file source");
+});
+
+test("favicon is a static SVG and no secrets are shipped", async () => {
+  const svg = await read("public/favicon.svg");
+  assert.match(svg.trim(), /^<svg/);
+  assert.ok(!/<script|href="http/i.test(svg), "svg has no script or external reference");
+  assert.ok(!(await exists(".env")), "no .env file");
+});

@@ -1,15 +1,45 @@
-# SONO design / SONO 设计
+# Design system / 视觉规范
 
-Reference: [ShopVibe by chef](https://designmd.ai/chef/shopvibe), from the user's supplied references. Its spacious product-led layout and lively accents guide this independent audio catalog. MarketNest's artisan direction and ZaloPay's financial-app patterns are not mixed into this template.
-参考：[chef 的 ShopVibe](https://designmd.ai/chef/shopvibe)，来自用户提供的参考。借鉴其以产品为中心的留白布局与活泼强调色，制作独立音频目录；不混入 MarketNest 的手工艺方向或 ZaloPay 的金融应用模式。
+A dark candlelit gallery hall: near-black charcoal walls, one warm light source per print from directly above, and calm cream typography. Nothing bright or saturated competes with the art.
+暗色烛光画廊：近黑炭灰墙面，每张画作仅由正上方一处暖光照亮，配沉静米色字体；除画作外无高饱和元素。
 
-- Keep a white canvas, dark text, purple actions and colorful product photography. Exact values live in src/styles/tokens.css. The action color is darker than the reference for legible white button text.
-  保持白色背景、深色正文、紫色操作与彩色产品摄影。准确数值见 src/styles/tokens.css，按钮使用比参考更深的紫色，以保证白色文字可读。
-- Use a bold system sans-serif hierarchy. The homepage pairs a two-line headline with a large product image, followed by a four-column catalog and a contrasting guide feature.
-  使用有力度的系统无衬线字体层级。首页以双行标题搭配大幅产品图，下方为四列产品目录与对比色指南区块。
-- Keep product cards lightweight: square images, category, name, short description. Detail pages use a split image/content layout with a clear quote enquiry action.
-  产品卡片保持轻量：方形图片、分类、名称、简述。详情页采用图片与内容分栏，并明确展示联系获取报价入口。
-- On small screens, stack the hero and detail layouts, use two-column cards where readable, and keep filters and search within the viewport. Use the custom language menu instead of a native select.
-  小屏将首屏与详情布局纵向排列，在可读宽度下保持双列卡片，筛选与搜索不超出视口。语言切换使用自定义菜单，不使用原生下拉框。
-- Treat product imagery as reference photography, not proof of technical specifications or brand ownership. Do not add fake scarcity, reviews or conversion metrics.
-  产品图片是参考摄影，不是技术参数或品牌归属的证明。不添加虚构稀缺性、评价或转化数据。
+## Colour / 配色 (src/styles/tokens.css)
+
+| Token | Value | Role / 作用 |
+| --- | --- | --- |
+| `--wall` | `#2C2933` | page/base charcoal / 页面底色 |
+| scene bg/fog | `#26232C` (fog 10–46) | hall depth haze / 纵深雾 |
+| `--ink` | `#F2ECE2` | warm cream text / 暖米正文 |
+| `--mat` / frame | `#B8893E` | gold frame + mat | 金框与卡纸 |
+| glow | `rgba(255,196,120,α)` | candlelight (additive) | 烛光（加色） |
+| `--chip-on` | `#F3B562` | active option / 选中项 |
+| `--page` `--band` `--drawer` | `#231F29 / #2A2631 / #34303D` | product surfaces / 商品层 |
+
+## Type / 字体
+
+- Display: **Oswald** (condensed) for headings, headline, buttons. 标题用 Oswald 窄体。
+- Body/labels: **Newsreader** serif; italic for artist/edition lines. 正文 Newsreader 衬线，斜体用于作者/版本。
+- UI meta: **DM Mono** for prices, hints, chips, captions. 价格/提示/标签用 DM Mono。
+
+## Geometry / 几何 (src/data/gallery.ts)
+
+- Outer ring `R=18`, inner pillar `RIN=12.2`, height `H=6.2`; prints `PW×PH ≈ 1.36×1.83` at `PY=1.95`.
+  外圈 R=18、内柱 RIN=12.2、层高 H=6.2；画幅约 1.36×1.83，中心高 1.95。
+- 36 outer + 24 inner frame groups, `STEP = 2π/36`; each print clones the 3×3 contact sheet via repeat/offset.
+  外 36 内 24 组画框，步进 2π/36；每幅用 repeat/offset 克隆 3×3 共享贴图（永不切片）。
+
+## Light & motion / 光照与动效
+
+- Per-print top halo: elliptical vertical-masked glow on an additive plane bent to the wall curve. Frame casts a soft floor shadow.
+  每幅顶部光晕：贴合墙面的椭圆加色发光面（垂直遮罩自上而下衰减）；画框投柔和地面阴影。
+- Camera walk eases exponentially toward target; focus/step-back use per-component eased glides; opening a print flies a cropped rect from the wall into the product page.
+  走动朝目标指数缓动；聚焦/后退用分量缓动；打开画作把裁切矩形从墙面飞到商品页。
+- Intro: a dolly settle + line-mask reveal of nav/captions once fonts and sheet are ready.
+  入场：贴图与字体就绪后的推镜落位 + 文字遮罩揭示。
+- `prefers-reduced-motion`: disable intro, glide and flyer; jump instantly.
+  减弱动效时禁用入场/缓动/飞行，直接跳转。
+
+## Responsive / 响应式
+
+- Fluid `--u`/`--w` scale units against a 1440×900 design box; a compact single-column layout kicks in for small/landscape-short viewports.
+  以 1440×900 为基准用 `--u`/`--w` 流式缩放；小屏或矮横屏切换为紧凑单列。

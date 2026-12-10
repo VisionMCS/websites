@@ -1,68 +1,55 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import {
-  filterProducts,
-  validateBusiness,
-  enquiryHref,
-} from "../src/content/catalog.js";
-import config from "../src/content/config.json" with { type: "json" };
 
-test("catalog search and category filters compose without changing source order", async () => {
-  for (const locale of config.locales) {
-    const content = JSON.parse(
-      await readFile(
-        new URL(`../src/content/locales/${locale.code}.json`, import.meta.url),
-        "utf8",
-      ),
-    );
-    const items = content.products.items;
-    const snapshot = structuredClone(items);
-    const first = items[0];
-    assert.deepEqual(filterProducts(items), items);
-    assert.deepEqual(
-      filterProducts(items, first.category),
-      items.filter((item) => item.category === first.category),
-    );
-    assert.deepEqual(
-      filterProducts(items, "", `  ${first.name.toUpperCase()}  `),
-      [first],
-    );
-    assert.deepEqual(filterProducts(items, "missing", first.name), []);
-    assert.deepEqual(filterProducts(items, "", "no-such-product-987654"), []);
-    assert.deepEqual(items, snapshot);
+const catalog = JSON.parse(
+  await readFile(new URL("../src/data/catalog.json", import.meta.url), "utf8"),
+);
+
+const cellRect = (i) => {
+  const { cols, rows, inset } = catalog.asset;
+  const c = i % 3, r = Math.floor(i / 3);
+  return {
+    x: cols[c][0] + inset,
+    y: rows[r][0] + inset,
+    w: cols[c][1] - cols[c][0] - 2 * inset,
+    h: rows[r][1] - rows[r][0] - 2 * inset,
+  };
+};
+
+test("catalog has nine well-formed prints with unique titles and artists", () => {
+  assert.equal(catalog.prints.length, 9);
+  const titles = new Set(), artists = new Set();
+  for (const p of catalog.prints) {
+    assert.equal(typeof p.t, "string"); assert.ok(p.t.length);
+    assert.equal(typeof p.a, "string"); assert.ok(p.a.length);
+    assert.equal(typeof p.d, "string"); assert.ok(p.d.length);
+    assert.ok(Number.isInteger(p.y) && p.y > 1900 && p.y <= 2100, `year ${p.y}`);
+    assert.ok(p.p > 0, `price ${p.p}`);
+    titles.add(p.t); artists.add(p.a);
   }
-});
-test("quote enquiries use the contact section or a product-specific email", () => {
-  assert.doesNotThrow(() => validateBusiness({ email: null }));
-  assert.doesNotThrow(() => validateBusiness({ email: "hello@example.com" }));
-  assert.throws(() => validateBusiness({ email: "bad email" }));
-  assert.equal(enquiryHref(null, "Example"), "#contact");
-  assert.equal(
-    enquiryHref("hello@example.com", "Name & details?"),
-    "mailto:hello@example.com?subject=Name%20%26%20details%3F",
-  );
+  assert.equal(titles.size, 9); assert.equal(artists.size, 9);
 });
 
-test("contact and product enquiry URLs preserve special-character recipients", () => {
-  for (const email of [
-    "sales#team@example.com",
-    "sales?team@example.com",
-    "sales+team@example.com",
-    "sales%team@example.com",
-    "sales&team@example.com",
-  ]) {
-    validateBusiness({ email });
-    for (const subject of [undefined, "Product #1 & details?"]) {
-      const url = new URL(enquiryHref(email, subject));
-      assert.equal(url.protocol, "mailto:");
-      assert.equal(decodeURIComponent(url.pathname), email);
-      assert.equal(url.hash, "");
-      assert.equal(url.searchParams.get("subject"), subject ?? null);
-      assert.deepEqual(
-        [...url.searchParams.keys()],
-        subject ? ["subject"] : [],
-      );
-    }
+test("sheet crops stay in bounds and each cell is distinct", () => {
+  const { w, h } = catalog.asset.sheet;
+  const seen = new Set();
+  for (let i = 0; i < 9; i++) {
+    const r = cellRect(i);
+    assert.ok(r.w > 0 && r.h > 0, `cell ${i} positive`);
+    assert.ok(r.x >= 0 && r.y >= 0, `cell ${i} non-negative origin`);
+    assert.ok(r.x + r.w <= w, `cell ${i} within width`);
+    assert.ok(r.y + r.h <= h, `cell ${i} within height`);
+    seen.add(`${r.x},${r.y}`);
   }
+  assert.equal(seen.size, 9, "3x3 grid cells are distinct");
+});
+
+test("options and accordions are complete", () => {
+  for (const k of ["Paper", "Size", "Signature", "Frame"]) {
+    assert.ok(Array.isArray(catalog.opts[k]) && catalog.opts[k].length > 0, k);
+  }
+  assert.equal(catalog.opts.Size.length, 4);
+  assert.equal(catalog.acc.length, 3);
+  for (const a of catalog.acc) { assert.ok(a.h); assert.ok(a.body); }
 });

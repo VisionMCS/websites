@@ -1,13 +1,10 @@
-import { StrictMode } from "react";
-import { hydrateRoot } from "react-dom/client";
-import { App } from "./App";
-import "./styles/tokens.css";
+import React from "react";
+import { createRoot } from "react-dom/client";
+import App from "./App";
 import "./styles/global.css";
-import "./styles/site.css";
 
-hydrateRoot(
-  document.getElementById("root")!,
-  <StrictMode>
+createRoot(document.getElementById("root")!).render(
+  <React.StrictMode>
     <App />
-  </StrictMode>,
+  </React.StrictMode>,
 );

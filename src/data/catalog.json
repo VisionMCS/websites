@@ -1,0 +1,42 @@
+{
+  "asset": {
+    "url": "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261204_135004_ea641fdd-5fce-4f49-b21e-971e0612822f.png&w=1744&q=85",
+    "sheet": { "w": 1744, "h": 2336 },
+    "cols": [[0, 576], [588, 1159], [1169, 1743]],
+    "rows": [[0, 767], [778, 1536], [1546, 2335]],
+    "inset": 6
+  },
+  "geometry": {
+    "pw": 1.36,
+    "phRatio": [763, 567],
+    "py": 1.95,
+    "r": 18,
+    "rin": 12.2,
+    "h": 6.2,
+    "outerSegments": 36,
+    "innerSegments": 24
+  },
+  "descSuffix": ", painted in soft candlelit Victorian tones. Printed on archival paper with a soft matte finish.",
+  "prints": [
+    { "t": "Lantern Ghost", "a": "Edmund Greyle", "y": 2024, "p": 60, "d": "A little sheet ghost in a lace collar carrying a lantern" },
+    { "t": "Lady in Lilac", "a": "Agatha Thorne", "y": 2024, "p": 65, "d": "A gentle ghost lady in a high-necked Victorian gown" },
+    { "t": "The Swing", "a": "Percy Wick", "y": 2023, "p": 55, "d": "A sheet ghost on a garden swing among the roses" },
+    { "t": "Mirror Guest", "a": "Hester Vane", "y": 2024, "p": 60, "d": "A shy ghost peeking out of a gilded oval mirror" },
+    { "t": "Night Tea", "a": "Ottoline Marsh", "y": 2023, "p": 55, "d": "A ghost taking tea by candlelight" },
+    { "t": "The Stairs", "a": "Silas Gloam", "y": 2024, "p": 60, "d": "Lantern-lit stairs with a tiny ghost at the top" },
+    { "t": "Moon Visitor", "a": "Beatrix Hollow", "y": 2022, "p": 55, "d": "A ghost visitor resting by a moonlit window" },
+    { "t": "Candle Hour", "a": "Ambrose Pell", "y": 2024, "p": 60, "d": "A candle-lit hallway and a small ghost holding a candle" },
+    { "t": "Last Waltz", "a": "Clementine Ash", "y": 2023, "p": 65, "d": "Two ghosts waltzing beneath a chandelier" }
+  ],
+  "opts": {
+    "Paper": ["Art Paper", "Fine Art Paper", "Recycled Paper"],
+    "Size": ["11.7 × 16.5\" (A3)", "16.5 × 23.4\" (A2)", "23.4 × 33.1\" (A1)", "33.1 × 46.8\" (A0)"],
+    "Signature": ["Unsigned", "Signed and Numbered"],
+    "Frame": ["Unframed", "Classic Frame", "Framed Canvas"]
+  },
+  "acc": [
+    { "h": "Paper & Sizes", "body": "Art Paper is a smooth 200 gsm matte stock. Fine Art Paper is a 310 gsm cotton rag with a soft texture. Recycled Paper is 100% post-consumer fibre." },
+    { "h": "Delivery Info", "body": "Prints are made to order and ship rolled in a tube within 3–5 working days. Framed pieces ship flat within 7–10 working days." },
+    { "h": "Returns Policy", "body": "Unframed prints can be returned within 30 days in their original tube. Signed editions are final sale." }
+  ]
+}

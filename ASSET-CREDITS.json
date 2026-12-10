@@ -1,30 +1,23 @@
-[
-  {
-    "file": "public/images/headphones.jpg",
-    "author": "C D-X",
-    "source": "https://unsplash.com/photos/PDX_a_82obo",
-    "license": "Unsplash License",
-    "licenseUrl": "https://unsplash.com/license"
-  },
-  {
-    "file": "public/images/pink-headphones.jpg",
-    "author": "Alexunder Hess",
-    "source": "https://unsplash.com/photos/bWZAPKm0zZE",
-    "license": "Unsplash License",
-    "licenseUrl": "https://unsplash.com/license"
-  },
-  {
-    "file": "public/images/studio-headphones.jpg",
-    "author": "Ervo Rocks",
-    "source": "https://unsplash.com/photos/Zam8TvEgN5o",
-    "license": "Unsplash License",
-    "licenseUrl": "https://unsplash.com/license"
-  },
-  {
-    "file": "public/images/speaker.jpg",
-    "author": "Tim Schmidbauer",
-    "source": "https://unsplash.com/photos/N0J3X_z5dyQ",
-    "license": "Unsplash License",
-    "licenseUrl": "https://unsplash.com/license"
-  }
-]
+{
+  "note": "Provenance for shipped assets. The catalogue is cropped from one shared contact sheet; it is never sliced or re-hosted.",
+  "assets": [
+    {
+      "file": "contact-sheet (remote)",
+      "type": "image/contact-sheet",
+      "kind": "runtime-CDN",
+      "url": "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261204_135004_ea641fdd-5fce-4f49-b21e-971e0612822f.png&w=1744&q=85",
+      "usage": "3x3 art-print grid cropped by WebGL texture repeat/offset and CSS background-position",
+      "sourcePage": "TODO — confirm source page",
+      "creator": "TODO — confirm creator",
+      "license": "TODO — confirm a commercially-usable license before public release"
+    },
+    {
+      "file": "public/favicon.svg",
+      "type": "image/svg",
+      "kind": "original",
+      "usage": "site favicon: gold-framed lit print glyph",
+      "creator": "Lanterns project (original)",
+      "license": "MIT"
+    }
+  ]
+}

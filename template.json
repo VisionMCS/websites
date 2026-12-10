@@ -1,41 +1,29 @@
 {
   "schemaVersion": 1,
-  "id": "product",
-  "category": "product",
+  "id": "gallery",
+  "category": "gallery",
   "name": {
-    "en-US": "SONO · Product showcase",
-    "zh-CN": "SONO · 产品展示",
-    "ko-KR": "SONO · 제품 소개"
+    "en-US": "Lanterns · 3D candlelit gallery hall",
+    "zh-CN": "Lanterns · 3D 烛光画廊回廊"
   },
   "description": {
-    "en-US": "A colorful audio catalog with product search, detail pages and a buying guide.",
-    "zh-CN": "明亮的音频产品目录，包含产品搜索、详情页和选购指南。",
-    "ko-KR": "다채로운 오디오 제품과 상세 정보를 살펴보고 청취 가이드에서 영감을 찾아보세요."
+    "en-US": "A first-person three.js WebGL ring-corridor art gallery: scroll/drag to walk, click a print to focus and open a Shopify-like product page, bag drawer and flat list. Original demonstration content.",
+    "zh-CN": "第一人称 three.js WebGL 环形回廊画廊：滚动/拖拽走动，点击画作聚焦并打开类电商商品页、购物袋抽屉与平铺列表。原创演示内容。"
   },
-  "repository": "https://github.com/InYourWork/websites",
-  "branch": "templates/product",
   "stack": "react-vite",
-  "contentEntry": "src/content/locales/",
+  "contentEntry": "src/data/catalog.json",
   "styleEntry": "src/styles/tokens.css",
   "outputDirectory": "dist",
+  "rendering": "client-rendered",
+  "pages": { "home": "/" },
   "features": [
-    "product-search",
-    "category-filter",
+    "webgl-ring-corridor",
+    "click-to-focus",
     "product-detail",
-    "related-products",
-    "buying-guide",
-    "email-enquiry",
-    "multilingual",
-    "quote-enquiry"
+    "bag-drawer",
+    "flat-list",
+    "sheet-crop",
+    "reduced-motion"
   ],
-  "requiredRuntimeCapabilities": [],
-  "designReference": "https://designmd.ai/chef/shopvibe",
-  "localeConfig": "src/content/config.json",
-  "pages": {
-    "home": "/",
-    "catalog": "/products/",
-    "product": "/products/{id}/",
-    "guide": "/guide/"
-  },
-  "rendering": "static-generation"
+  "requiredRuntimeCapabilities": []
 }
