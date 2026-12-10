@@ -163,6 +163,10 @@ h1.headline{font-family:var(--cond);font-weight:600;font-size:calc(170 * var(--u
 .dfoot{border-top:1px solid var(--ink-35);padding-top:calc(16 * var(--w))}
 .dfoot .sub{display:flex;justify-content:space-between;font-family:var(--mono);font-size:max(11px,calc(13 * var(--w)))}
 .dfoot .co{margin-top:calc(14 * var(--w));width:100%;height:calc(50 * var(--w));background:var(--accent);color:var(--accent-ink);border-radius:99px;font-family:var(--cond);font-weight:500;font-size:max(11px,calc(17 * var(--w)));letter-spacing:.12em}
+.dfoot .co[disabled]{opacity:.6;cursor:default}
+.co-msg{margin:calc(10 * var(--w)) 0 0;font-family:var(--mono);font-size:max(10px,calc(11 * var(--w)));line-height:1.5}
+.co-msg.ok{color:#9bd0a0}.co-msg.err{color:#e08a86}
+.co-note{margin:calc(9 * var(--w)) 0 0;font-family:var(--mono);font-size:max(9px,calc(10 * var(--w)));color:var(--ink-60);line-height:1.5}
 .flyer{position:fixed;z-index:20;background:#1b1922;box-shadow:0 0 0 6px var(--mat);pointer-events:none}
 @media (max-width:819px), (orientation:portrait) and (max-width:1100px), (orientation:landscape) and (max-height:500px){
   :root{--u:1px;--w:1px}

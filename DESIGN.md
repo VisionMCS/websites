@@ -43,3 +43,8 @@ A dark candlelit gallery hall: near-black charcoal walls, one warm light source 
 
 - Fluid `--u`/`--w` scale units against a 1440×900 design box; a compact single-column layout kicks in for small/landscape-short viewports.
   以 1440×900 为基准用 `--u`/`--w` 流式缩放；小屏或矮横屏切换为紧凑单列。
+
+## Commerce SDK / 电商层
+
+- Buying flows are decoupled from the backend through `src/commerce/`: a `CommerceProvider` contract with pluggable adapters (`local` demo, `shopify`). See `README.md`.
+  下单流程经 `src/commerce/` 与后端解耦：`CommerceProvider` 契约 + 可插拔适配器（`local` 演示、`shopify`）。详见 `README.md`。

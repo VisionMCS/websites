@@ -43,12 +43,16 @@ test("all source modules and assets are present", async () => {
     "src/main.tsx", "src/App.tsx", "src/vite-env.d.ts",
     "src/i18n.tsx", "src/data/i18n.ts", "src/data/catalog.json", "src/data/gallery.ts",
     "src/three/engine.ts", "src/hooks/useGallery.ts",
-    "src/utils/crop.ts", "src/utils/bag.ts",
+    "src/utils/crop.ts",
     "src/styles/tokens.css", "src/styles/global.css",
     "src/components/Nav.tsx", "src/components/Gui.tsx",
     "src/components/GalleryCanvas.tsx", "src/components/ProductPage.tsx",
     "src/components/BagDrawer.tsx", "src/components/ListView.tsx",
     "src/components/PrintTile.tsx", "src/components/WishlistPanel.tsx",
+    "src/commerce/types.ts", "src/commerce/provider.ts", "src/commerce/client.ts",
+    "src/commerce/config.ts", "src/commerce/index.ts", "src/commerce/react.tsx",
+    "src/commerce/providers/local.ts", "src/commerce/providers/shopify.ts",
+    ".env.example",
     "public/favicon.svg",
   ];
   for (const f of files) assert.ok(await exists(f), `missing ${f}`);

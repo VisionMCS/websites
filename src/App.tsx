@@ -9,9 +9,8 @@ import ListView from "./components/ListView";
 import WishlistPanel from "./components/WishlistPanel";
 import { useGallery } from "./hooks/useGallery";
 import { useI18n } from "./i18n";
+import { useCommerce } from "./commerce";
 import { RM } from "./data/gallery";
-import type { BagItem } from "./data/gallery";
-import { mergeBag } from "./utils/bag";
 
 export default function App() {
   const { wish, t } = useI18n();
@@ -23,8 +22,8 @@ export default function App() {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [wishOpen, setWishOpen] = useState(false);
   const [query, setQuery] = useState("");
-  const [bag, setBag] = useState<BagItem[]>([]);
   const [pill, setPill] = useState({ x: 0, y: 0, show: false });
+  const commerce = useCommerce();
 
   const interactiveRef = useRef(true);
   const curPiRef = useRef(0);
@@ -85,14 +84,11 @@ export default function App() {
   });
 
   const addToBag = useCallback((item: { i: number; size: string; frame: string; qty: number }) => {
-    setBag((prev) => mergeBag(prev, item));
+    commerce.add(String(item.i), { size: item.size, frame: item.frame }, item.qty);
     setDrawerOpen(true);
-  }, []);
-  const inc = useCallback((ix: number) => setBag((b) => b.map((x, k) => (k === ix ? { ...x, qty: Math.min(9, x.qty + 1), new: false } : x))), []);
-  const dec = useCallback((ix: number) => setBag((b) => b.flatMap((x, k) => (k === ix ? (x.qty <= 1 ? [] : [{ ...x, qty: x.qty - 1, new: false }]) : [x]))), []);
-  const del = useCallback((ix: number) => setBag((b) => b.filter((_, k) => k !== ix)), []);
+  }, [commerce]);
 
-  const bagCount = bag.reduce((s, x) => s + x.qty, 0);
+  const bagCount = commerce.count;
   const scrolled = pageOpen || listOpen;
   const guiHidden = pageOpen || listOpen;
 
@@ -129,8 +125,7 @@ export default function App() {
         <div className="drawer-backdrop" onClick={() => { setDrawerOpen(false); setWishOpen(false); }} />
       )}
 
-      <BagDrawer bag={bag} open={drawerOpen} onClose={() => setDrawerOpen(false)}
-        onInc={inc} onDec={dec} onDel={del} />
+      <BagDrawer open={drawerOpen} onClose={() => setDrawerOpen(false)} />
     </>
   );
 }

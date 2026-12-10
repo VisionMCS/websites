@@ -11,7 +11,7 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --host 127.0.0.1",
     "typecheck": "tsc --noEmit",
-    "test": "node --test tests/catalog.test.mjs tests/structure.test.mjs"
+    "test": "node --test tests/catalog.test.mjs tests/structure.test.mjs tests/commerce.test.mjs"
   },
   "dependencies": {
     "react": "^18.3.1",

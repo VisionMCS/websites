@@ -34,12 +34,43 @@ src/
   data/  catalog.json gallery.ts  # catalogue, options, sheet-crop + geometry (typed)
   three/ engine.ts              # framework-agnostic WebGL engine (scene, pose, pick, glide, intro)
   hooks/ useGallery.ts          # mount engine + wire pointer/wheel/key/resize
-  utils/ crop.ts bag.ts         # sheet crop; pure cart merge
-  components/ Nav Gui GalleryCanvas ProductPage BagDrawer ListView PrintTile
+  utils/ crop.ts                # sheet crop helper
+  commerce/                     # ★ swappable e-commerce SDK layer
+    types.ts provider.ts         #   domain model + backend contract
+    config.ts client.ts index.ts #   env config, provider factory, public entry
+    react.tsx                    #   CommerceProvider + useCommerce() hook (cart/checkout)
+    providers/local.ts           #   built-in catalog demo (default)
+    providers/shopify.ts         #   Shopify Storefront API adapter (opt-in)
+  components/ Nav Gui GalleryCanvas ProductPage BagDrawer ListView PrintTile WishlistPanel
   styles/ tokens.css global.css
-public/favicon.svg
-tests/ catalog.test.mjs structure.test.mjs
+public/favicon.svg  .env.example
+tests/ catalog.test.mjs structure.test.mjs commerce.test.mjs
 ```
+
+## Commerce SDK / 电商 SDK
+
+All buying logic — catalog, cart and checkout — lives behind one swappable
+layer in `src/commerce/`. UI components talk only to `useCommerce()`, never to a
+concrete backend, so replacing the store is a config change.
+所有下单逻辑（目录 / 购物车 / 结算）都封装在 `src/commerce/` 可替换层之后；组件只调用 `useCommerce()`，更换后端无需改 UI。
+
+- **Default = `local`**: runs entirely from `src/data/catalog.json`, cart in memory,
+  checkout returns a demo order. Zero setup.
+- **Shopify**: implement/enable via environment only:
+
+```bash
+# .env  (never commit real tokens; use the Storefront *public* token)
+VITE_COMMERCE_PROVIDER=shopify
+VITE_SHOPIFY_STORE_DOMAIN=your-store.myshopify.com
+VITE_SHOPIFY_STOREFRONT_TOKEN=<public-storefront-token>
+VITE_SHOPIFY_API_VERSION=2024-10
+```
+
+The adapter (`src/commerce/providers/shopify.ts`) maps the Storefront GraphQL
+cart + checkout onto the same contract. To add another backend (commercetools,
+a bespoke REST API, …), implement `CommerceProvider` and return it from
+`createCommerceProvider()` — nothing in the UI changes.
+适配层把店面 GraphQL 购物车/结算映射到同一契约；新增后端只需实现 `CommerceProvider` 并在工厂里返回。
 
 ## Interactions / 交互
 
@@ -50,8 +81,10 @@ tests/ catalog.test.mjs structure.test.mjs
 
 - three.js, Google Fonts and the artwork contact sheet load from a CDN at runtime, so the page needs network access.
   three.js、字体与画作贴图运行时来自 CDN，需联网。
-- The bag is in-memory only; nothing is sent or persisted (no backend in this project type).
-  购物袋仅在内存中，不发送、不持久化（此工程类型无后端）。
+- The bag is managed by the commerce SDK. On the default `local` provider it is
+  in-memory only and checkout is a demo order (nothing is sent or persisted).
+  A live Shopify Storefront cart/checkout activates purely via the env vars above.
+  购物袋由电商 SDK 管理；默认 `local` 后端仅在内存中、结算为演示订单（不发送、不持久化）；按上方环境变量即可切换为真实 Shopify 购物车/结算。
 
 See `AGENTS.md` for authoring rules and `DESIGN.md` for the visual system.
 编写约束见 `AGENTS.md`，视觉规范见 `DESIGN.md`。

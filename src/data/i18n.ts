@@ -26,6 +26,7 @@ export interface Dict {
   accTitle: string[]; accBody: string[];
   collection: string;
   yourBag: string; subtotal: string; checkout: string; emptyBag: string; remove: string;
+  checkoutBusy: string; checkoutFailed: string; checkoutHint: string; total: string;
   listTitle: string;
 }
 
@@ -52,6 +53,7 @@ export const DICT: Record<Lang, Dict> = {
     ],
     collection: "Get the Collection",
     yourBag: "Your Bag", subtotal: "Subtotal", checkout: "CHECKOUT →", emptyBag: "YOUR BAG IS EMPTY", remove: "Remove",
+    checkoutBusy: "Processing…", checkoutFailed: "Checkout failed", checkoutHint: "Demo checkout — connect a Shopify Storefront API token to place real orders.", total: "Total",
     listTitle: "Haunted Hall — All Prints",
   },
   zh: {
@@ -76,6 +78,7 @@ export const DICT: Record<Lang, Dict> = {
     ],
     collection: "收藏系列",
     yourBag: "购物袋", subtotal: "小计", checkout: "去结算 →", emptyBag: "购物袋是空的", remove: "移除",
+    checkoutBusy: "处理中…", checkoutFailed: "结算失败", checkoutHint: "演示结算 — 接入 Shopify 店面 API 令牌后即可真实下单。", total: "合计",
     listTitle: "闹鬼大厅 — 全部画作",
   },
   ko: {
@@ -100,6 +103,7 @@ export const DICT: Record<Lang, Dict> = {
     ],
     collection: "컬렉션 보기",
     yourBag: "장바구니", subtotal: "소계", checkout: "결제하기 →", emptyBag: "장바구니가 비어 있습니다", remove: "삭제",
+    checkoutBusy: "처리 중…", checkoutFailed: "결제 실패", checkoutHint: "데모 결제 — Shopify 스토어フロント 토큰을 연결하면 실제 주문이 가능합니다.", total: "합계",
     listTitle: "고스트 홀 — 모든 프린트",
   },
 };

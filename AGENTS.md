@@ -21,8 +21,10 @@ Read `README.md`, `DESIGN.md` and `template.json` before editing.
   three.js 弧形画廊场景封装在 `src/three/engine.ts`，为框架无关的类。
 - React owns the DOM overlay and state in `src/App.tsx` and `src/components`; raw input wiring lives in `src/hooks/useGallery.ts`.
   React 在 `src/App.tsx` 与 `src/components` 管理 DOM 叠层与状态；原始输入在 `src/hooks/useGallery.ts` 绑定。
-- Shared pure logic lives in `src/utils` (`crop.ts`, `bag.ts`).
-  纯逻辑共享放 `src/utils`（`crop.ts`、`bag.ts`）。
+- Shared pure logic lives in `src/utils` (`crop.ts`).
+  纯逻辑共享放 `src/utils`（`crop.ts`）。
+- All e-commerce behaviour (catalog, cart, checkout) lives behind the swappable SDK in `src/commerce/`. UI reads buying state only through the `useCommerce()` hook; components must never import a concrete provider (`LocalCommerceProvider` / `ShopifyCommerceProvider`) directly — they go through `createCommerceProvider()`.
+  电商能力（目录/购物车/结算）统一封装在 `src/commerce/` 可替换 SDK 后；UI 只通过 `useCommerce()` 读取，组件不得直接引用具体适配器，必须经 `createCommerceProvider()`。
 - Design tokens live in `src/styles/tokens.css`; layout and component styles in `src/styles/global.css`.
   设计变量在 `src/styles/tokens.css`，布局与组件样式在 `src/styles/global.css`。
 
@@ -35,8 +37,8 @@ Read `README.md`, `DESIGN.md` and `template.json` before editing.
 
 ## Rules / 约束
 
-- Do not add credentials, `.env` files, invented client claims or simulated successful business operations.
-  不添加凭据、`.env`、虚构客户信息或模拟成功的业务操作。
+- Do not add credentials, `.env` files, invented client claims or simulated successful business operations. Provide a `.env.example` only. The default `local` provider's checkout must stay clearly labelled as a demo order; real orders require the user to configure a live provider (e.g. Shopify) via env vars.
+  不添加凭据、`.env`、虚构客户信息或模拟成功的业务操作；只给 `.env.example`。默认 `local` 后端的结算必须明确标注为演示订单；真实下单需用户通过环境变量配置线上后端（如 Shopify）。
 - Keep user-specified copy verbatim (nav, hints, product-page option labels, accordion bodies, drawer, list).
   用户指定文案保持原样（导航、提示、商品页选项标签、手风琴正文、抽屉、列表）。
 - Respect `prefers-reduced-motion`: no intro, glide or flyer; instant jumps.

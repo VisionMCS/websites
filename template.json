@@ -23,7 +23,11 @@
     "bag-drawer",
     "flat-list",
     "sheet-crop",
-    "reduced-motion"
+    "reduced-motion",
+    "commerce-sdk",
+    "shopify-storefront-ready",
+    "i18n-en-zh-ko",
+    "multi-currency"
   ],
   "requiredRuntimeCapabilities": []
 }
