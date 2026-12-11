@@ -144,7 +144,7 @@ h1.headline{font-family:var(--cond);font-weight:600;font-size:calc(170 * var(--u
 .drawer .dh{display:flex;align-items:center;justify-content:space-between}
 .drawer .dh h3{font-family:var(--cond);font-weight:600;font-size:calc(26 * var(--w));text-transform:uppercase;margin:0}
 .drawer .dh button{font-size:calc(22 * var(--w));line-height:1}
-.ditems{flex:1;overflow-y:auto;margin-top:calc(20 * var(--w))}
+.ditems{flex:1;overflow-y:auto;margin-top:calc(20 * var(--w));padding:0 calc(8 * var(--w))}
 .dempty{text-align:center;font-family:var(--mono);color:var(--ink-60);margin-top:120px}
 .ditem{display:flex;gap:calc(14 * var(--w));padding:calc(14 * var(--w)) 0;border-bottom:1px solid var(--ink-15)}
 .ditem.new{opacity:0;transform:translateY(calc(6 * var(--w)));animation:din .4s forwards}
