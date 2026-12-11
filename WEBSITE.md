@@ -7,7 +7,7 @@ React + Vite + TypeScript port of the single-file WebGL gallery. Behaviour is eq
 
 - One immersive first-person 3D ring-corridor passage is the whole experience. 单条沉浸式 3D 弧形画廊即整体体验。
 - Each print lit only from a top candle halo; warm cream type on charcoal. 画作仅顶部烛光照明，炭灰底配暖米字。
-- Artwork = one shared contact sheet, cropped (never sliced/re-hosted). 画作为一张共享贴图，仅裁切。
+- Artwork = one original, self-hosted contact sheet in `public/art/` (generated in-house), cropped at runtime. 画作为自托管原创贴图，仅运行时裁切。
 - Catalogue, prices, years and copy are the established sample set; keep verbatim. 目录、价格、年份与文案为既有示例，保持原样。
 
 ## Prohibited / 禁忌

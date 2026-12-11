@@ -135,8 +135,8 @@ h1.headline{font-family:var(--cond);font-weight:600;font-size:calc(170 * var(--u
 #list.open{opacity:1;visibility:visible}
 #list h2{font-family:var(--cond);font-weight:600;font-size:calc(38 * var(--w));text-transform:uppercase;margin:0 0 calc(34 * var(--w))}
 .l-grid{display:flex;flex-wrap:wrap;gap:calc(46 * var(--w)) calc(30 * var(--w))}
-.drawer{position:fixed;top:0;right:0;height:100%;width:calc(387 * var(--w));z-index:40;background:var(--drawer);
-  padding:calc(28 * var(--w)) calc(28 * var(--w)) calc(28 * var(--w)) calc(32 * var(--w));display:flex;flex-direction:column;
+.drawer{position:fixed;top:0;right:0;height:100%;width:calc(462 * var(--w));z-index:40;background:var(--drawer);
+  padding:calc(30 * var(--w)) calc(30 * var(--w)) calc(30 * var(--w)) calc(34 * var(--w));display:flex;flex-direction:column;
   transform:translateX(101%);transition:transform .45s cubic-bezier(.1,.85,.2,1);box-shadow:-20px 0 60px rgba(0,0,0,.4)}
 .drawer.open{transform:translateX(0)}
 .drawer-backdrop{position:fixed;inset:0;z-index:39;background:rgba(18,16,24,.55);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);animation:dbfade .35s ease}
@@ -149,7 +149,7 @@ h1.headline{font-family:var(--cond);font-weight:600;font-size:calc(170 * var(--u
 .ditem{display:flex;gap:calc(14 * var(--w));padding:calc(14 * var(--w)) 0;border-bottom:1px solid var(--ink-15)}
 .ditem.new{opacity:0;transform:translateY(calc(6 * var(--w)));animation:din .4s forwards}
 @keyframes din{to{opacity:1;transform:none}}
-.ditem .dthumb{width:calc(84 * var(--w));aspect-ratio:567/763;box-shadow:0 0 0 4px var(--mat);background:#1b1922;flex:none}
+.ditem .dthumb{width:calc(120 * var(--w));aspect-ratio:756/1012;box-shadow:0 0 0 5px var(--mat);background:#1b1922;flex:none}
 .ditem .dinfo{flex:1;min-width:0}
 .ditem .dtop{display:flex;align-items:flex-start;justify-content:space-between;gap:calc(10 * var(--w))}
 .ditem .dprice{font-family:var(--mono);font-size:max(11px,calc(13 * var(--w)));color:var(--ink);white-space:nowrap;flex:none}
@@ -164,6 +164,7 @@ h1.headline{font-family:var(--cond);font-weight:600;font-size:calc(170 * var(--u
 .dfoot .sub{display:flex;justify-content:space-between;font-family:var(--mono);font-size:max(11px,calc(13 * var(--w)))}
 .dfoot .co{margin-top:calc(14 * var(--w));width:100%;height:calc(50 * var(--w));background:var(--accent);color:var(--accent-ink);border-radius:99px;font-family:var(--cond);font-weight:500;font-size:max(11px,calc(17 * var(--w)));letter-spacing:.12em}
 .dfoot .co[disabled]{opacity:.6;cursor:default}
+.dfoot .dlink{display:block;width:100%;margin-top:calc(10 * var(--w));background:none;border:0;text-align:center;font-family:var(--mono);font-size:max(11px,calc(11.5 * var(--w)));color:var(--ink-60);text-decoration:underline;cursor:pointer}
 .co-msg{margin:calc(10 * var(--w)) 0 0;font-family:var(--mono);font-size:max(10px,calc(11 * var(--w)));line-height:1.5}
 .co-msg.ok{color:#9bd0a0}.co-msg.err{color:#e08a86}
 .co-note{margin:calc(9 * var(--w)) 0 0;font-family:var(--mono);font-size:max(9px,calc(10 * var(--w)));color:var(--ink-60);line-height:1.5}
@@ -201,7 +202,8 @@ h1.headline{font-family:var(--cond);font-weight:600;font-size:calc(170 * var(--u
   #list{padding:90px 20px 60px}#list h2{font-size:28px}
   .l-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
   .card{width:100%}
-  .drawer{width:min(88vw,380px);padding:22px 20px}
+  .drawer{width:min(94vw,440px);padding:22px 20px}
+  .ditem .dthumb{width:108px}
 }
 @media (orientation:landscape) and (max-height:500px){
   h1.headline{font-size:min(13vw,26vh);white-space:nowrap;transform:scaleX(.855)}

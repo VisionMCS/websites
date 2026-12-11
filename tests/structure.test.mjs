@@ -40,20 +40,21 @@ test("entry HTML mounts main.tsx with no inline module or importmap", async () =
 
 test("all source modules and assets are present", async () => {
   const files = [
-    "src/main.tsx", "src/App.tsx", "src/vite-env.d.ts",
+    "src/main.tsx", "src/App.tsx", "src/ui.tsx", "src/vite-env.d.ts",
     "src/i18n.tsx", "src/data/i18n.ts", "src/data/catalog.json", "src/data/gallery.ts",
     "src/three/engine.ts", "src/hooks/useGallery.ts",
     "src/utils/crop.ts",
     "src/styles/tokens.css", "src/styles/global.css",
     "src/components/Nav.tsx", "src/components/Gui.tsx",
     "src/components/GalleryCanvas.tsx", "src/components/ProductPage.tsx",
-    "src/components/PrintTile.tsx",
+    "src/components/PrintTile.tsx", "src/components/CartDrawer.tsx",
     "src/pages/GalleryPage.tsx", "src/pages/ShopPage.tsx",
     "src/pages/PrintDetailPage.tsx", "src/pages/CartPage.tsx", "src/pages/WishlistPage.tsx",
     "src/commerce/types.ts", "src/commerce/provider.ts", "src/commerce/client.ts",
     "src/commerce/config.ts", "src/commerce/index.ts", "src/commerce/react.tsx",
     "src/commerce/providers/local.ts", "src/commerce/providers/shopify.ts",
     "public/favicon.svg",
+    "public/art/haunted-hall-sheet.jpg",
   ];
   for (const f of files) assert.ok(await exists(f), `missing ${f}`);
   assert.ok(!(await exists("src/index.html")), "no stray single-file source");
@@ -80,4 +81,21 @@ test("multi-page routing is wired with react-router", async () => {
     const src = await read(f);
     assert.match(src, /react-router-dom/, `${f} should use the router`);
   }
+});
+
+test("cart exists as BOTH a page and a drawer popup", async () => {
+  const app = await read("src/App.tsx");
+  const drawer = await read("src/components/CartDrawer.tsx");
+  const ui = await read("src/ui.tsx");
+  // route page still present
+  assert.ok(app.includes('path="/cart"'), "cart page route kept");
+  assert.ok(await exists("src/pages/CartPage.tsx"), "CartPage exists");
+  // global drawer mounted in the shell (outside Routes, over every page)
+  assert.match(app, /<CartDrawer\s*\/>/);
+  assert.match(app, /UiProvider/, "shell wrapped in UiProvider");
+  assert.match(app, /openCart|onBag/, "nav bag icon opens the drawer");
+  // drawer reuses the SDK cart + links to the page
+  assert.match(drawer, /useCommerce/, "drawer reads SDK cart");
+  assert.match(drawer, /navigate\("\/cart"\)/, "drawer links to the cart page");
+  assert.match(ui, /cartOpen/, "ui context tracks drawer open state");
 });

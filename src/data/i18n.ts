@@ -26,7 +26,7 @@ export interface Dict {
   addToBag: string; viewRoom: string; tax: string; of: string;
   accTitle: string[]; accBody: string[];
   collection: string;
-  yourBag: string; subtotal: string; checkout: string; emptyBag: string; remove: string;
+  yourBag: string; subtotal: string; checkout: string; emptyBag: string; remove: string; viewCart: string;
   checkoutBusy: string; checkoutFailed: string; checkoutHint: string; total: string;
   listTitle: string;
 }
@@ -54,7 +54,7 @@ export const DICT: Record<Lang, Dict> = {
       "Unframed prints can be returned within 30 days in their original tube. Signed editions are final sale.",
     ],
     collection: "Get the Collection",
-    yourBag: "Your Bag", subtotal: "Subtotal", checkout: "CHECKOUT →", emptyBag: "YOUR BAG IS EMPTY", remove: "Remove",
+    yourBag: "Your Bag", subtotal: "Subtotal", checkout: "CHECKOUT →", emptyBag: "YOUR BAG IS EMPTY", remove: "Remove", viewCart: "VIEW CART →",
     checkoutBusy: "Processing…", checkoutFailed: "Checkout failed", checkoutHint: "Demo checkout — connect a Shopify Storefront API token to place real orders.", total: "Total",
     listTitle: "Haunted Hall — All Prints",
   },
@@ -80,7 +80,7 @@ export const DICT: Record<Lang, Dict> = {
       "无框画作可在 30 天内以原筒退回。签名限量版为最终售出，不退不换。",
     ],
     collection: "收藏系列",
-    yourBag: "购物袋", subtotal: "小计", checkout: "去结算 →", emptyBag: "购物袋是空的", remove: "移除",
+    yourBag: "购物袋", subtotal: "小计", checkout: "去结算 →", emptyBag: "购物袋是空的", remove: "移除", viewCart: "查看购物车 →",
     checkoutBusy: "处理中…", checkoutFailed: "结算失败", checkoutHint: "演示结算 — 接入 Shopify 店面 API 令牌后即可真实下单。", total: "合计",
     listTitle: "闹鬼大厅 — 全部画作",
   },
@@ -106,7 +106,7 @@ export const DICT: Record<Lang, Dict> = {
       "액자 없는 프린트는 30일 내 원래 튜브 상태로 반품 가능합니다. 서명 한정판은 최종 판매입니다.",
     ],
     collection: "컬렉션 보기",
-    yourBag: "장바구니", subtotal: "소계", checkout: "결제하기 →", emptyBag: "장바구니가 비어 있습니다", remove: "삭제",
+    yourBag: "장바구니", subtotal: "소계", checkout: "결제하기 →", emptyBag: "장바구니가 비어 있습니다", remove: "삭제", viewCart: "장바구니 보기 →",
     checkoutBusy: "처리 중…", checkoutFailed: "결제 실패", checkoutHint: "데모 결제 — Shopify 스토어フロント 토큰을 연결하면 실제 주문이 가능합니다.", total: "합계",
     listTitle: "고스트 홀 — 모든 프린트",
   },

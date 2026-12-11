@@ -30,7 +30,7 @@ Read `README.md`, `DESIGN.md` and `template.json` before editing.
 
 ## Assets / 素材
 
-- The artwork is one shared contact sheet. It is never sliced or re-hosted: WebGL clones the texture with repeat/offset and the DOM crops with background-size/position. Record its provenance in `ASSET-CREDITS.json`.
+- The artwork is one original, self-hosted contact sheet in `public/art/haunted-hall-sheet.jpg` (generated in-house via the built-in image API from text prompts only — no third-party/copyrighted inputs). WebGL clones the texture with repeat/offset and the DOM crops with background-size/position; it is never hot-linked to an external host. Record provenance in `ASSET-CREDITS.json`.
   画作是一整张共享贴图。永不切片或转存：WebGL 用 repeat/offset 克隆纹理，DOM 用 background 裁切；来源记录在 `ASSET-CREDITS.json`。
 - Keep locally shipped static assets (favicon) in `public`. Do not require visitor authorization to load assets.
   随工程发布的静态素材（favicon）放 `public`，不使用需要访客授权才能加载的素材。

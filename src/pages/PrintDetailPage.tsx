@@ -1,9 +1,10 @@
-import React, { useState } from "react";
+import React from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import ProductPage from "../components/ProductPage";
 import { PRINTS } from "../data/gallery";
 import { useI18n } from "../i18n";
 import { useCommerce } from "../commerce";
+import { useUi } from "../ui";
 
 /**
  * Product detail route "/print/:id" — its own page with a shareable URL.
@@ -14,7 +15,7 @@ export default function PrintDetailPage() {
   const navigate = useNavigate();
   const { t } = useI18n();
   const commerce = useCommerce();
-  const [toast, setToast] = useState(false);
+  const { openCart } = useUi();
 
   const pi = Number(id);
   if (!Number.isInteger(pi) || pi < 0 || pi >= PRINTS.length) {
@@ -39,16 +40,9 @@ export default function PrintDetailPage() {
         onOpenPrint={(next: number) => navigate(`/print/${next}`)}
         onAddToBag={(item: { i: number; size: string; frame: string; qty: number }) => {
           commerce.add(String(item.i), { size: item.size, frame: item.frame }, item.qty);
-          setToast(true);
-          setTimeout(() => setToast(false), 2600);
+          openCart();
         }}
       />
-      {toast && (
-        <div className="added-toast">
-          <span>{t.addToBag} ✓</span>
-          <button onClick={() => navigate("/cart")}>{t.yourBag} →</button>
-        </div>
-      )}
     </>
   );
 }

@@ -45,6 +45,13 @@ test("sheet crops stay in bounds and each cell is distinct", () => {
   assert.equal(seen.size, 9, "3x3 grid cells are distinct");
 });
 
+test("artwork is a self-hosted relative asset, never an external hot-link", () => {
+  const url = catalog.asset.url;
+  assert.ok(!/^https?:\/\//i.test(url), `asset must not be a remote URL: ${url}`);
+  assert.ok(url.startsWith("./"), `asset must be a relative self-hosted path: ${url}`);
+  assert.ok(/\.(png|jpe?g|webp)$/i.test(url), `asset must be an image file: ${url}`);
+});
+
 test("options and accordions are complete", () => {
   for (const k of ["Paper", "Size", "Signature", "Frame"]) {
     assert.ok(Array.isArray(catalog.opts[k]) && catalog.opts[k].length > 0, k);

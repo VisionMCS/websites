@@ -1,15 +1,19 @@
 {
-  "note": "Provenance for shipped assets. The catalogue is cropped from one shared contact sheet; it is never sliced or re-hosted.",
+  "note": "Provenance for shipped assets. All artwork is original and self-hosted; the contact sheet is generated in-house, not sourced from any third party.",
   "assets": [
     {
-      "file": "contact-sheet (remote)",
+      "file": "public/art/haunted-hall-sheet.jpg",
       "type": "image/contact-sheet",
-      "kind": "runtime-CDN",
-      "url": "https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261204_135004_ea641fdd-5fce-4f49-b21e-971e0612822f.png&w=1744&q=85",
+      "kind": "self-hosted",
       "usage": "3x3 art-print grid cropped by WebGL texture repeat/offset and CSS background-position",
-      "sourcePage": "TODO — confirm source page",
-      "creator": "TODO — confirm creator",
-      "license": "TODO — confirm a commercially-usable license before public release"
+      "origin": "Nine original paintings generated with the InYourWork built-in image-generation API from text prompts only (no third-party or copyrighted reference images were supplied), then composited into one contact sheet with Pillow.",
+      "creator": "Generated for the Lanterns project (InYourWork image generation)",
+      "license": "Original work owned by the project; commercially usable. See caveats below.",
+      "caveats": [
+        "AI-generated artwork may not attract strong copyright protection in some jurisdictions (e.g. US Copyright Office treats pure AI output as lacking human authorship), so the images can be used commercially but exclusivity may be limited.",
+        "The fictional artist signatures below are invented names, not real people.",
+        "Keep this sheet self-hosted; do not swap in any externally-sourced image without a verified commercial license."
+      ]
     },
     {
       "file": "public/favicon.svg",
@@ -18,6 +22,29 @@
       "usage": "site favicon: gold-framed lit print glyph",
       "creator": "Lanterns project (original)",
       "license": "MIT"
+    },
+    {
+      "file": "WebGL textures (glow/shadow/floor/gradient)",
+      "type": "procedural",
+      "kind": "in-code",
+      "usage": "candle glow, contact shadow, floor and wall gradients",
+      "origin": "Generated at runtime on HTML canvas in src/three/engine.ts; no external image files.",
+      "creator": "Lanterns project (original)",
+      "license": "MIT"
+    },
+    {
+      "file": "Google Fonts: DM Mono, Newsreader, Oswald",
+      "type": "font",
+      "kind": "remote-webfont",
+      "usage": "typography loaded from fonts.googleapis.com",
+      "origin": "Google Fonts",
+      "license": "SIL Open Font License 1.1 (commercial use permitted)"
     }
-  ]
+  ],
+  "text": {
+    "ui-and-copy": "All interface strings, product descriptions, paper/delivery/returns policy text (EN/中文/한국어) are original to this project.",
+    "print-titles": "Titles such as 'The Swing' are generic and not copied from any specific artwork; the images are original.",
+    "artist-names": "Edmund Greyle, Agatha Thorne, Percy Wick, Hester Vane, Ottoline Marsh, Silas Gloam, Perdita Nettle, Ambrose Pell and Clementine Ash are invented fictional names, not real artists.",
+    "disclaimer": "This is a demonstration storefront. Prices, delivery times and policies are fictional and must be replaced with real business data before any live commerce."
+  }
 }
