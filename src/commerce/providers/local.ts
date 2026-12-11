@@ -1,4 +1,4 @@
-import catalog from "../data/catalog.json";
+import catalog from "../../data/catalog.json";
 import type { CommerceProvider, AddLineInput } from "../provider";
 import type { Cart, CartLine, CheckoutResult, Money, OptionDef, Product } from "../types";
 import { CommerceError } from "../types";

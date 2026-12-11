@@ -53,7 +53,6 @@ test("all source modules and assets are present", async () => {
     "src/commerce/types.ts", "src/commerce/provider.ts", "src/commerce/client.ts",
     "src/commerce/config.ts", "src/commerce/index.ts", "src/commerce/react.tsx",
     "src/commerce/providers/local.ts", "src/commerce/providers/shopify.ts",
-    ".env.example",
     "public/favicon.svg",
   ];
   for (const f of files) assert.ok(await exists(f), `missing ${f}`);

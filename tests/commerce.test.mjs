@@ -15,7 +15,6 @@ const FILES = [
   "src/commerce/react.tsx",
   "src/commerce/providers/local.ts",
   "src/commerce/providers/shopify.ts",
-  ".env.example",
 ];
 
 test("commerce SDK module files are all present", async () => {
@@ -71,10 +70,12 @@ test("app is wired to the SDK as the cart source of truth", async () => {
 });
 
 test("env typing exposes the commerce switches and no secret is committed", async () => {
+  // The deploy pipeline strips .env* from the build, so the contract must live in
+  // shipped source, not only in the local .env.example template.
   const dts = await read("src/vite-env.d.ts");
   assert.match(dts, /VITE_COMMERCE_PROVIDER/);
   assert.match(dts, /VITE_SHOPIFY_STOREFRONT_TOKEN/);
-  const example = await read(".env.example");
-  assert.match(example, /VITE_SHOPIFY_STORE_DOMAIN=/);
+  const cfg = await read("src/commerce/config.ts");
+  assert.match(cfg, /VITE_SHOPIFY_STORE_DOMAIN/);
   assert.ok(!(await exists(".env")), "no real .env committed");
 });
