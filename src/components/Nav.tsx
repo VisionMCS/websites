@@ -17,6 +17,13 @@ export default function Nav({ scrolled, bagCount, wishCount, onNav, onBag, onLog
     <a href="#" onClick={(e) => { e.preventDefault(); onNav(target); }}><span>{label}</span></a>
   );
 
+  // Mobile dropdown item: run action, then close the menu.
+  const mlink = (fn: () => void, label: string, badge?: number) => (
+    <button className="mitem" onClick={() => { fn(); setMenu(null); }}>
+      <span>{label}</span>{badge && badge > 0 ? <em className="mbadge">{badge}</em> : null}
+    </button>
+  );
+
   return (
     <header className={"nav" + (scrolled ? " scrolled" : "")}>
       {menu && <div className="menu-backdrop" onClick={() => setMenu(null)} />}
@@ -85,6 +92,26 @@ export default function Nav({ scrolled, bagCount, wishCount, onNav, onBag, onLog
           )}
         </div>
       </div>
+
+      <button className="burger" aria-label="Menu" onClick={() => toggle("nav")}>
+        <svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6" /><line x1="3" y1="12" x2="21" y2="12" /><line x1="3" y1="18" x2="21" y2="18" /></svg>
+      </button>
+      {menu === "nav" && (
+        <div className="mobile-menu">
+          {mlink(() => onNav("gallery"), t.nav.index)}
+          {mlink(() => onNav("list"), t.nav.shop)}
+          {mlink(() => onOpenWishlist(), t.wishlist, wishCount)}
+          {mlink(() => onBag(), t.bag, bagCount)}
+          <div className="mrow">
+            {CURRENCIES.map((c) => (
+              <button key={c.code} className={"mchip" + (c.code === cur ? " on" : "")} onClick={() => setCur(c.code)}>{c.code}</button>
+            ))}
+            {LANGS.map((l) => (
+              <button key={l.code} className={"mchip lang" + (l.code === lang ? " on" : "")} onClick={() => setLang(l.code)}>{l.label}</button>
+            ))}
+          </div>
+        </div>
+      )}
     </header>
   );
 }

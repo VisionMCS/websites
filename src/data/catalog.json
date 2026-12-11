@@ -1,14 +1,46 @@
 {
   "asset": {
     "url": "./art/haunted-hall-sheet.jpg",
-    "sheet": { "w": 2368, "h": 3136 },
-    "cols": [[16, 784], [800, 1568], [1584, 2352]],
-    "rows": [[16, 1040], [1056, 2080], [2096, 3120]],
-    "inset": 6
+    "sheet": {
+      "w": 1600,
+      "h": 2119
+    },
+    "cols": [
+      [
+        11,
+        530
+      ],
+      [
+        541,
+        1059
+      ],
+      [
+        1070,
+        1589
+      ]
+    ],
+    "rows": [
+      [
+        11,
+        703
+      ],
+      [
+        714,
+        1405
+      ],
+      [
+        1416,
+        2108
+      ]
+    ],
+    "inset": 4
   },
   "geometry": {
     "pw": 1.36,
-    "phRatio": [1024, 768],
+    "phRatio": [
+      1024,
+      768
+    ],
     "py": 1.95,
     "r": 18,
     "rin": 12.2,
@@ -18,25 +50,104 @@
   },
   "descSuffix": ", painted in soft candlelit Victorian tones. Printed on archival paper with a soft matte finish.",
   "prints": [
-    { "t": "Lantern Ghost", "a": "Edmund Greyle", "y": 2024, "p": 60, "d": "A little sheet ghost in a lace collar carrying a lantern" },
-    { "t": "Lady in Lilac", "a": "Agatha Thorne", "y": 2024, "p": 65, "d": "A gentle ghost lady in a high-necked Victorian gown" },
-    { "t": "The Swing", "a": "Percy Wick", "y": 2023, "p": 55, "d": "A sheet ghost on a garden swing among the roses" },
-    { "t": "Mirror Guest", "a": "Hester Vane", "y": 2024, "p": 60, "d": "A shy ghost peeking out of a gilded oval mirror" },
-    { "t": "Night Tea", "a": "Ottoline Marsh", "y": 2023, "p": 55, "d": "A ghost taking tea by candlelight" },
-    { "t": "The Stairs", "a": "Silas Gloam", "y": 2024, "p": 60, "d": "Lantern-lit stairs with a tiny ghost at the top" },
-    { "t": "Moon Visitor", "a": "Perdita Nettle", "y": 2022, "p": 55, "d": "A ghost visitor resting by a moonlit window" },
-    { "t": "Candle Hour", "a": "Ambrose Pell", "y": 2024, "p": 60, "d": "A candle-lit hallway and a small ghost holding a candle" },
-    { "t": "Last Waltz", "a": "Clementine Ash", "y": 2023, "p": 65, "d": "Two ghosts waltzing beneath a chandelier" }
+    {
+      "t": "Lantern Ghost",
+      "a": "Edmund Greyle",
+      "y": 2024,
+      "p": 60,
+      "d": "A little sheet ghost in a lace collar carrying a lantern"
+    },
+    {
+      "t": "Lady in Lilac",
+      "a": "Agatha Thorne",
+      "y": 2024,
+      "p": 65,
+      "d": "A gentle ghost lady in a high-necked Victorian gown"
+    },
+    {
+      "t": "The Swing",
+      "a": "Percy Wick",
+      "y": 2023,
+      "p": 55,
+      "d": "A sheet ghost on a garden swing among the roses"
+    },
+    {
+      "t": "Mirror Guest",
+      "a": "Hester Vane",
+      "y": 2024,
+      "p": 60,
+      "d": "A shy ghost peeking out of a gilded oval mirror"
+    },
+    {
+      "t": "Night Tea",
+      "a": "Ottoline Marsh",
+      "y": 2023,
+      "p": 55,
+      "d": "A ghost taking tea by candlelight"
+    },
+    {
+      "t": "The Stairs",
+      "a": "Silas Gloam",
+      "y": 2024,
+      "p": 60,
+      "d": "Lantern-lit stairs with a tiny ghost at the top"
+    },
+    {
+      "t": "Moon Visitor",
+      "a": "Perdita Nettle",
+      "y": 2022,
+      "p": 55,
+      "d": "A ghost visitor resting by a moonlit window"
+    },
+    {
+      "t": "Candle Hour",
+      "a": "Ambrose Pell",
+      "y": 2024,
+      "p": 60,
+      "d": "A candle-lit hallway and a small ghost holding a candle"
+    },
+    {
+      "t": "Last Waltz",
+      "a": "Clementine Ash",
+      "y": 2023,
+      "p": 65,
+      "d": "Two ghosts waltzing beneath a chandelier"
+    }
   ],
   "opts": {
-    "Paper": ["Art Paper", "Fine Art Paper", "Recycled Paper"],
-    "Size": ["11.7 × 16.5\" (A3)", "16.5 × 23.4\" (A2)", "23.4 × 33.1\" (A1)", "33.1 × 46.8\" (A0)"],
-    "Signature": ["Unsigned", "Signed and Numbered"],
-    "Frame": ["Unframed", "Classic Frame", "Framed Canvas"]
+    "Paper": [
+      "Art Paper",
+      "Fine Art Paper",
+      "Recycled Paper"
+    ],
+    "Size": [
+      "11.7 × 16.5\" (A3)",
+      "16.5 × 23.4\" (A2)",
+      "23.4 × 33.1\" (A1)",
+      "33.1 × 46.8\" (A0)"
+    ],
+    "Signature": [
+      "Unsigned",
+      "Signed and Numbered"
+    ],
+    "Frame": [
+      "Unframed",
+      "Classic Frame",
+      "Framed Canvas"
+    ]
   },
   "acc": [
-    { "h": "Paper & Sizes", "body": "Art Paper is a smooth 200 gsm matte stock. Fine Art Paper is a 310 gsm cotton rag with a soft texture. Recycled Paper is 100% post-consumer fibre." },
-    { "h": "Delivery Info", "body": "Prints are made to order and ship rolled in a tube within 3–5 working days. Framed pieces ship flat within 7–10 working days." },
-    { "h": "Returns Policy", "body": "Unframed prints can be returned within 30 days in their original tube. Signed editions are final sale." }
+    {
+      "h": "Paper & Sizes",
+      "body": "Art Paper is a smooth 200 gsm matte stock. Fine Art Paper is a 310 gsm cotton rag with a soft texture. Recycled Paper is 100% post-consumer fibre."
+    },
+    {
+      "h": "Delivery Info",
+      "body": "Prints are made to order and ship rolled in a tube within 3–5 working days. Framed pieces ship flat within 7–10 working days."
+    },
+    {
+      "h": "Returns Policy",
+      "body": "Unframed prints can be returned within 30 days in their original tube. Signed editions are final sale."
+    }
   ]
 }

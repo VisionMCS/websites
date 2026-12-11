@@ -90,6 +90,13 @@ export class GalleryEngine {
   private intro: { active: boolean; cur: () => Pose } = { active: false, cur: () => this.curPose() };
   private last = 0;
   private startTimer: number | undefined;
+  // smoothness controls / 流畅度控制
+  private dprCap = 1.75;          // ceiling on device-pixel-ratio (fill-rate governor)
+  private dprCur = 1.75;          // live DPR the renderer is running at
+  private fpsEMA = 60;            // smoothed frames-per-second estimate
+  private lastAdapt = 0;          // last time we adjusted quality
+  private wp!: Pose;              // cached walk pose (walkPose only depends on isSmall)
+  private _gp: Pose = { r: 0, yaw: 0, y: 0, pitch: 0 };  // scratch pose for the glide branch
 
   constructor(canvas: HTMLCanvasElement, cb: EngineCallbacks) {
     this.canvas = canvas;
@@ -97,8 +104,11 @@ export class GalleryEngine {
   }
 
   init(): void {
-    const renderer = (this.renderer = new THREE.WebGLRenderer({ canvas: this.canvas, antialias: true }));
-    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    const renderer = (this.renderer = new THREE.WebGLRenderer({ canvas: this.canvas, antialias: true, powerPreference: "high-performance" }));
+    this.dprCap = isSmall() ? 1.5 : 1.75;
+    this.dprCur = Math.min(devicePixelRatio, this.dprCap);
+    this.wp = this.walkPose();
+    renderer.setPixelRatio(this.dprCur);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.NoToneMapping;
     const scene = (this.scene = new THREE.Scene());
@@ -131,9 +141,13 @@ export class GalleryEngine {
     for (let k = 0; k < 24; k++) this.buildGroup((k + 0.5) * ((2 * Math.PI) / 24), 12.22, "inner", (k + 4) % 9);
 
     this.th = this.D(); this.target = this.D();
-    this.startTimer = window.setTimeout(() => this.tryStart(), 4000);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { this.fontsReady = true; this.rebuildLabels(); this.tryStart(); });
-    else { this.fontsReady = true; this.rebuildLabels(); this.tryStart(); }
+    // Reveal is gated on the artwork TEXTURE only. Web fonts (Google Fonts) can stall
+    // for seconds on slow/blocked networks; they must NOT keep the gallery hidden behind
+    // the veil. Labels render with fallbacks first, then refresh once fonts arrive.
+    // The timer is a hard safety net: even if the texture request itself hangs, reveal.
+    this.startTimer = window.setTimeout(() => { this.artReady = true; this.tryStart(); }, 2000);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { this.fontsReady = true; this.rebuildLabels(); });
+    else this.fontsReady = true;
 
     this.last = this.nowT();
     this.loop();
@@ -210,17 +224,35 @@ export class GalleryEngine {
 
   private loop(): void {
     requestAnimationFrame(() => this.loop());
-    const t = this.nowT(); const dt = Math.min(Math.max(t - this.last, 0), 0.05); this.last = t;
+    const t = this.nowT(); const rawDt = Math.max(t - this.last, 1e-4); const dt = Math.min(rawDt, 0.05); this.last = t;
+    // rolling FPS estimate (EMA), independent of the step-length clamp below
+    this.fpsEMA += (1 / rawDt - this.fpsEMA) * 0.1;
     if (this.intro.active) this.poseToCam(this.intro.cur());
     else if (this.glide) {
       const p = (t - this.glide.t0) / this.glide.dur; const to = this.glide.to;
       if (p >= 1) { this.th = to.th || this.th; this.poseToCam(to); this.glide = null; if (to._mode) this.setMode(to._mode as "walk" | "focus", to._focused || null); if (this.mode === "walk") this.target = this.th; }
-      else { const w: Pose = { r: 0, yaw: 0, y: 0, pitch: 0 }; w.th = lerpC(this.glide.from.th || 0, to.th || 0, easeQout(p)); w.yaw = lerpC(this.glide.from.yaw, to.yaw, easeQuad(p)); w.r = lerpC(this.glide.from.r, to.r, easeCub(p)); w.y = lerpC(this.glide.from.y, to.y, easeCub(p)); w.pitch = lerpC(this.glide.from.pitch || 0, to.pitch || 0, easeCub(p)); this.poseToCam(w); }
+      else { const w = this._gp; w.th = lerpC(this.glide.from.th || 0, to.th || 0, easeQout(p)); w.yaw = lerpC(this.glide.from.yaw, to.yaw, easeQuad(p)); w.r = lerpC(this.glide.from.r, to.r, easeCub(p)); w.y = lerpC(this.glide.from.y, to.y, easeCub(p)); w.pitch = lerpC(this.glide.from.pitch || 0, to.pitch || 0, easeCub(p)); this.poseToCam(w); }
     } else {
-      if (this.mode === "walk") { this.th += (this.target - this.th) * (RM ? 1 : 1 - Math.exp(-dt / 0.36)); this.poseToCam(Object.assign({}, this.walkPose(), { th: this.th })); }
+      if (this.mode === "walk") { this.th += (this.target - this.th) * (RM ? 1 : 1 - Math.exp(-dt / 0.36)); this.wp.th = this.th; this.poseToCam(this.wp); }
       else if (this.focused) this.poseToCam(this.focusPose(this.groups[this.focused.gi].wall, this.focused.th));
     }
+    this.adaptQuality(t);
     this.renderer.render(this.scene, this.camera);
+  }
+
+  // Adaptive resolution / 自适应分辨率: step device-pixel-ratio down (never below 1) while
+  // frames are low, and back up toward dprCap once the frame budget comfortably clears 60.
+  // Bounded 0.25 steps + a 0.5s cooldown prevent oscillation; visual change is imperceptible
+  // because this is a soft 3D scene, not pixel art. Disabled under prefers-reduced-motion.
+  private adaptQuality(t: number): void {
+    if (RM || t - this.lastAdapt < 0.5) return;
+    let next = this.dprCur;
+    if (this.fpsEMA < 48) next = Math.max(1.0, this.dprCur - 0.25);
+    else if (this.fpsEMA > 57) next = Math.min(this.dprCap, this.dprCur + 0.25);
+    if (Math.abs(next - this.dprCur) < 0.01) return;
+    this.dprCur = next; this.lastAdapt = t;
+    this.renderer.setPixelRatio(next);
+    this.renderer.setSize(innerWidth, innerHeight, false);
   }
 
   private setMode(mode: "walk" | "focus", focused: { gi: number; th: number } | null): void { this.mode = mode; this.focused = focused; this.cb.onState({ mode, focusedGi: focused ? focused.gi : null }); }
@@ -230,7 +262,7 @@ export class GalleryEngine {
   private onArtReady(): void { this.artReady = true; this.tryStart(); }
 
   tryStart(): void {
-    if (this.started || !(this.artReady && this.fontsReady)) return;
+    if (this.started || !this.artReady) return;
     this.started = true; this.introDone = true; if (this.startTimer) clearTimeout(this.startTimer);
     this.canvas.style.opacity = "1";
     const veil = document.getElementById("veil");
@@ -278,6 +310,9 @@ export class GalleryEngine {
   findOuterCopyFor(pi: number): number { let best = 0, bd = 9; this.groups.forEach((g, ix) => { if (g.pi === pi && g.wall === "outer") { const d = Math.abs(this.nearestTh(g.angle) - this.th); if (d < bd) { bd = d; best = ix; } } }); return best; }
 
   resize(w: number, h: number): void {
+    this.wp = this.walkPose();                 // refresh cached pose on breakpoint change
+    this.dprCap = isSmall() ? 1.5 : 1.75;      // update the quality ceiling for the new viewport
+    if (this.dprCur > this.dprCap) { this.dprCur = this.dprCap; this.renderer.setPixelRatio(this.dprCur); }
     this.renderer.setSize(w, h, false);
     this.camera.aspect = w / h; this.camera.fov = w >= h ? 56 : 70; this.camera.updateProjectionMatrix();
   }

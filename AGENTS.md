@@ -43,6 +43,18 @@ Read `README.md`, `DESIGN.md` and `template.json` before editing.
   用户指定文案保持原样（导航、提示、商品页选项标签、手风琴正文、抽屉、列表）。
 - Respect `prefers-reduced-motion`: no intro, glide or flyer; instant jumps.
   尊重 `prefers-reduced-motion`：无入场、缓动与飞行动画，直接跳转。
+- **Box-shadow + overflow ⇒ reserve padding.** A `box-shadow` that spreads outward (e.g. the
+  mat/frame `0 0 0 Npx`) or a hover `translateY` draws OUTSIDE the element; any scroll/clip
+  ancestor (`overflow:auto/hidden/scroll` — note `overflow-x:auto` also makes `overflow-y:auto`)
+  will cut it off unless that ancestor has padding ≥ the outward spread (+ transform offset).
+  Applies to `.band-cards` (card frame `7*--w` + hover `-4*--w` ⇒ ≥12px), `.ditems` (drawer thumb
+  `5px` ⇒ 8px) and any future scroll row of shadowed tiles. Verify the shadow is fully visible,
+  not just that layout looks unshifted.
+  **box-shadow 与 overflow 必须配合 padding。** 向外扩散的 `box-shadow`（如画框 `0 0 0 Npx`）或
+  hover `translateY` 会画在元素外侧；任何裁剪/滚动祖先（`overflow:auto/hidden/scroll`，且
+  `overflow-x:auto` 会让 `overflow-y` 也变 auto）都会把它切掉，除非该祖先预留 ≥ 外扩量（含位移）
+  的 padding。适用于 `.band-cards`（画框 `7*--w` + hover `-4*--w` ⇒ ≥12px）、`.ditems`（缩略图 `5px`
+  ⇒ 8px）及今后任何带阴影图块的滚动行。务必确认阴影完整可见，而不只是布局没挪位。
 
 ## Checks / 检查
 

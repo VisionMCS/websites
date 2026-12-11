@@ -12,7 +12,7 @@ img{display:block;max-width:100%}
 .nav.scrolled{background:var(--page);box-shadow:inset 0 -1px 0 var(--ink-15)}
 .nav .logo{font-family:var(--serif);font-weight:500;font-size:calc(21 * var(--u));letter-spacing:-.01em;margin-right:calc(36 * var(--u));opacity:1;cursor:pointer}
 .nav .links{display:flex;gap:calc(22 * var(--u));font-family:var(--serif);font-size:calc(13.5 * var(--u))}
-.nav .links a{opacity:.85;min-height:24px}
+.nav .links a{opacity:.85;min-height:24px;display:flex;align-items:center}
 .nav .links a:hover{opacity:1}
 .nav .links a span,.nav .logo span{display:block}
 .nav .right{margin-left:auto;display:flex;align-items:center;gap:calc(14 * var(--u))}
@@ -77,8 +77,9 @@ h1.headline{font-family:var(--cond);font-weight:600;font-size:calc(170 * var(--u
   border-radius:99px;opacity:0;transition:opacity .12s;pointer-events:none;transform:translate(-50%,-50%);white-space:nowrap}
 #page{position:fixed;inset:0;z-index:15;background:var(--page);overflow-y:auto;overflow-x:hidden}
 .p-wrap{padding:calc(96 * var(--w)) 0 0}
-.p-grid{display:grid;grid-template-columns:calc(712 * var(--w)) calc(638 * var(--w))}
-.p-left{position:sticky;top:calc(96 * var(--w));padding-left:calc(184 * var(--w));width:calc(544 * var(--w));align-self:start}
+.p-grid{display:grid;grid-template-columns:minmax(0,712fr) minmax(0,638fr);gap:calc(20 * var(--w));
+  width:100%;max-width:calc(1350 * var(--w));margin:0 auto}
+.p-left{position:sticky;top:calc(96 * var(--w));padding-left:calc(120 * var(--w));width:100%;max-width:calc(600 * var(--w));align-self:start}
 .p-img{width:calc(360 * var(--w));aspect-ratio:3/4.08;box-shadow:0 0 0 calc(10 * var(--w)) var(--mat),0 calc(2 * var(--w)) calc(10 * var(--w)) calc(10 * var(--w)) rgba(58,53,80,.12);background:#1b1922}
 .p-img.cloak{opacity:0}
 .p-img.frame1{box-shadow:0 0 0 calc(4 * var(--w)) #C99A63,0 0 0 calc(10 * var(--w)) var(--mat),0 calc(2 * var(--w)) calc(10 * var(--w)) calc(10 * var(--w)) rgba(58,53,80,.12)}
@@ -121,10 +122,12 @@ h1.headline{font-family:var(--cond);font-weight:600;font-size:calc(170 * var(--u
 .acc .row.open .pm{transform:rotate(45deg)}
 .acc .body{max-height:0;overflow:hidden;transition:max-height .3s}
 .acc .body p{margin:0 0 calc(16 * var(--w));font-size:max(11px,calc(13.5 * var(--w)));line-height:1.6;color:var(--ink-60);max-width:calc(560 * var(--w))}
-.band{margin-top:calc(70 * var(--w));background:var(--band);padding:calc(36 * var(--w)) 0 calc(80 * var(--w)) calc(48 * var(--w));opacity:0;transition:opacity .15s}
+.band{margin-top:calc(70 * var(--w));background:var(--band);padding:calc(36 * var(--w)) calc(48 * var(--w)) calc(80 * var(--w));opacity:0;transition:opacity .15s}
 .band.in{opacity:1}
-.band h3{font-family:var(--cond);font-weight:600;font-size:calc(38 * var(--w));margin:0 0 0 calc(-15 * var(--w));text-transform:uppercase}
-.band-cards{display:flex;gap:calc(87 * var(--w));margin-top:calc(26 * var(--w));padding-right:calc(48 * var(--w))}
+.band h3{font-family:var(--cond);font-weight:600;font-size:calc(38 * var(--w));margin:0;max-width:100%;text-transform:uppercase}
+.band-cards{display:flex;gap:calc(87 * var(--w));margin-top:calc(26 * var(--w));overflow-x:auto;
+  padding:calc(12 * var(--w)) calc(8 * var(--w));scrollbar-width:none}
+.band-cards::-webkit-scrollbar{display:none}
 .card{width:calc(168 * var(--w));cursor:pointer}
 .card .cimg{width:100%;aspect-ratio:3/4;box-shadow:0 0 0 calc(7 * var(--w)) var(--mat);background:#1b1922;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
 .card:hover .cimg{transform:translateY(calc(-4 * var(--w)))}
@@ -196,8 +199,8 @@ h1.headline{font-family:var(--cond);font-weight:600;font-size:calc(170 * var(--u
   .opt .chips .fchip{width:min(calc((100vw - 60px)/3),190px);height:118px}
   .buy .add{font-size:16px}
   .acc .q{height:46px}
-  .band{margin-top:40px;padding:30px 0 60px}.band h3{font-size:30px}
-  .band-cards{gap:16px;overflow-x:auto;padding-left:max(20px,calc((100vw - 640px)/2));scroll-snap-type:x mandatory}
+  .band{margin-top:40px;padding:30px 20px 60px}.band h3{font-size:30px}
+  .band-cards{gap:16px;overflow-x:auto;margin:0 -20px;padding:12px 20px;scroll-snap-type:x mandatory}
   .band-cards .card{width:150px;flex:none;scroll-snap-align:start}
   #list{padding:90px 20px 60px}#list h2{font-size:28px}
   .l-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
@@ -275,4 +278,57 @@ h1.headline{font-family:var(--cond);font-weight:600;font-size:calc(170 * var(--u
 }
 @media (prefers-reduced-motion:reduce){
   *{transition:none!important;animation:none!important}
+}
+
+/* ══ Cross-device adaptation · 各端适配 ══════════════════════════ */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+
+/* mobile hamburger toggle + panel (hidden on desktop) */
+.burger{display:none;position:relative;z-index:31;width:40px;height:40px;padding:8px;background:none;border:0;cursor:pointer}
+.burger svg{width:24px;height:24px;stroke:var(--ink);fill:none;stroke-width:1.7;stroke-linecap:round}
+.mobile-menu{display:none}
+
+/* large displays / 大屏: stop the fluid scale past the 1440 design width so the
+   DOM pages keep a comfortable measure and centre instead of stretching edge-to-edge. */
+/* large displays / 大屏: keep the pre-existing width-driven scale (fills the
+   viewport like before) but clamp the factor so ultrawide never stretches
+   endlessly. NOTE: min() args must all be LENGTHS — a bare number (e.g. 1.2)
+   would silently invalidate --w and collapse every calc(var(--w)) to 0px. */
+@media (min-width:1441px){
+  :root{--w:min(100vw/1440, 1.2px)}
+  .page-inner{max-width:calc(1160 * var(--w));margin-left:auto;margin-right:auto}
+}
+
+/* small & portrait screens: surface the hamburger + mobile menu */
+@media (max-width:819px), (orientation:portrait) and (max-width:1100px), (orientation:landscape) and (max-height:500px){
+  .burger{display:block}
+  .mobile-menu{display:flex;position:fixed;top:calc(52px + env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));
+    z-index:31;flex-direction:column;gap:2px;min-width:min(74vw,244px);background:var(--drawer);
+    border:1px solid var(--ink-15);border-radius:14px;padding:8px;box-shadow:0 18px 50px rgba(0,0,0,.5)}
+  .mobile-menu .mitem{display:flex;align-items:center;justify-content:space-between;height:44px;padding:0 12px;border:0;border-radius:9px;
+    background:none;color:var(--ink);font-family:var(--cond);font-weight:500;letter-spacing:.06em;font-size:15px;text-align:left}
+  .mobile-menu .mitem:hover{background:rgba(255,255,255,.06)}
+  .mobile-menu .mbadge{font-family:var(--mono);font-size:12px;color:var(--chip-on);font-style:normal}
+  .mobile-menu .mrow{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;padding-top:8px;border-top:1px solid var(--ink-15)}
+  .mobile-menu .mchip{height:32px;padding:0 10px;border:1px solid var(--ink-35);border-radius:99px;background:none;color:var(--ink-60);
+    font-family:var(--mono);font-size:12px;cursor:pointer}
+  .mobile-menu .mchip.on{background:var(--chip-on);border-color:var(--chip-on);color:var(--chip-ink)}
+  .mobile-menu .mchip.lang{font-family:var(--cond);letter-spacing:.02em}
+}
+
+/* safe-area insets for notched phones — 安全区适配 (portrait) */
+@media (max-width:819px){
+  .nav{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+  .page{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
+  #list{padding-bottom:calc(60px + env(safe-area-inset-bottom))}
+  .arrows{bottom:calc(24px + env(safe-area-inset-bottom))}
+  .toggle{bottom:calc(30px + env(safe-area-inset-bottom))}
+  .caption{bottom:calc(100px + env(safe-area-inset-bottom))}
+  .drawer{padding-bottom:calc(22px + env(safe-area-inset-bottom))}
+  .p-right{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+}
+/* safe-area — landscape short screens */
+@media (orientation:landscape) and (max-height:500px){
+  .arrows,.toggle{bottom:calc(16px + env(safe-area-inset-bottom))}
+  .hint{bottom:calc(58px + env(safe-area-inset-bottom))}
 }
