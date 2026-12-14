@@ -25,7 +25,7 @@ An original DTC beauty lookbook template adapted from the `templates/brand` base
 ## 未实现 / 范围外 / Out of scope
 - 独立商品列表页 PLP（`/shop/`，分类筛选）与商品详情页 PDP（`/products/{id}/`）：已实现；look↔产品双向数据关系已打通。
 - 首页 IG 瓦片流可购物：点击弹 lightbox，图上产品标注点为精致小圆点（悬停出产品名气泡，非数字），右侧推荐单品可加购物袋原型并链接 PDP。
-- Fan-Faves 真实视频：卡进入视口/悬停/获焦自动播放（静音循环），点击进入全屏层级播放器（带声音与控件、切换、Shop this look）。
+- Fan-Faves 真实视频：**仅鼠标悬停/键盘获焦时播放对应单张**（静音循环，`preload="none"` 不预拉流），移开即暂停并回到封面；**取消进入视口自动播放，多张不再同时起播**；点击进入全屏层级播放器（带声音与控件、切换、Shop this look）。触屏无 hover，直接点击进全屏播放器即可。
 - 购物车/结算/表单/后端：模板无运行期后端，Add to bag 与层级播放器均为不可用原型（仅本地演示，不伪造下单成功）；GSAP/ScrollTrigger 入场动效、视差滚动为后续增强项。
 
 ## 命令 / Commands
@@ -56,3 +56,16 @@ An original DTC beauty lookbook template adapted from the `templates/brand` base
 ### 本地预览 404 跳转 / Local preview 404 redirect
 - 线上静态托管（GitHub Pages）对任意错误路径自动返回根 `404.html`。
 - 本地 `vite preview` 无此机制，故 `vite.config.ts` 内置 `preview-not-found` 中间件：把未命中静态文件的 GET 页面路径按语言重定向到对应 404 页（`/zh/xxx`→`/zh/404/`、`/ko/xxx`→`/ko/404/`、其余→`/404.html`）。真实页面与带扩展名资源不受影响。
+
+## Phase 3 — Commerce SDK adapter (电商能力适配层)
+后端接入点统一收敛到 **`src/services/sdk.ts`**：UI 组件只依赖 `CommerceSDK` 接口类型，不再直接调用 `cart.ts` 的加购或"伪造成功"。
+
+- **接口 / Interface**：`addToBag(item, qty?)`、`placeOrder(payload)`、`subscribe(email)`、`sendContact(payload)`。后三者返回 `{ ok, prototype?, orderId?, error? }`，UI 按结果渲染"提交中 / 原型提示 / 成功(订单号) / 失败"四态。
+- **默认实现 `prototypeSDK`**：加购委托 `cart.ts` 本地持久化（行为不变）；下单 / 订阅 / 联系**不发起任何网络请求**，只返回 `prototype:true`，界面继续显示诚实的原型提示——满足平台"原型不得伪造发送/下单"的约束。
+- **注入后端 SDK / Wire a real backend**（二选一，均无需改动 UI）：
+  1. 在应用水合前调用 `configureCommerceSDK({ placeOrder, subscribe, sendContact, addToBag })` 传入真实实现（可在 `main.tsx` 引入后端 SDK 包处完成）。
+  2. 后端脚本在全局挂 `globalThis.__LUMIERE_SDK__`（部分实现即可，缺省项回落到原型），`getSDK()` 会在首次访问时自动接管。
+- **调用点已迁移 / Routed through the seam**：`ProductPage` 加购、IG 可购物 `SocialLightbox` 加购 → `getSDK().addToBag`；`/checkout/` 提交订单 → `getSDK().placeOrder`（含 disabled/提交中态与成功订单号、失败文案）；`Newsletter` 订阅 → `getSDK().subscribe`（成功/失败状态替代原来的 `preventDefault` 静默）。
+- **联系 / Contact**：现为可真实使用的 `mailto:`，保留不改；`CommerceSDK.sendContact` 已预留，后端提供表单接口时直接接管。
+- **虚拟试妆 / Virtual try-on**：`TryOn` 为静态展示区，无副作用动作，暂不接入 SDK；后续如接 AR/试妆服务，可仿照本层再加 `tryOn()` 方法。
+- **三语新增文案键**：`ui.checkoutSubmitting / checkoutConfirmed / checkoutFailed / newsletterSubmitting / newsletterSubscribed / newsletterFailed`（三语 shape 已校验一致，`checkoutConfirmed` 含 `{orderId}` 占位符）。

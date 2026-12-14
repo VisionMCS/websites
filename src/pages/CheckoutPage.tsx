@@ -3,10 +3,36 @@ import { site, asset } from "../content";
 import { pageUrl } from "../content/links";
 import { useBag } from "../content/useCart";
 import { formatMoney } from "../content/cart";
+import { getSDK } from "../services/sdk";
 
 export function CheckoutPage() {
   const { items, subtotal, symbol, count } = useBag();
-  const [placed, setPlaced] = useState(false);
+  const [status, setStatus] = useState<
+    "idle" | "submitting" | "prototype" | "confirmed" | "failed"
+  >("idle");
+  const [orderId, setOrderId] = useState("");
+  const currency = symbol; // reuse bag symbol as a stable currency marker
+
+  async function placeOrder() {
+    setStatus("submitting");
+    const result = await getSDK().placeOrder({
+      lines: items.map((item) => ({
+        id: item.id,
+        name: item.name,
+        price: item.price,
+        size: item.size ?? "",
+        qty: item.qty,
+      })),
+      total: formatMoney(symbol, subtotal),
+      currency,
+      count,
+    });
+    if (result.prototype) setStatus("prototype");
+    else if (result.ok && result.orderId) {
+      setOrderId(result.orderId);
+      setStatus("confirmed");
+    } else setStatus("failed");
+  }
   return (
     <article className="container section checkout-page">
       <nav className="breadcrumbs" aria-label={site.ui.navigation}>
@@ -70,12 +96,23 @@ export function CheckoutPage() {
             <button
               type="button"
               className="button-primary checkout-place"
-              onClick={() => setPlaced(true)}
+              disabled={status === "submitting"}
+              onClick={() => void placeOrder()}
             >
-              {site.ui.checkoutPlaceOrder}
+              {status === "submitting"
+                ? site.ui.checkoutSubmitting
+                : site.ui.checkoutPlaceOrder}
             </button>
-            {placed && (
+            {status === "prototype" && (
               <p className="bag-added">✓ {site.ui.checkoutPlaced}</p>
+            )}
+            {status === "confirmed" && (
+              <p className="bag-added">
+                ✓ {site.ui.checkoutConfirmed.replace("{orderId}", orderId)}
+              </p>
+            )}
+            {status === "failed" && (
+              <p className="checkout-error">{site.ui.checkoutFailed}</p>
             )}
             <p className="prototype-note">{site.ui.prototypeNote}</p>
             <a className="text-link" href={pageUrl("shop")}>

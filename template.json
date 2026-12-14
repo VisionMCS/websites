@@ -36,7 +36,7 @@
     "social-grid",
     "shoppable-social-lightbox",
     "fan-faves-carousel",
-    "autoplay-video-carousel",
+    "hover-to-play-video-carousel",
     "layered-video-player",
     "email-signup-prototype",
     "brand-story",
@@ -48,7 +48,10 @@
     "persistent-cart",
     "custom-404-page",
     "footer-navigation",
-    "per-page-seo-meta"
+    "per-page-seo-meta",
+    "commerce-sdk-adapter",
+    "sdk-backed-checkout",
+    "sdk-backed-newsletter"
   ],
   "requiredRuntimeCapabilities": [],
   "designReference": "https://kyliecosmetics.com/en-cn/pages/kylies-looks",

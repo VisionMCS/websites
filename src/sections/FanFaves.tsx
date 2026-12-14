@@ -1,12 +1,14 @@
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { site, asset } from "../content";
 import type { SiteContent } from "../content/types";
 import { VideoLightbox } from "./VideoLightbox";
 
 type Item = SiteContent["fanFaves"]["items"][number];
 
-// A single autoplaying preview card: it plays when scrolled into view, hovered
-// or focused, and pauses when it leaves the viewport. 进入视口/悬停/获焦即自动播放，离开暂停。
+// A single preview card that plays ONLY while hovered (or keyboard-focused) and
+// pauses back to its cover frame on leave. No viewport-based autoplay, so cards
+// never play all at once. 仅在鼠标悬停（或键盘获焦）时播放，移开即暂停回封面；
+// 取消进入视口自动播放，避免多张视频同时起播。
 function FaveCard({
   item,
   index,
@@ -16,31 +18,28 @@ function FaveCard({
   index: number;
   onOpen: (index: number) => void;
 }) {
-  const ref = useRef<HTMLButtonElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
-  useEffect(() => {
-    const node = ref.current;
-    if (!node) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        const video = videoRef.current;
-        if (!video) return;
-        if (entry.isIntersecting) video.play().catch(() => {});
-        else video.pause();
-      },
-      { threshold: 0.6 },
-    );
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, []);
+  const play = () => {
+    const video = videoRef.current;
+    if (!video) return;
+    video.currentTime = 0;
+    void video.play().catch(() => {});
+  };
+  const stop = () => {
+    const video = videoRef.current;
+    if (!video) return;
+    video.pause();
+    video.currentTime = 0;
+  };
   return (
     <button
       type="button"
       className="fanfave-card"
-      ref={ref}
       onClick={() => onOpen(index)}
-      onMouseEnter={() => videoRef.current?.play().catch(() => {})}
-      onFocus={() => videoRef.current?.play().catch(() => {})}
+      onMouseEnter={play}
+      onMouseLeave={stop}
+      onFocus={play}
+      onBlur={stop}
       aria-label={`${site.fanFaves.watchLabel}: ${item.label}`}
     >
       <video
@@ -51,7 +50,7 @@ function FaveCard({
         muted
         loop
         playsInline
-        preload="metadata"
+        preload="none"
         aria-hidden="true"
       />
       <span className="fanfave-play" aria-hidden="true">
@@ -65,8 +64,9 @@ function FaveCard({
   );
 }
 
-// Horizontal autoplaying video carousel, echoing the reference "Holiday fan-faves".
-// 横向自动播放视频轮播，呼应参考站 "Holiday fan-faves"；点击进入层级播放器。
+// Horizontal video carousel that previews on hover and opens the layered player
+// on click, echoing the reference "Holiday fan-faves".
+// 横向视频轮播：悬停预览、点击进入层级播放器，呼应参考站 "Holiday fan-faves"。
 export function FanFaves() {
   const items = site.fanFaves.items;
   const trackRef = useRef<HTMLDivElement>(null);

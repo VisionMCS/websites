@@ -2,7 +2,7 @@ import { useState } from "react";
 import { site, asset, contentId } from "../content";
 import { pageUrl } from "../content/links";
 import { Arrow } from "../components/Arrow";
-import { addToBag } from "../content/cart";
+import { getSDK } from "../services/sdk";
 
 export function ProductPage() {
   const product = site.products.find((item) => item.id === contentId);
@@ -61,7 +61,7 @@ export function ProductPage() {
             type="button"
             className="button-primary add-to-bag"
             onClick={() => {
-              addToBag({
+              getSDK().addToBag({
                 id: product.id,
                 name: product.name,
                 price: product.price,

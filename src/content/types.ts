@@ -215,6 +215,13 @@ export interface SiteContent {
     checkoutPlaceOrder: string;
     checkoutEmpty: string;
     checkoutPlaced: string;
+    // SDK-backed async states (checkout + newsletter)
+    checkoutSubmitting: string;
+    checkoutConfirmed: string;
+    checkoutFailed: string;
+    newsletterSubmitting: string;
+    newsletterSubscribed: string;
+    newsletterFailed: string;
     // 404 / footer information architecture
     notFoundTitle: string;
     notFoundIntro: string;

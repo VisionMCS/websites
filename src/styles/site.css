@@ -2028,3 +2028,20 @@ a.product-card {
   margin-top: 36px;
   flex-wrap: wrap;
 }
+
+/* SDK-backed async feedback states (checkout + newsletter) */
+.button-primary:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+.newsletter-status {
+  grid-column: 1 / -1;
+  font-size: 14px;
+  color: var(--color-accent-hover);
+}
+.newsletter-status-error,
+.checkout-error {
+  font-size: 14px;
+  color: #b3402f;
+  margin-top: 12px;
+}

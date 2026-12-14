@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { site, asset } from "../content";
 import { pageUrl } from "../content/links";
-import { addToBag } from "../content/cart";
+import { getSDK } from "../services/sdk";
 import type { SiteContent } from "../content/types";
 
 type Item = SiteContent["social"]["items"][number];
@@ -111,7 +111,7 @@ export function SocialLightbox({
                   type="button"
                   className="button-primary lightbox-add"
                   onClick={() => {
-                    addToBag({
+                    getSDK().addToBag({
                       id: product.id,
                       name: product.name,
                       price: product.price,
