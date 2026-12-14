@@ -10,6 +10,10 @@
   </head>
   <body>
     <div id="root"></div>
+    <!-- Layout iframe SDK: reports embedded height + anchors to the site console.
+         Inert when the page is opened on its own. 布局 iframe SDK：向站点控制台
+         上报内嵌高度与锚点；独立打开时自动惰性，不影响页面。 -->
+    <script src="./website-sdk.js"></script>
     <script type="module" src="./src/main.tsx"></script>
   </body>
 </html>

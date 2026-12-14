@@ -38,6 +38,12 @@ export function renderHtml(shell, page) {
     )
     .replaceAll('"./assets/', () => `"${page.root}assets/`)
     .replace('"./favicon.svg"', () => `"${page.root}favicon.svg"`)
+    // The layout SDK ships from public/, so every generated page must point it at
+    // the version root regardless of how deep the page path is. Relative and
+    // Vite-absolute forms are both tolerated.
+    // 布局 SDK 来自 public/，每个生成页面都要指向站点根目录；同时兼容相对与
+    // Vite 绝对写法。
+    .replace(/(?:\.\/|\/)website-sdk\.js/, () => `${page.root}website-sdk.js`)
     .replace(
       '<div id="root"></div>',
       () => `<div id="root">${page.html}</div>`,

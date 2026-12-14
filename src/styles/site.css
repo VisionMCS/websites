@@ -1733,6 +1733,111 @@
   }
 }
 
+/* ── Cinematic layer (this round) / 本轮电影感动效层 ──────────────────────
+   Enabled only under `.js-motion` (set in main.tsx when motion is allowed).
+   Every effect degrades to a fully visible, static page under
+   `prefers-reduced-motion` or without JavaScript.
+   仅在 `.js-motion` 下启用；reduced-motion 或无 JS 时全部退化为完全可见的静态页。 */
+
+/* Reading progress bar / 阅读进度条 */
+.scroll-progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 3px;
+  z-index: 30;
+  pointer-events: none;
+}
+.scroll-progress-bar {
+  height: 100%;
+  width: 100%;
+  transform: scaleX(0);
+  transform-origin: left;
+  background: linear-gradient(90deg, var(--color-accent), var(--color-signal));
+}
+@media (prefers-reduced-motion: reduce), (max-width: 700px) {
+  .scroll-progress {
+    display: none;
+  }
+}
+
+/* Split-line heading reveal / 逐行标题揭示 */
+.js .split .split-line {
+  display: block;
+  overflow: hidden;
+}
+.js .split .split-inner {
+  display: block;
+  transform: translateY(112%);
+  transition: transform 0.72s var(--ease);
+}
+.js .split.is-visible .split-inner {
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .js .split .split-inner {
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Hero parallax wrapper / 首屏视差包裹层 */
+.hero-parallax {
+  position: relative;
+}
+.js-motion .hero-parallax {
+  will-change: transform;
+}
+
+/* Ken Burns breathing on the hero photograph / 首屏照片的缓慢呼吸运镜 */
+.js-motion .hero-visual {
+  overflow: hidden;
+}
+.js-motion .hero-visual > img {
+  animation: kenBurns 20s var(--ease) infinite alternate;
+}
+@keyframes kenBurns {
+  from {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  to {
+    transform: scale(1.12) translate3d(-1.6%, -1.6%, 0);
+  }
+}
+
+/* Primary button sheen sweep / 主按钮流光扫过 */
+.js-motion .button.primary {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.js-motion .button.primary::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -60%;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(
+    100deg,
+    transparent,
+    rgba(255, 255, 255, 0.28),
+    transparent
+  );
+  animation: sheen 3.6s var(--ease) infinite;
+  pointer-events: none;
+}
+@keyframes sheen {
+  0% {
+    left: -60%;
+  }
+  55% {
+    left: 130%;
+  }
+  100% {
+    left: 130%;
+  }
+}
+
 /* Language menu / 语言菜单 */
 .language-menu {
   position: relative;

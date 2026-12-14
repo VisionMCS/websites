@@ -2,6 +2,7 @@ import { useState } from "react";
 import { site, business } from "../content";
 import { Arrow } from "../components/Arrow";
 import { Reveal } from "../components/Reveal";
+import { useSdk } from "../integrations/SdkProvider";
 
 /**
  * Inquiry form prototype.
@@ -16,6 +17,7 @@ import { Reveal } from "../components/Reveal";
 export function InquiryForm() {
   const copy = site.contact;
   const email: string | null = business.email;
+  const sdk = useSdk();
   const [values, setValues] = useState<Record<string, string>>({});
   const [files, setFiles] = useState<string[]>([]);
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -34,7 +36,15 @@ export function InquiryForm() {
     if ((values.email ?? "").trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(values.email.trim()))
       next.email = copy.validation.email;
     setErrors(next);
-    setStatus(Object.keys(next).length ? "invalid" : "preview");
+    const valid = Object.keys(next).length === 0;
+    setStatus(valid ? "preview" : "invalid");
+    // Backend seam: records a local event only and calls the adapter, which reports
+    // `unconfigured` and transmits nothing while no service is connected.
+    // 后端接缝：仅记录一个本地事件并调用适配器；未接入服务时适配器返回 unconfigured，不传输任何数据。
+    if (valid) {
+      sdk.trackEvent("inquiry_preview");
+      void sdk.submitInquiry(values);
+    }
   };
 
   const fields = [

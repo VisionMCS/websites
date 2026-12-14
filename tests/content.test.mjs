@@ -103,6 +103,31 @@ test("inquiry copy states that no backend service is connected", () => {
     assert.ok(content.contact.privacy.trim().length > 20);
   }
 });
+test("layout iframe SDK is bundled and rewritten per page path", async () => {
+  // The layout SDK must ship from public/, be referenced by the HTML entry, and
+  // be rewritten to the version root for every generated page.
+  await access(new URL("public/website-sdk.js", root));
+  const shell = await readFile(new URL("index.html", root), "utf8");
+  assert.ok(
+    /<script[^>]+src="\.\/website-sdk\.js"><\/script>/.test(shell),
+    "index.html must load the layout SDK",
+  );
+  const html = await readFile(new URL("scripts/html.mjs", root), "utf8");
+  assert.ok(
+    html.includes("website-sdk.js"),
+    "html.mjs must rewrite the layout SDK to the page root",
+  );
+});
+test("backend SDK adapter stays disabled with no silent send", async () => {
+  const adapter = await readFile(
+    new URL("src/integrations/sdk.js", root),
+    "utf8",
+  );
+  // No real endpoint is wired: the seam reports unconfigured and never claims a send.
+  assert.match(adapter, /enabled:\s*false/);
+  assert.match(adapter, /endpoint:\s*null/);
+  assert.match(adapter, /status:\s*"unconfigured"/);
+});
 test("template declares static output and no unavailable backend capability", async () => {
   assert.equal(manifest.stack, "react-vite");
   assert.equal(manifest.outputDirectory, "dist");
