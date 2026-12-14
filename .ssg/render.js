@@ -708,6 +708,12 @@ var ui$2 = {
 	"checkoutPlaceOrder": "Place order",
 	"checkoutEmpty": "Your bag is empty. Add a product to continue.",
 	"checkoutPlaced": "This is a prototype - no order was placed.",
+	"checkoutSubmitting": "Placing order…",
+	"checkoutConfirmed": "Order confirmed. Reference: {orderId}",
+	"checkoutFailed": "We could not place your order. Please try again.",
+	"newsletterSubmitting": "Signing up…",
+	"newsletterSubscribed": "You're on the list. Welcome to LUMIÈRE.",
+	"newsletterFailed": "Subscription failed. Please try again later.",
 	"notFoundTitle": "Page not found",
 	"notFoundIntro": "We couldn't find that page. It may have moved, or the link is out of date.",
 	"notFoundHome": "Back to home",
@@ -1434,6 +1440,12 @@ var ui$1 = {
 	"checkoutPlaceOrder": "주문하기",
 	"checkoutEmpty": "장바구니가 비어 있습니다. 계속하려면 상품을 추가하세요.",
 	"checkoutPlaced": "프로토타입 데모이며 실제 주문은 접수되지 않았습니다.",
+	"checkoutSubmitting": "주문 접수 중…",
+	"checkoutConfirmed": "주문이 완료되었습니다. 주문번호: {orderId}",
+	"checkoutFailed": "주문을 접수하지 못했습니다. 다시 시도해 주세요.",
+	"newsletterSubmitting": "등록 중…",
+	"newsletterSubscribed": "등록이 완료되었습니다. LUMIÈRE에 오신 것을 환영합니다.",
+	"newsletterFailed": "등록에 실패했습니다. 잠시 후 다시 시도해 주세요.",
 	"notFoundTitle": "페이지를 찾을 수 없습니다",
 	"notFoundIntro": "페이지를 찾을 수 없습니다. 이동했거나 링크가 만료되었을 수 있습니다.",
 	"notFoundHome": "홈으로 돌아가기",
@@ -2160,6 +2172,12 @@ var ui = {
 	"checkoutPlaceOrder": "提交订单",
 	"checkoutEmpty": "购物袋是空的，先挑选一件单品再结账。",
 	"checkoutPlaced": "这是原型演示，并未真正下单。",
+	"checkoutSubmitting": "正在提交订单…",
+	"checkoutConfirmed": "下单成功，订单号：{orderId}",
+	"checkoutFailed": "订单提交失败，请重试。",
+	"newsletterSubmitting": "正在订阅…",
+	"newsletterSubscribed": "订阅成功，欢迎加入 LUMIÈRE。",
+	"newsletterFailed": "订阅失败，请稍后重试。",
 	"notFoundTitle": "页面未找到",
 	"notFoundIntro": "我们找不到该页面，它可能已移动或链接已失效。",
 	"notFoundHome": "返回首页",
@@ -2976,27 +2994,27 @@ function VideoLightbox({ items, index, onClose, onStep }) {
 //#endregion
 //#region src/sections/FanFaves.tsx
 function FaveCard({ item, index, onOpen }) {
-	const ref = useRef(null);
 	const videoRef = useRef(null);
-	useEffect(() => {
-		const node = ref.current;
-		if (!node) return;
-		const observer = new IntersectionObserver(([entry]) => {
-			const video = videoRef.current;
-			if (!video) return;
-			if (entry.isIntersecting) video.play().catch(() => {});
-			else video.pause();
-		}, { threshold: .6 });
-		observer.observe(node);
-		return () => observer.disconnect();
-	}, []);
+	const play = () => {
+		const video = videoRef.current;
+		if (!video) return;
+		video.currentTime = 0;
+		video.play().catch(() => {});
+	};
+	const stop = () => {
+		const video = videoRef.current;
+		if (!video) return;
+		video.pause();
+		video.currentTime = 0;
+	};
 	return /* @__PURE__ */ jsxs("button", {
 		type: "button",
 		className: "fanfave-card",
-		ref,
 		onClick: () => onOpen(index),
-		onMouseEnter: () => videoRef.current?.play().catch(() => {}),
-		onFocus: () => videoRef.current?.play().catch(() => {}),
+		onMouseEnter: play,
+		onMouseLeave: stop,
+		onFocus: play,
+		onBlur: stop,
 		"aria-label": `${site.fanFaves.watchLabel}: ${item.label}`,
 		children: [
 			/* @__PURE__ */ jsx("video", {
@@ -3007,7 +3025,7 @@ function FaveCard({ item, index, onOpen }) {
 				muted: true,
 				loop: true,
 				playsInline: true,
-				preload: "metadata",
+				preload: "none",
 				"aria-hidden": "true"
 			}),
 			/* @__PURE__ */ jsx("span", {
@@ -3146,6 +3164,47 @@ function TryOn() {
 	});
 }
 //#endregion
+//#region src/services/sdk.ts
+var prototypeSDK = {
+	addToBag(item, qty) {
+		addToBag(item, qty);
+	},
+	async placeOrder() {
+		return {
+			ok: true,
+			prototype: true
+		};
+	},
+	async subscribe() {
+		return {
+			ok: true,
+			prototype: true
+		};
+	},
+	async sendContact() {
+		return {
+			ok: true,
+			prototype: true
+		};
+	}
+};
+var current = prototypeSDK;
+/** Swap in a backend-provided SDK (call before React hydration for best results). */
+function configureCommerceSDK(sdk) {
+	current = {
+		...prototypeSDK,
+		...sdk
+	};
+}
+/** The active SDK every UI action calls through. */
+function getSDK() {
+	if (current === prototypeSDK && typeof globalThis !== "undefined") {
+		const external = globalThis["__LUMIERE_SDK__"];
+		if (external) configureCommerceSDK(external);
+	}
+	return current;
+}
+//#endregion
 //#region src/sections/SocialLightbox.tsx
 var findProduct = (id) => site.products.find((product) => product.id === id);
 function SocialLightbox({ items, index, onClose, onStep }) {
@@ -3250,7 +3309,7 @@ function SocialLightbox({ items, index, onClose, onStep }) {
 									type: "button",
 									className: "button-primary lightbox-add",
 									onClick: () => {
-										addToBag({
+										getSDK().addToBag({
 											id: product.id,
 											name: product.name,
 											price: product.price,
@@ -3392,6 +3451,13 @@ function Story() {
 //#region src/sections/Newsletter.tsx
 function Newsletter() {
 	const [value, setValue] = useState("");
+	const [status, setStatus] = useState("idle");
+	async function submit(event) {
+		event.preventDefault();
+		if (!value.trim() || status === "submitting") return;
+		setStatus("submitting");
+		setStatus((await getSDK().subscribe(value)).ok ? "done" : "failed");
+	}
 	return /* @__PURE__ */ jsx("section", {
 		className: "newsletter section",
 		"aria-labelledby": "newsletter-title",
@@ -3407,7 +3473,7 @@ function Newsletter() {
 				}),
 				/* @__PURE__ */ jsxs("form", {
 					className: "newsletter-form",
-					onSubmit: (event) => event.preventDefault(),
+					onSubmit: (event) => void submit(event),
 					children: [
 						/* @__PURE__ */ jsx("label", {
 							className: "visually-hidden",
@@ -3424,11 +3490,20 @@ function Newsletter() {
 						/* @__PURE__ */ jsx("button", {
 							className: "button-primary",
 							type: "submit",
-							children: site.newsletter.button
+							disabled: status === "submitting",
+							children: status === "submitting" ? site.ui.newsletterSubmitting : site.newsletter.button
 						})
 					]
 				}),
-				/* @__PURE__ */ jsx("p", {
+				status === "done" ? /* @__PURE__ */ jsxs("p", {
+					className: "newsletter-status",
+					role: "status",
+					children: ["✓ ", site.ui.newsletterSubscribed]
+				}) : status === "failed" ? /* @__PURE__ */ jsx("p", {
+					className: "newsletter-status newsletter-status-error",
+					role: "status",
+					children: site.ui.newsletterFailed
+				}) : /* @__PURE__ */ jsx("p", {
 					className: "newsletter-note",
 					children: site.newsletter.note
 				})
@@ -3756,7 +3831,7 @@ function ProductPage() {
 							type: "button",
 							className: "button-primary add-to-bag",
 							onClick: () => {
-								addToBag({
+								getSDK().addToBag({
 									id: product.id,
 									name: product.name,
 									price: product.price,
@@ -3869,7 +3944,29 @@ function StoryPage() {
 //#region src/pages/CheckoutPage.tsx
 function CheckoutPage() {
 	const { items, subtotal, symbol, count } = useBag();
-	const [placed, setPlaced] = useState(false);
+	const [status, setStatus] = useState("idle");
+	const [orderId, setOrderId] = useState("");
+	const currency = symbol;
+	async function placeOrder() {
+		setStatus("submitting");
+		const result = await getSDK().placeOrder({
+			lines: items.map((item) => ({
+				id: item.id,
+				name: item.name,
+				price: item.price,
+				size: item.size ?? "",
+				qty: item.qty
+			})),
+			total: formatMoney(symbol, subtotal),
+			currency,
+			count
+		});
+		if (result.prototype) setStatus("prototype");
+		else if (result.ok && result.orderId) {
+			setOrderId(result.orderId);
+			setStatus("confirmed");
+		} else setStatus("failed");
+	}
 	return /* @__PURE__ */ jsxs("article", {
 		className: "container section checkout-page",
 		children: [
@@ -3966,12 +4063,21 @@ function CheckoutPage() {
 						/* @__PURE__ */ jsx("button", {
 							type: "button",
 							className: "button-primary checkout-place",
-							onClick: () => setPlaced(true),
-							children: site.ui.checkoutPlaceOrder
+							disabled: status === "submitting",
+							onClick: () => void placeOrder(),
+							children: status === "submitting" ? site.ui.checkoutSubmitting : site.ui.checkoutPlaceOrder
 						}),
-						placed && /* @__PURE__ */ jsxs("p", {
+						status === "prototype" && /* @__PURE__ */ jsxs("p", {
 							className: "bag-added",
 							children: ["✓ ", site.ui.checkoutPlaced]
+						}),
+						status === "confirmed" && /* @__PURE__ */ jsxs("p", {
+							className: "bag-added",
+							children: ["✓ ", site.ui.checkoutConfirmed.replace("{orderId}", orderId)]
+						}),
+						status === "failed" && /* @__PURE__ */ jsx("p", {
+							className: "checkout-error",
+							children: site.ui.checkoutFailed
 						}),
 						/* @__PURE__ */ jsx("p", {
 							className: "prototype-note",
