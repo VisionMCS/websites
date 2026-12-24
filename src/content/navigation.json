@@ -1,0 +1,27 @@
+{
+  "sections": [
+    {
+      "labelKey": "nav.group.workspace",
+      "items": [
+        { "id": "dashboard", "labelKey": "nav.dashboard", "iconKey": "layout-dashboard", "page": "dashboard" },
+        { "id": "contacts", "labelKey": "nav.contacts", "iconKey": "users", "page": "contacts" },
+        { "id": "leads", "labelKey": "nav.leads", "iconKey": "target", "page": "leads" },
+        { "id": "deals", "labelKey": "nav.deals", "iconKey": "handshake", "page": "deals" }
+      ]
+    },
+    {
+      "labelKey": "nav.group.sales",
+      "items": [
+        { "id": "pipeline", "labelKey": "nav.pipeline", "iconKey": "kanban", "page": "pipeline" },
+        { "id": "activities", "labelKey": "nav.activities", "iconKey": "calendar-clock", "page": "activities" },
+        { "id": "reports", "labelKey": "nav.reports", "iconKey": "bar-chart", "page": "reports" }
+      ]
+    },
+    {
+      "labelKey": "nav.group.system",
+      "items": [
+        { "id": "settings", "labelKey": "nav.settings", "iconKey": "settings", "page": "settings" }
+      ]
+    }
+  ]
+}

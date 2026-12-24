@@ -1,0 +1,26 @@
+[
+  {
+    "id": "u1",
+    "name": "Grace Lin",
+    "email": "grace.lin@northwind.example",
+    "role": "Account Executive"
+  },
+  {
+    "id": "u2",
+    "name": "Marcus Vale",
+    "email": "marcus.vale@northwind.example",
+    "role": "Sales Manager"
+  },
+  {
+    "id": "u3",
+    "name": "Aisha Rahman",
+    "email": "aisha.rahman@northwind.example",
+    "role": "SDR"
+  },
+  {
+    "id": "u4",
+    "name": "Tomas Berg",
+    "email": "tomas.berg@northwind.example",
+    "role": "Account Executive"
+  }
+]

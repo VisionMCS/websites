@@ -1,0 +1,42 @@
+[
+  {
+    "file": "public/favicon.svg",
+    "type": "image",
+    "title": "Northwind CRM logo / mark",
+    "author": "InYourWork (template author)",
+    "source": "https://github.com/InYourWork/websites",
+    "license": "MIT",
+    "licenseUrl": "https://opensource.org/licenses/MIT",
+    "note": "Original placeholder brand mark created for this template. 本模板自建的占位品牌标识。"
+  },
+  {
+    "file": "src/components/admin/icons.tsx",
+    "type": "icons",
+    "title": "Navigation and action icons",
+    "author": "Lucide Icons contributors",
+    "source": "https://lucide.dev",
+    "license": "ISC",
+    "licenseUrl": "https://opensource.org/licenses/ISC",
+    "note": "Rendered through the lucide-react package dependency, not committed image files. 通过 lucide-react 依赖渲染,未提交图片文件。"
+  },
+  {
+    "file": "src/components/ui/",
+    "type": "source",
+    "title": "shadcn/ui primitives (source-in-repo)",
+    "author": "shadcn / Radix UI contributors",
+    "source": "https://ui.shadcn.com",
+    "license": "MIT",
+    "licenseUrl": "https://opensource.org/licenses/MIT",
+    "note": "Component source is vendored into the project and editable. 组件源码已内置于工程,可编辑。"
+  },
+  {
+    "file": "public/website-sdk.js",
+    "type": "script",
+    "title": "InYourWork Website Suite layout SDK",
+    "author": "InYourWork",
+    "source": "https://github.com/InYourWork/websites",
+    "license": "MIT",
+    "licenseUrl": "https://opensource.org/licenses/MIT",
+    "note": "Reports iframe layout and anchors to the site console. 向站点控制台上报 iframe 布局与锚点。"
+  }
+]

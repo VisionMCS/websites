@@ -1,0 +1,99 @@
+/*
+ * Design tokens — the single hand-authored source of CSS variables.
+ * Tailwind consumes these through @theme inline in globals.css; no Tailwind
+ * class name is the sole place a colour/spacing decision lives.
+ * 设计令牌 —— 唯一手写的 CSS 变量源。Tailwind 通过 globals.css 的 @theme inline
+ * 消费这些变量；任何颜色/间距决策都不只存在于 Tailwind 类名中。
+ */
+:root {
+  color-scheme: light;
+
+  /* Brand / 品牌主色 */
+  --color-brand: #4f46e5;
+  --color-brand-hover: #4338ca;
+  --color-brand-soft: #eef2ff;
+  --color-brand-ring: #c7d2fe;
+
+  /* Neutrals / 中性色 */
+  --color-ink: #0f172a;
+  --color-ink-soft: #334155;
+  --color-muted: #64748b;
+  --color-faint: #94a3b8;
+  --color-line: #e2e8f0;
+  --color-line-strong: #cbd5e1;
+  --color-surface: #ffffff;
+  --color-surface-2: #f8fafc;
+  --color-canvas: #f1f5f9;
+  --color-sidebar: #0f172a;
+  --color-sidebar-ink: #cbd5e1;
+  /* Sidebar item states / 侧栏条目状态。The sidebar stays dark in both themes, so
+   * these do not flip; they are authored once here and consumed via @theme inline.
+   * 侧栏在明暗主题下都保持深色，因此这些值不随主题翻转；集中手写于此，由 @theme inline 消费。
+   * active-ink keeps >=4.5:1 on active for body-size labels. 选中项文字与底色对比度 >=4.5:1。 */
+  --color-sidebar-active: #4f46e5;
+  --color-sidebar-active-ink: #ffffff;
+  --color-sidebar-hover: rgba(255, 255, 255, 0.07);
+  --color-sidebar-indicator: #818cf8;
+
+  /* Status / 状态语义色 */
+  --color-success: #16a34a;
+  --color-success-soft: #dcfce7;
+  --color-warning: #d97706;
+  --color-warning-soft: #fef3c7;
+  --color-danger: #dc2626;
+  --color-danger-soft: #fee2e2;
+  --color-info: #0284c7;
+  --color-info-soft: #e0f2fe;
+
+  /* Typography / 字体 */
+  --font-sans:
+    Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans KR", "Malgun Gothic",
+    sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Radius & shadow / 圆角与阴影
+   * --color-overlay is the scrim behind dialogs and the mobile drawer. It is
+   * deliberately NOT derived from --color-ink: ink inverts to near-white in the
+   * dark theme, which would turn the scrim into a light wash. The overlay must
+   * always darken. 遮罩令牌有意不取自 --color-ink：ink 在暗色主题下会翻成近白色，
+   * 会把遮罩变成发白的纱幕。遮罩必须始终压暗。 */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --color-overlay: rgba(2, 6, 23, 0.55);
+  --shadow-card: 0 1px 2px #0f172a0d, 0 8px 24px -16px #0f172a26;
+  --shadow-pop: 0 12px 32px -12px #0f172a33;
+  --ring: 3px solid var(--color-brand-ring);
+
+  --header-height: 64px;
+  --sidebar-width: 260px;
+  /* Table rhythm / 表格节奏。Consumed as an explicit height, not a utility name: a
+   * table cell treats `height` as a minimum, so the header can never collapse below
+   * this, unlike a percentage height inside a table cell (which is unreliable and was
+   * what made these headers render at text height). 表格单元会把 height 当最小值，
+   * 而单元素在表格单元素内的百分比高度不可靠(正是本次表头塌成文字高度的原因)。
+   */
+  --table-header-height: 48px;
+  --table-row-min-height: 44px;
+}
+
+/*
+ * Dark surface variant for the sidebar and any dark panels. Kept here so the
+ * theme stays in one authored file. 侧栏与深色面板的暗色变体，集中于此单一文件。
+ */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --color-surface: #0b1220;
+  --color-surface-2: #111a2c;
+  --color-canvas: #070c16;
+  --color-ink: #e6edf6;
+  --color-ink-soft: #c7d2e0;
+  --color-muted: #93a2b8;
+  --color-faint: #64748b;
+  --color-line: #1e293b;
+  --color-line-strong: #334155;
+  --color-brand-soft: #1e1b4b;
+  /* Darker than the light-theme scrim so the page still reads as dimmed. */
+  --color-overlay: rgba(2, 6, 23, 0.78);
+}

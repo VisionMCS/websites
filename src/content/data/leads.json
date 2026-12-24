@@ -1,0 +1,482 @@
+[
+  {
+    "id": "l01",
+    "name": "Ethan Bauer",
+    "company": "Everline Media",
+    "email": "ethan@lead0.example",
+    "source": "referral",
+    "status": "new",
+    "owner": "u1",
+    "value": 2000,
+    "score": 30,
+    "tags": [
+      "vip"
+    ],
+    "createdAt": "2025-01-01"
+  },
+  {
+    "id": "l02",
+    "name": "Isla Reyes",
+    "company": "Fjord Analytics",
+    "email": "isla@lead1.example",
+    "source": "website",
+    "status": "contacted",
+    "owner": "u2",
+    "value": 3750,
+    "score": 37,
+    "tags": [
+      "renewal"
+    ],
+    "createdAt": "2025-02-02"
+  },
+  {
+    "id": "l03",
+    "name": "Lucas Patel",
+    "company": "Granite Bank",
+    "email": "lucas@lead2.example",
+    "source": "outbound",
+    "status": "qualified",
+    "owner": "u3",
+    "value": 5500,
+    "score": 44,
+    "tags": [
+      "mid-market"
+    ],
+    "createdAt": "2025-03-03"
+  },
+  {
+    "id": "l04",
+    "name": "Nora Novak",
+    "company": "Helio Energy",
+    "email": "nora@lead3.example",
+    "source": "event",
+    "status": "unqualified",
+    "owner": "u4",
+    "value": 7250,
+    "score": 51,
+    "tags": [
+      "startup"
+    ],
+    "createdAt": "2025-04-04"
+  },
+  {
+    "id": "l05",
+    "name": "Owen Dubois",
+    "company": "Ironclad Legal",
+    "email": "owen@lead4.example",
+    "source": "partner",
+    "status": "new",
+    "owner": "u1",
+    "value": 9000,
+    "score": 58,
+    "tags": [
+      "smb"
+    ],
+    "createdAt": "2025-05-05"
+  },
+  {
+    "id": "l06",
+    "name": "Priya Tanaka",
+    "company": "Juniper Retail",
+    "email": "priya@lead5.example",
+    "source": "referral",
+    "status": "contacted",
+    "owner": "u2",
+    "value": 9500,
+    "score": 65,
+    "tags": [
+      "strategic"
+    ],
+    "createdAt": "2025-06-06"
+  },
+  {
+    "id": "l07",
+    "name": "Kenji Klein",
+    "company": "Kestrel Aviation",
+    "email": "kenji@lead6.example",
+    "source": "website",
+    "status": "qualified",
+    "owner": "u3",
+    "value": 11250,
+    "score": 72,
+    "tags": [
+      "pilot"
+    ],
+    "createdAt": "2025-07-07"
+  },
+  {
+    "id": "l08",
+    "name": "Sofia Cohen",
+    "company": "Lumen Studios",
+    "email": "sofia@lead7.example",
+    "source": "outbound",
+    "status": "unqualified",
+    "owner": "u4",
+    "value": 13000,
+    "score": 79,
+    "tags": [
+      "enterprise"
+    ],
+    "createdAt": "2025-08-08"
+  },
+  {
+    "id": "l09",
+    "name": "Marco Lopez",
+    "company": "Meridian Travel",
+    "email": "marco@lead8.example",
+    "source": "event",
+    "status": "new",
+    "owner": "u1",
+    "value": 14750,
+    "score": 86,
+    "tags": [
+      "vip"
+    ],
+    "createdAt": "2025-09-09"
+  },
+  {
+    "id": "l10",
+    "name": "Yuki Weber",
+    "company": "Northstar Mining",
+    "email": "yuki@lead9.example",
+    "source": "partner",
+    "status": "contacted",
+    "owner": "u2",
+    "value": 16500,
+    "score": 93,
+    "tags": [
+      "renewal"
+    ],
+    "createdAt": "2025-01-10"
+  },
+  {
+    "id": "l11",
+    "name": "Elena Amari",
+    "company": "Onyx Security",
+    "email": "elena@lead10.example",
+    "source": "referral",
+    "status": "qualified",
+    "owner": "u3",
+    "value": 17000,
+    "score": 30,
+    "tags": [
+      "mid-market"
+    ],
+    "createdAt": "2025-02-11"
+  },
+  {
+    "id": "l12",
+    "name": "Omar Rossi",
+    "company": "Pinnacle Realty",
+    "email": "omar@lead11.example",
+    "source": "website",
+    "status": "unqualified",
+    "owner": "u4",
+    "value": 18750,
+    "score": 37,
+    "tags": [
+      "startup"
+    ],
+    "createdAt": "2025-03-12"
+  },
+  {
+    "id": "l13",
+    "name": "Hana Sato",
+    "company": "Quanta Labs",
+    "email": "hana@lead12.example",
+    "source": "outbound",
+    "status": "new",
+    "owner": "u1",
+    "value": 2500,
+    "score": 44,
+    "tags": [
+      "smb"
+    ],
+    "createdAt": "2025-04-13"
+  },
+  {
+    "id": "l14",
+    "name": "Diego Larsen",
+    "company": "Riverstone Agro",
+    "email": "diego@lead13.example",
+    "source": "event",
+    "status": "contacted",
+    "owner": "u2",
+    "value": 4250,
+    "score": 51,
+    "tags": [
+      "strategic"
+    ],
+    "createdAt": "2025-05-14"
+  },
+  {
+    "id": "l15",
+    "name": "Freya Vidal",
+    "company": "Solstice Retail",
+    "email": "freya@lead14.example",
+    "source": "partner",
+    "status": "qualified",
+    "owner": "u3",
+    "value": 6000,
+    "score": 58,
+    "tags": [
+      "pilot"
+    ],
+    "createdAt": "2025-06-15"
+  },
+  {
+    "id": "l16",
+    "name": "Ingrid Kim",
+    "company": "Tidal Commerce",
+    "email": "ingrid@lead15.example",
+    "source": "referral",
+    "status": "unqualified",
+    "owner": "u4",
+    "value": 6500,
+    "score": 65,
+    "tags": [
+      "enterprise"
+    ],
+    "createdAt": "2025-07-16"
+  },
+  {
+    "id": "l17",
+    "name": "Tariq Ivanov",
+    "company": "Umbra Design",
+    "email": "tariq@lead16.example",
+    "source": "website",
+    "status": "new",
+    "owner": "u1",
+    "value": 8250,
+    "score": 72,
+    "tags": [
+      "vip"
+    ],
+    "createdAt": "2025-08-17"
+  },
+  {
+    "id": "l18",
+    "name": "Chen Kaur",
+    "company": "Vertex Pharma",
+    "email": "chen@lead17.example",
+    "source": "outbound",
+    "status": "contacted",
+    "owner": "u2",
+    "value": 10000,
+    "score": 79,
+    "tags": [
+      "renewal"
+    ],
+    "createdAt": "2025-09-18"
+  },
+  {
+    "id": "l19",
+    "name": "Amara Blum",
+    "company": "Willow Education",
+    "email": "amara@lead18.example",
+    "source": "event",
+    "status": "qualified",
+    "owner": "u3",
+    "value": 11750,
+    "score": 86,
+    "tags": [
+      "mid-market"
+    ],
+    "createdAt": "2025-01-19"
+  },
+  {
+    "id": "l20",
+    "name": "Felix Nguyen",
+    "company": "Xenon Motors",
+    "email": "felix@lead19.example",
+    "source": "partner",
+    "status": "unqualified",
+    "owner": "u4",
+    "value": 13500,
+    "score": 93,
+    "tags": [
+      "startup"
+    ],
+    "createdAt": "2025-02-20"
+  },
+  {
+    "id": "l21",
+    "name": "Nadia Haddad",
+    "company": "Yarrow Textiles",
+    "email": "nadia@lead20.example",
+    "source": "referral",
+    "status": "new",
+    "owner": "u1",
+    "value": 14000,
+    "score": 30,
+    "tags": [
+      "smb"
+    ],
+    "createdAt": "2025-03-21"
+  },
+  {
+    "id": "l22",
+    "name": "Ravi Fischer",
+    "company": "Zenith Cloud",
+    "email": "ravi@lead21.example",
+    "source": "website",
+    "status": "contacted",
+    "owner": "u2",
+    "value": 15750,
+    "score": 37,
+    "tags": [
+      "strategic"
+    ],
+    "createdAt": "2025-04-22"
+  },
+  {
+    "id": "l23",
+    "name": "Elise Moreau",
+    "company": "Acme Robotics",
+    "email": "elise@lead22.example",
+    "source": "outbound",
+    "status": "qualified",
+    "owner": "u3",
+    "value": 17500,
+    "score": 44,
+    "tags": [
+      "pilot"
+    ],
+    "createdAt": "2025-05-23"
+  },
+  {
+    "id": "l24",
+    "name": "Jonas Frost",
+    "company": "Brightpath Health",
+    "email": "jonas@lead23.example",
+    "source": "event",
+    "status": "unqualified",
+    "owner": "u4",
+    "value": 19250,
+    "score": 51,
+    "tags": [
+      "enterprise"
+    ],
+    "createdAt": "2025-06-24"
+  },
+  {
+    "id": "l25",
+    "name": "Mei Silva",
+    "company": "Cobalt Logistics",
+    "email": "mei@lead24.example",
+    "source": "partner",
+    "status": "new",
+    "owner": "u1",
+    "value": 3000,
+    "score": 58,
+    "tags": [
+      "vip"
+    ],
+    "createdAt": "2025-07-25"
+  },
+  {
+    "id": "l26",
+    "name": "Tomas Park",
+    "company": "Delta Foods",
+    "email": "tomas@lead25.example",
+    "source": "referral",
+    "status": "contacted",
+    "owner": "u2",
+    "value": 3500,
+    "score": 65,
+    "tags": [
+      "renewal"
+    ],
+    "createdAt": "2025-08-26"
+  },
+  {
+    "id": "l27",
+    "name": "Aisha Costa",
+    "company": "Everline Media",
+    "email": "aisha@lead26.example",
+    "source": "website",
+    "status": "qualified",
+    "owner": "u3",
+    "value": 5250,
+    "score": 72,
+    "tags": [
+      "mid-market"
+    ],
+    "createdAt": "2025-09-27"
+  },
+  {
+    "id": "l28",
+    "name": "Bjorn Lund",
+    "company": "Fjord Analytics",
+    "email": "bjorn@lead27.example",
+    "source": "outbound",
+    "status": "unqualified",
+    "owner": "u4",
+    "value": 7000,
+    "score": 79,
+    "tags": [
+      "startup"
+    ],
+    "createdAt": "2025-01-01"
+  },
+  {
+    "id": "l29",
+    "name": "Carla Garcia",
+    "company": "Granite Bank",
+    "email": "carla@lead28.example",
+    "source": "event",
+    "status": "new",
+    "owner": "u1",
+    "value": 8750,
+    "score": 86,
+    "tags": [
+      "smb"
+    ],
+    "createdAt": "2025-02-02"
+  },
+  {
+    "id": "l30",
+    "name": "Devon Muller",
+    "company": "Helio Energy",
+    "email": "devon@lead29.example",
+    "source": "partner",
+    "status": "contacted",
+    "owner": "u2",
+    "value": 10500,
+    "score": 93,
+    "tags": [
+      "strategic"
+    ],
+    "createdAt": "2025-03-03"
+  },
+  {
+    "id": "l31",
+    "name": "Emma Bauer",
+    "company": "Ironclad Legal",
+    "email": "emma@lead30.example",
+    "source": "referral",
+    "status": "qualified",
+    "owner": "u3",
+    "value": 11000,
+    "score": 30,
+    "tags": [
+      "pilot"
+    ],
+    "createdAt": "2025-04-04"
+  },
+  {
+    "id": "l32",
+    "name": "Farid Reyes",
+    "company": "Juniper Retail",
+    "email": "farid@lead31.example",
+    "source": "website",
+    "status": "unqualified",
+    "owner": "u4",
+    "value": 12750,
+    "score": 37,
+    "tags": [
+      "enterprise"
+    ],
+    "createdAt": "2025-05-05"
+  }
+]

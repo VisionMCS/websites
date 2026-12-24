@@ -1,0 +1,8 @@
+{
+  "name": "Northwind CRM",
+  "shortName": "Northwind",
+  "legalName": "Northwind Commerce Suite Inc.",
+  "logo": { "src": "favicon.svg", "alt": "Northwind CRM logo" },
+  "copyright": "© 2025 Northwind Commerce Suite Inc.",
+  "tagline": "Customer relationship workspace"
+}

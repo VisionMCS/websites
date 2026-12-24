@@ -1,0 +1,28 @@
+{
+  "pageSize": 8,
+  "currency": "USD",
+  "localeDefaults": { "en-US": "en-US", "zh-CN": "zh-CN", "ko-KR": "ko-KR" },
+  "themePresets": ["light", "dark"],
+  "statusTones": {
+    "lead:new": "info",
+    "lead:contacted": "warning",
+    "lead:qualified": "brand",
+    "lead:unqualified": "danger",
+    "deal:lead": "info",
+    "deal:qualified": "brand",
+    "deal:proposal": "warning",
+    "deal:negotiation": "warning",
+    "deal:won": "success",
+    "deal:lost": "danger",
+    "activity:call": "info",
+    "activity:email": "brand",
+    "activity:meeting": "warning",
+    "activity:task": "success",
+    "activity:note": "neutral"
+  },
+  "stages": ["lead", "qualified", "proposal", "negotiation", "won", "lost"],
+  "leadStatuses": ["new", "contacted", "qualified", "unqualified"],
+  "activityTypes": ["call", "email", "meeting", "task", "note"],
+  "sources": ["referral", "website", "outbound", "event", "partner"],
+  "demoNotice": true
+}

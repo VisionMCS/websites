@@ -1,0 +1,387 @@
+[
+  {
+    "id": "c01",
+    "name": "Ava Garcia",
+    "title": "Head of Procurement",
+    "company": "Acme Robotics",
+    "email": "ava.garcia@acmerobotics.example",
+    "phone": "+1-415-555-0000",
+    "city": "San Francisco",
+    "country": "US",
+    "status": "active",
+    "owner": "u1",
+    "source": "referral",
+    "tags": [
+      "enterprise",
+      "mid-market"
+    ],
+    "createdAt": "2024-01-01",
+    "lastContact": "2025-01-01",
+    "notes": ""
+  },
+  {
+    "id": "c02",
+    "name": "Liam Muller",
+    "title": "VP Operations",
+    "company": "Brightpath Health",
+    "email": "liam.muller@brightpathhealth.example",
+    "phone": "+1-415-555-1307",
+    "city": "London",
+    "country": "UK",
+    "status": "prospect",
+    "owner": "u2",
+    "source": "website",
+    "tags": [
+      "vip"
+    ],
+    "createdAt": "2024-02-02",
+    "lastContact": "2025-02-02",
+    "notes": ""
+  },
+  {
+    "id": "c03",
+    "name": "Mia Bauer",
+    "title": "Marketing Director",
+    "company": "Cobalt Logistics",
+    "email": "mia.bauer@cobaltlogistics.example",
+    "phone": "+1-415-555-2614",
+    "city": "Berlin",
+    "country": "DE",
+    "status": "prospect",
+    "owner": "u3",
+    "source": "outbound",
+    "tags": [
+      "renewal"
+    ],
+    "createdAt": "2024-03-03",
+    "lastContact": "2025-03-03",
+    "notes": ""
+  },
+  {
+    "id": "c04",
+    "name": "Noah Reyes",
+    "title": "Chief Technology Officer",
+    "company": "Delta Foods",
+    "email": "noah.reyes@deltafoods.example",
+    "phone": "+1-415-555-3921",
+    "city": "Tokyo",
+    "country": "JP",
+    "status": "active",
+    "owner": "u4",
+    "source": "event",
+    "tags": [
+      "mid-market"
+    ],
+    "createdAt": "2024-04-04",
+    "lastContact": "2025-04-04",
+    "notes": ""
+  },
+  {
+    "id": "c05",
+    "name": "Zoe Patel",
+    "title": "Finance Manager",
+    "company": "Everline Media",
+    "email": "zoe.patel@everlinemedia.example",
+    "phone": "+1-415-555-5228",
+    "city": "Singapore",
+    "country": "SG",
+    "status": "prospect",
+    "owner": "u1",
+    "source": "partner",
+    "tags": [
+      "startup",
+      "pilot"
+    ],
+    "createdAt": "2024-05-05",
+    "lastContact": "2025-05-05",
+    "notes": ""
+  },
+  {
+    "id": "c06",
+    "name": "Ethan Novak",
+    "title": "Sales Lead",
+    "company": "Fjord Analytics",
+    "email": "ethan.novak@fjordanalytics.example",
+    "phone": "+1-415-555-6535",
+    "city": "Toronto",
+    "country": "CA",
+    "status": "prospect",
+    "owner": "u2",
+    "source": "referral",
+    "tags": [
+      "smb"
+    ],
+    "createdAt": "2024-06-06",
+    "lastContact": "2025-06-06",
+    "notes": ""
+  },
+  {
+    "id": "c07",
+    "name": "Isla Dubois",
+    "title": "Product Owner",
+    "company": "Granite Bank",
+    "email": "isla.dubois@granitebank.example",
+    "phone": "+1-415-555-7842",
+    "city": "Sydney",
+    "country": "AU",
+    "status": "active",
+    "owner": "u3",
+    "source": "website",
+    "tags": [
+      "strategic"
+    ],
+    "createdAt": "2024-07-07",
+    "lastContact": "2025-07-07",
+    "notes": ""
+  },
+  {
+    "id": "c08",
+    "name": "Lucas Tanaka",
+    "title": "Operations Analyst",
+    "company": "Helio Energy",
+    "email": "lucas.tanaka@helioenergy.example",
+    "phone": "+1-415-555-9149",
+    "city": "Seoul",
+    "country": "KR",
+    "status": "prospect",
+    "owner": "u4",
+    "source": "outbound",
+    "tags": [
+      "pilot"
+    ],
+    "createdAt": "2024-08-08",
+    "lastContact": "2025-08-08",
+    "notes": ""
+  },
+  {
+    "id": "c09",
+    "name": "Nora Klein",
+    "title": "Founder",
+    "company": "Ironclad Legal",
+    "email": "nora.klein@ironcladlegal.example",
+    "phone": "+1-415-555-0456",
+    "city": "Amsterdam",
+    "country": "NL",
+    "status": "prospect",
+    "owner": "u1",
+    "source": "event",
+    "tags": [
+      "enterprise",
+      "mid-market"
+    ],
+    "createdAt": "2024-09-09",
+    "lastContact": "2025-09-09",
+    "notes": ""
+  },
+  {
+    "id": "c10",
+    "name": "Owen Cohen",
+    "title": "Purchasing Manager",
+    "company": "Juniper Retail",
+    "email": "owen.cohen@juniperretail.example",
+    "phone": "+1-415-555-1763",
+    "city": "Dubai",
+    "country": "AE",
+    "status": "active",
+    "owner": "u2",
+    "source": "partner",
+    "tags": [
+      "vip"
+    ],
+    "createdAt": "2024-10-10",
+    "lastContact": "2025-01-10",
+    "notes": ""
+  },
+  {
+    "id": "c11",
+    "name": "Priya Lopez",
+    "title": "IT Manager",
+    "company": "Kestrel Aviation",
+    "email": "priya.lopez@kestrelaviation.example",
+    "phone": "+1-415-555-3070",
+    "city": "Nairobi",
+    "country": "KE",
+    "status": "prospect",
+    "owner": "u3",
+    "source": "referral",
+    "tags": [
+      "renewal"
+    ],
+    "createdAt": "2024-11-11",
+    "lastContact": "2025-02-11",
+    "notes": ""
+  },
+  {
+    "id": "c12",
+    "name": "Kenji Weber",
+    "title": "Growth Lead",
+    "company": "Lumen Studios",
+    "email": "kenji.weber@lumenstudios.example",
+    "phone": "+1-415-555-4377",
+    "city": "São Paulo",
+    "country": "BR",
+    "status": "prospect",
+    "owner": "u4",
+    "source": "website",
+    "tags": [
+      "mid-market"
+    ],
+    "createdAt": "2024-12-12",
+    "lastContact": "2025-03-12",
+    "notes": ""
+  },
+  {
+    "id": "c13",
+    "name": "Sofia Amari",
+    "title": "Head of Procurement",
+    "company": "Meridian Travel",
+    "email": "sofia.amari@meridiantravel.example",
+    "phone": "+1-415-555-5684",
+    "city": "San Francisco",
+    "country": "US",
+    "status": "active",
+    "owner": "u1",
+    "source": "outbound",
+    "tags": [
+      "startup",
+      "pilot"
+    ],
+    "createdAt": "2024-01-13",
+    "lastContact": "2025-04-13",
+    "notes": ""
+  },
+  {
+    "id": "c14",
+    "name": "Marco Rossi",
+    "title": "VP Operations",
+    "company": "Northstar Mining",
+    "email": "marco.rossi@northstarmining.example",
+    "phone": "+1-415-555-6991",
+    "city": "London",
+    "country": "UK",
+    "status": "prospect",
+    "owner": "u2",
+    "source": "event",
+    "tags": [
+      "smb"
+    ],
+    "createdAt": "2024-02-14",
+    "lastContact": "2025-05-14",
+    "notes": ""
+  },
+  {
+    "id": "c15",
+    "name": "Yuki Sato",
+    "title": "Marketing Director",
+    "company": "Onyx Security",
+    "email": "yuki.sato@onyxsecurity.example",
+    "phone": "+1-415-555-8298",
+    "city": "Berlin",
+    "country": "DE",
+    "status": "prospect",
+    "owner": "u3",
+    "source": "partner",
+    "tags": [
+      "strategic"
+    ],
+    "createdAt": "2024-03-15",
+    "lastContact": "2025-06-15",
+    "notes": ""
+  },
+  {
+    "id": "c16",
+    "name": "Elena Larsen",
+    "title": "Chief Technology Officer",
+    "company": "Pinnacle Realty",
+    "email": "elena.larsen@pinnaclerealty.example",
+    "phone": "+1-415-555-9505",
+    "city": "Tokyo",
+    "country": "JP",
+    "status": "active",
+    "owner": "u4",
+    "source": "referral",
+    "tags": [
+      "pilot"
+    ],
+    "createdAt": "2024-04-16",
+    "lastContact": "2025-07-16",
+    "notes": ""
+  },
+  {
+    "id": "c17",
+    "name": "Omar Vidal",
+    "title": "Finance Manager",
+    "company": "Quanta Labs",
+    "email": "omar.vidal@quantalabs.example",
+    "phone": "+1-415-555-0812",
+    "city": "Singapore",
+    "country": "SG",
+    "status": "prospect",
+    "owner": "u1",
+    "source": "website",
+    "tags": [
+      "enterprise",
+      "mid-market"
+    ],
+    "createdAt": "2024-05-17",
+    "lastContact": "2025-08-17",
+    "notes": ""
+  },
+  {
+    "id": "c18",
+    "name": "Hana Kim",
+    "title": "Sales Lead",
+    "company": "Riverstone Agro",
+    "email": "hana.kim@riverstoneagro.example",
+    "phone": "+1-415-555-2119",
+    "city": "Toronto",
+    "country": "CA",
+    "status": "prospect",
+    "owner": "u2",
+    "source": "outbound",
+    "tags": [
+      "vip"
+    ],
+    "createdAt": "2024-06-18",
+    "lastContact": "2025-09-18",
+    "notes": ""
+  },
+  {
+    "id": "c19",
+    "name": "Diego Ivanov",
+    "title": "Product Owner",
+    "company": "Solstice Retail",
+    "email": "diego.ivanov@solsticeretail.example",
+    "phone": "+1-415-555-3426",
+    "city": "Sydney",
+    "country": "AU",
+    "status": "active",
+    "owner": "u3",
+    "source": "event",
+    "tags": [
+      "renewal"
+    ],
+    "createdAt": "2024-07-19",
+    "lastContact": "2025-01-19",
+    "notes": ""
+  },
+  {
+    "id": "c20",
+    "name": "Freya Kaur",
+    "title": "Operations Analyst",
+    "company": "Tidal Commerce",
+    "email": "freya.kaur@tidalcommerce.example",
+    "phone": "+1-415-555-4733",
+    "city": "Seoul",
+    "country": "KR",
+    "status": "prospect",
+    "owner": "u4",
+    "source": "partner",
+    "tags": [
+      "mid-market"
+    ],
+    "createdAt": "2024-08-20",
+    "lastContact": "2025-02-20",
+    "notes": ""
+  }
+]

@@ -1,0 +1,66 @@
+[
+  {
+    "id": "dashboard",
+    "path": "",
+    "component": "Dashboard",
+    "title": "pages.dashboard.title",
+    "description": "pages.dashboard.description"
+  },
+  {
+    "id": "contacts",
+    "path": "contacts/",
+    "component": "Contacts",
+    "title": "pages.contacts.title",
+    "description": "pages.contacts.description"
+  },
+  {
+    "id": "contact",
+    "path": "contacts/{id}/",
+    "component": "ContactDetails",
+    "collection": "data.contacts",
+    "title": "name",
+    "description": "company"
+  },
+  {
+    "id": "leads",
+    "path": "leads/",
+    "component": "Leads",
+    "title": "pages.leads.title",
+    "description": "pages.leads.description"
+  },
+  {
+    "id": "deals",
+    "path": "deals/",
+    "component": "Deals",
+    "title": "pages.deals.title",
+    "description": "pages.deals.description"
+  },
+  {
+    "id": "pipeline",
+    "path": "pipeline/",
+    "component": "Pipeline",
+    "title": "pages.pipeline.title",
+    "description": "pages.pipeline.description"
+  },
+  {
+    "id": "activities",
+    "path": "activities/",
+    "component": "Activities",
+    "title": "pages.activities.title",
+    "description": "pages.activities.description"
+  },
+  {
+    "id": "reports",
+    "path": "reports/",
+    "component": "Reports",
+    "title": "pages.reports.title",
+    "description": "pages.reports.description"
+  },
+  {
+    "id": "settings",
+    "path": "settings/",
+    "component": "Settings",
+    "title": "pages.settings.title",
+    "description": "pages.settings.description"
+  }
+]

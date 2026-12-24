@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "id": "admin-crm",
+  "category": "admin",
+  "name": {
+    "en-US": "Northwind CRM · Admin Foundation",
+    "zh-CN": "Northwind CRM · 管理后台基座",
+    "ko-KR": "Northwind CRM · 관리자 파운데이션"
+  },
+  "description": {
+    "en-US": "A trilingual CRM admin console built on an admin foundation: dashboard, contacts, leads, deals, sales pipeline, activities and reports, with SSG multi-page routing and shadcn/Radix components. Demonstration data only, no backend.",
+    "zh-CN": "基于管理后台基座的三语 CRM 控制台:仪表盘、联系人、线索、交易、销售管道、活动与报表;采用 SSG 多页路由与 shadcn/Radix 组件。仅演示数据,无后端。",
+    "ko-KR": "관리자 파운데이션 기반 3개 언어 CRM 콘솔: 대시보드, 연락처, 리드, 딜, 파이프라인, 활동, 리포트. SSG 멀티 페이지 라우팅과 shadcn/Radix 컴포넌트. 데모 데이터 전용, 백엔드 없음."
+  },
+  "repository": "https://github.com/InYourWork/websites",
+  "branch": "templates/admin-crm",
+  "stack": "react-vite",
+  "rendering": "static-generation",
+  "requiredRuntimeCapabilities": [],
+  "outputDirectory": "dist",
+  "contentEntry": "src/content/locales/",
+  "localeConfig": "src/content/config.json",
+  "styleEntry": "src/styles/tokens.css",
+  "features": [
+    "admin-foundation",
+    "shadcn-radix",
+    "tailwind-css",
+    "design-tokens",
+    "data-table-sort-filter-pagination",
+    "pipeline-stage-tables",
+    "deal-detail-dialog",
+    "deal-create-edit-dialog",
+    "contact-detail",
+    "recharts-analytics",
+    "theme-toggle",
+    "theme-safe-scrim-token",
+    "token-bridged-nav-active-state",
+    "token-driven-table-rhythm",
+    "multilingual",
+    "session-only-demo-adapter",
+    "data-source-guide"
+  ],
+  "pages": {
+    "dashboard": "/",
+    "contacts": "/contacts/",
+    "contact": "/contacts/{id}/",
+    "leads": "/leads/",
+    "deals": "/deals/",
+    "pipeline": "/pipeline/",
+    "activities": "/activities/",
+    "reports": "/reports/",
+    "settings": "/settings/"
+  },
+  "entryPoints": {
+    "readme": "README.md",
+    "agents": "AGENTS.md",
+    "design": "DESIGN.md",
+    "template": "TEMPLATE.md",
+    "contentMap": "CONTENT-MAP.md",
+    "assetMap": "ASSET-MAP.md",
+    "components": "COMPONENTS.md",
+    "brand": "src/content/brand.json",
+    "navigation": "src/content/navigation.json",
+    "business": "src/content/business.json",
+    "data": "src/content/data/contacts.json",
+    "dataSourceGuide": "src/content/DATA-SOURCE.md"
+  },
+  "customizationEntries": {
+    "brand": "src/content/brand.json + public/ + ASSET-CREDITS.json",
+    "theme": "src/styles/tokens.css",
+    "language": "src/content/config.json + src/content/locales/",
+    "navigation": "src/content/navigation.json",
+    "mockData": "src/content/data/",
+    "pages": "src/pages/registry.json + src/pages/",
+    "backend": "src/content/DATA-SOURCE.md (demo adapter -> real API/DB)"
+  },
+  "designReference": "https://ui.shadcn.com/docs",
+  "specification": "https://github.com/InYourWork/websites"
+}

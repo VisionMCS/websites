@@ -1,84 +1,75 @@
-# Website Templates
+# Northwind CRM — Admin Foundation Template
 
-Reusable website source templates for developers and coding agents. Each template is independently installable, editable and buildable into static files.
+A trilingual **CRM admin console** template built on a reusable **Admin Foundation**.
+It ships as a fully static, independently hostable site produced with **SSG (static
+site generation)** — React is used only to add interactivity, never for routing.
 
-## Branches
+一个可独立托管的三语 **CRM 管理控制台**模板,构建在可复用的**管理后台基座**之上,
+通过 **SSG(静态生成)**产出纯静态站点 —— React 仅负责交互,不参与路由。
 
-`main` contains only this repository guide. Each `templates/<name>` branch contains one complete template. Do not merge template source into main or combine unrelated templates in one branch.
+## Stack
 
-| Branch | Template |
+- React 19.2 · TypeScript · Vite 8 · pnpm@11.2.2
+- Tailwind CSS v4 (bridged to hand-authored design tokens) + shadcn/ui + Radix UI
+- TanStack Table · Recharts · React Hook Form + Zod · lucide-react
+- No router library — every page is a real pre-rendered HTML file.
+
+## Getting started 快速开始
+
+```bash
+pnpm install            # or: pnpm install --frozen-lockfile
+pnpm dev                # local dev server (127.0.0.1)
+pnpm build              # typecheck + client build + SSG + page generation + tests
+pnpm test               # content / data / logic / template unit tests (node --test)
+pnpm typecheck          # tsc --noEmit
+pnpm format:check       # prettier
+```
+
+`pnpm build` runs `tsc --noEmit && vite build && vite build --ssr src/render.tsx
+--outDir .ssg && node scripts/generate.mjs && pnpm test:pages`. The generated
+`dist/` contains one `index.html` per page **per language**, addressable by deep
+link and refreshable without any SPA fallback.
+
+## Editing map — single entry points 修改入口一览
+
+| What you want to change 想改什么 | Where 位置 |
 | --- | --- |
-| [templates/company](https://github.com/InYourWork/websites/tree/templates/company) | Company website: home, project collection and detail pages |
+| Brand name, logo, copyright 品牌/Logo/版权 | `src/content/brand.json` + `public/` + `ASSET-CREDITS.json` |
+| Colours, radius, typography (theme) 主题/主色/字号 | `src/styles/tokens.css` (single authored source) |
+| Enabled languages, default locale 语言/默认语言 | `src/content/config.json` (the default locale owns the empty prefix; swap `prefix` values when you change it) |
+| Any UI text, enum labels, page copy 界面文案/枚举标签 | `src/content/locales/{en-US,zh-CN,ko-KR}.json` |
+| Sidebar / navigation tree 导航增删 | `src/content/navigation.json` |
+| Page size, currency, status→tone, enums 分页/币种/状态色 | `src/content/business.json` |
+| Mock records (contacts/leads/deals/activities) 演示数据 | `src/content/data/*.json` |
+| Connect a real database / API 接入真实后端或数据库 | `src/content/DATA-SOURCE.md` (action→request, entity→table map) |
+| Pages & routes (add/remove a page) 页面/路由 | `src/pages/registry.json` + `src/pages/*.tsx` + `src/pages/components.ts` |
 
-To begin, check out a template branch and read its README and AGENTS.md. To create a related template, branch from an existing template and replace its identity, content, design and metadata deliberately. Keep main independent.
+You can switch the default language, change the brand, recolour the whole app,
+add a navigation item, add a table column or add a mock record **without rewriting
+any page component** — see `AGENTS.md` and `COMPONENTS.md`.
 
-```sh
-git clone --branch templates/company https://github.com/InYourWork/websites.git
-cd websites
-pnpm install --frozen-lockfile
-pnpm dev
-```
+## Component layers 组件分层
 
-## Basic structure
+- `src/components/ui/` — vendored shadcn primitives, zero business meaning.
+- `src/components/admin/` — language-agnostic, business-agnostic Foundation pieces
+  (layout, table, filter, status badge, chart card, toaster…).
+- `src/components/crm/` — CRM business components (tables, pipeline stage groups,
+  deal create/edit dialog, deal detail dialog, detail panels, charts). Business logic
+  never leaks into the lower layers.
 
-Use React and TypeScript with a static build. Versions, dependencies and commands belong in package.json and the generated pnpm-lock.yaml. Organize by responsibility; the example below describes the shared baseline, not an instruction to create empty files.
+## Important limitations 重要边界
 
-```text
-README.md                 Usage and editing map
-AGENTS.md                 Template authoring rules
-DESIGN.md                 Visual guidelines
-template.json             Template identity and capabilities
-LICENSE                   Code license
-ASSET-CREDITS.json         Asset sources and licenses
-package.json
-pnpm-lock.yaml
-src/
-  content/                Typed content and configuration
-    locales/              Translated dictionaries
-  pages/                  Pages and central registration
-  sections/               Reusable content sections
-  components/             Shared UI components
-  styles/                 Design tokens and responsive styles
-scripts/                  Static generation and validation
-public/                   Local assets
-tests/                    Behavioral and output checks
-```
-
-## Authoring requirements
-
-- Keep templates independent of the host platform. Do not embed credentials, platform APIs, upload workflows, cloud scheduling or deployment procedures. Declare any required backend capability explicitly; never simulate successful business operations.
-
-- Generate complete HTML for home, collection and content pages as appropriate to the template. Use React for browser interactions without requiring runtime SSR or SPA fallback. Support directory index.html and relative links/assets under a deployment subpath.
-
-- Provide multilingual content by default. English is the initial default and uses root paths; other languages use configured prefixes, such as /zh/. Allow the default language to change through configuration. Preserve the current page when switching languages; do not duplicate default-language paths.
-
-- Define content types independently of example translations. Separate shared business configuration from localized copy. Centralize page registration so routes, generation and navigation remain consistent when pages change.
-
-- Keep page titles, descriptions, headings, links and image descriptions meaningful and localized. Document domain-dependent SEO configuration still required for a real deployment; do not invent a production domain.
-
-- Store assets locally and record their provenance and licenses. Label demonstration content; do not invent client endorsements, certifications, performance claims or working contact details.
-
-- Use design tokens and responsive layouts. Preserve native controls' accessibility and visible focus. Provide clear states for menus, filters and unconfigured features.
-
-- Write documentation and explanatory comments in English followed by Chinese. Keep code identifiers, protocol fields and commands in English. Format code for readable, focused diffs.
-
-- Keep rules in AGENTS.md, usage and modification instructions in README, and visual guidance in DESIGN.md. Do not duplicate implementation facts across documents. Describe concrete editing entry points for content, languages, branding and new pages.
-
-- Exclude node_modules, dist, intermediate build output, credentials, local environment files and temporary validation artifacts from source commits. Keep a real pnpm lockfile and a license for reusable code.
-
-## Verification
-
-Each template should expose formatting, tests, type checking and build commands. At minimum, run the following before delivering changes:
-
-```sh
-pnpm format:check
-pnpm test
-pnpm typecheck
-pnpm build
-```
-
-Validate generated pages, assets, internal links, anchor targets and language counterparts. Derive checks from configuration and content rather than fixed page counts, sample brands or language pairs.
-
-Exercise common editing scenarios: change the default language, retain a single language, configure contact information, replace branding, add collection items and register a page. The company template provides pnpm test:edits for isolated build verification of these changes.
-
-Verify desktop and mobile layouts and actual browser interactions separately. Build or static-check success does not establish visual correctness or working hydration. Report any verification that could not be completed.
+- **No backend.** Contacts/leads/deals/activities live in `src/content/data` and
+  are held in a **session-scoped demo adapter** (React Context + reducer). Creating
+  or editing a deal, toggling an activity, or changing status updates the in-memory
+  view only; **a refresh resets everything**. Nothing is sent, saved or persisted,
+  and the UI never claims a successful submission.
+- 本页面无后端。CRUD 为会话内演示适配器,刷新即重置;绝不伪造提交成功或持久化。
+- **Backend plug-in point 后端接入位置**: `src/content/DATA-SOURCE.md` maps every
+  reducer action to a request and lists the entity→table schema plus the required
+  loading / empty / error states. 该文档给出 action→接口映射、实体表结构与必备状态。
+- **Deal details stay in-session 交易详情不落静态路由**: the deals and pipeline tables
+  open a deal detail **dialog** instead of a pre-rendered `/deals/{id}/` route, because
+  26 deals × 3 languages would exceed the static file budget; contacts keep a real
+  pre-rendered detail route (`/contacts/{id}/`). 交易详情用弹窗以符合静态文件数上限。
+- All data is fictional demonstration content for a sample "Northwind CRM".

@@ -1,0 +1,482 @@
+[
+  {
+    "id": "a01",
+    "type": "call",
+    "subject": "Discovery call",
+    "contactId": "c01",
+    "dealId": "d01",
+    "owner": "u1",
+    "timestamp": "2025-01-01",
+    "done": false
+  },
+  {
+    "id": "a02",
+    "type": "email",
+    "subject": "Re: onboarding timeline",
+    "contactId": "c02",
+    "dealId": null,
+    "owner": "u2",
+    "timestamp": "2025-02-02",
+    "done": true
+  },
+  {
+    "id": "a03",
+    "type": "meeting",
+    "subject": "Contract review",
+    "contactId": "c03",
+    "dealId": "d03",
+    "owner": "u3",
+    "timestamp": "2025-03-03",
+    "done": true
+  },
+  {
+    "id": "a04",
+    "type": "task",
+    "subject": "Prepare quote",
+    "contactId": "c04",
+    "dealId": null,
+    "owner": "u4",
+    "timestamp": "2025-04-04",
+    "done": false
+  },
+  {
+    "id": "a05",
+    "type": "note",
+    "subject": "Interested in enterprise tier",
+    "contactId": "c05",
+    "dealId": "d05",
+    "owner": "u1",
+    "timestamp": "2025-05-05",
+    "done": true
+  },
+  {
+    "id": "a06",
+    "type": "call",
+    "subject": "Pricing discussion",
+    "contactId": "c06",
+    "dealId": null,
+    "owner": "u2",
+    "timestamp": "2025-06-06",
+    "done": true
+  },
+  {
+    "id": "a07",
+    "type": "email",
+    "subject": "Sent proposal",
+    "contactId": "c07",
+    "dealId": "d07",
+    "owner": "u3",
+    "timestamp": "2025-07-07",
+    "done": false
+  },
+  {
+    "id": "a08",
+    "type": "meeting",
+    "subject": "QBR",
+    "contactId": "c08",
+    "dealId": null,
+    "owner": "u4",
+    "timestamp": "2025-08-08",
+    "done": true
+  },
+  {
+    "id": "a09",
+    "type": "task",
+    "subject": "Update CRM notes",
+    "contactId": "c09",
+    "dealId": "d09",
+    "owner": "u1",
+    "timestamp": "2025-09-09",
+    "done": true
+  },
+  {
+    "id": "a10",
+    "type": "note",
+    "subject": "Left voicemail",
+    "contactId": "c10",
+    "dealId": null,
+    "owner": "u2",
+    "timestamp": "2025-01-10",
+    "done": false
+  },
+  {
+    "id": "a11",
+    "type": "call",
+    "subject": "Follow-up call",
+    "contactId": "c11",
+    "dealId": "d11",
+    "owner": "u3",
+    "timestamp": "2025-02-11",
+    "done": true
+  },
+  {
+    "id": "a12",
+    "type": "email",
+    "subject": "Welcome sequence",
+    "contactId": "c12",
+    "dealId": null,
+    "owner": "u4",
+    "timestamp": "2025-03-12",
+    "done": true
+  },
+  {
+    "id": "a13",
+    "type": "meeting",
+    "subject": "Product demo",
+    "contactId": "c13",
+    "dealId": "d13",
+    "owner": "u1",
+    "timestamp": "2025-04-13",
+    "done": false
+  },
+  {
+    "id": "a14",
+    "type": "task",
+    "subject": "Schedule follow-up",
+    "contactId": "c14",
+    "dealId": null,
+    "owner": "u2",
+    "timestamp": "2025-05-14",
+    "done": true
+  },
+  {
+    "id": "a15",
+    "type": "note",
+    "subject": "Budget approved internally",
+    "contactId": "c15",
+    "dealId": "d15",
+    "owner": "u3",
+    "timestamp": "2025-06-15",
+    "done": true
+  },
+  {
+    "id": "a16",
+    "type": "call",
+    "subject": "Discovery call",
+    "contactId": "c16",
+    "dealId": null,
+    "owner": "u4",
+    "timestamp": "2025-07-16",
+    "done": false
+  },
+  {
+    "id": "a17",
+    "type": "email",
+    "subject": "Re: onboarding timeline",
+    "contactId": "c17",
+    "dealId": "d17",
+    "owner": "u1",
+    "timestamp": "2025-08-17",
+    "done": true
+  },
+  {
+    "id": "a18",
+    "type": "meeting",
+    "subject": "Contract review",
+    "contactId": "c18",
+    "dealId": null,
+    "owner": "u2",
+    "timestamp": "2025-09-18",
+    "done": true
+  },
+  {
+    "id": "a19",
+    "type": "task",
+    "subject": "Prepare quote",
+    "contactId": "c19",
+    "dealId": "d19",
+    "owner": "u3",
+    "timestamp": "2025-01-19",
+    "done": false
+  },
+  {
+    "id": "a20",
+    "type": "note",
+    "subject": "Interested in enterprise tier",
+    "contactId": "c20",
+    "dealId": null,
+    "owner": "u4",
+    "timestamp": "2025-02-20",
+    "done": true
+  },
+  {
+    "id": "a21",
+    "type": "call",
+    "subject": "Pricing discussion",
+    "contactId": "c01",
+    "dealId": "d21",
+    "owner": "u1",
+    "timestamp": "2025-03-21",
+    "done": true
+  },
+  {
+    "id": "a22",
+    "type": "email",
+    "subject": "Sent proposal",
+    "contactId": "c02",
+    "dealId": null,
+    "owner": "u2",
+    "timestamp": "2025-04-22",
+    "done": false
+  },
+  {
+    "id": "a23",
+    "type": "meeting",
+    "subject": "QBR",
+    "contactId": "c03",
+    "dealId": "d23",
+    "owner": "u3",
+    "timestamp": "2025-05-23",
+    "done": true
+  },
+  {
+    "id": "a24",
+    "type": "task",
+    "subject": "Update CRM notes",
+    "contactId": "c04",
+    "dealId": null,
+    "owner": "u4",
+    "timestamp": "2025-06-24",
+    "done": true
+  },
+  {
+    "id": "a25",
+    "type": "note",
+    "subject": "Left voicemail",
+    "contactId": "c05",
+    "dealId": "d25",
+    "owner": "u1",
+    "timestamp": "2025-07-25",
+    "done": false
+  },
+  {
+    "id": "a26",
+    "type": "call",
+    "subject": "Follow-up call",
+    "contactId": "c06",
+    "dealId": null,
+    "owner": "u2",
+    "timestamp": "2025-08-26",
+    "done": true
+  },
+  {
+    "id": "a27",
+    "type": "email",
+    "subject": "Welcome sequence",
+    "contactId": "c07",
+    "dealId": "d01",
+    "owner": "u3",
+    "timestamp": "2025-09-27",
+    "done": true
+  },
+  {
+    "id": "a28",
+    "type": "meeting",
+    "subject": "Product demo",
+    "contactId": "c08",
+    "dealId": null,
+    "owner": "u4",
+    "timestamp": "2025-01-01",
+    "done": false
+  },
+  {
+    "id": "a29",
+    "type": "task",
+    "subject": "Schedule follow-up",
+    "contactId": "c09",
+    "dealId": "d03",
+    "owner": "u1",
+    "timestamp": "2025-02-02",
+    "done": true
+  },
+  {
+    "id": "a30",
+    "type": "note",
+    "subject": "Budget approved internally",
+    "contactId": "c10",
+    "dealId": null,
+    "owner": "u2",
+    "timestamp": "2025-03-03",
+    "done": true
+  },
+  {
+    "id": "a31",
+    "type": "call",
+    "subject": "Discovery call",
+    "contactId": "c11",
+    "dealId": "d05",
+    "owner": "u3",
+    "timestamp": "2025-04-04",
+    "done": false
+  },
+  {
+    "id": "a32",
+    "type": "email",
+    "subject": "Re: onboarding timeline",
+    "contactId": "c12",
+    "dealId": null,
+    "owner": "u4",
+    "timestamp": "2025-05-05",
+    "done": true
+  },
+  {
+    "id": "a33",
+    "type": "meeting",
+    "subject": "Contract review",
+    "contactId": "c13",
+    "dealId": "d07",
+    "owner": "u1",
+    "timestamp": "2025-06-06",
+    "done": true
+  },
+  {
+    "id": "a34",
+    "type": "task",
+    "subject": "Prepare quote",
+    "contactId": "c14",
+    "dealId": null,
+    "owner": "u2",
+    "timestamp": "2025-07-07",
+    "done": false
+  },
+  {
+    "id": "a35",
+    "type": "note",
+    "subject": "Interested in enterprise tier",
+    "contactId": "c15",
+    "dealId": "d09",
+    "owner": "u3",
+    "timestamp": "2025-08-08",
+    "done": true
+  },
+  {
+    "id": "a36",
+    "type": "call",
+    "subject": "Pricing discussion",
+    "contactId": "c16",
+    "dealId": null,
+    "owner": "u4",
+    "timestamp": "2025-09-09",
+    "done": true
+  },
+  {
+    "id": "a37",
+    "type": "email",
+    "subject": "Sent proposal",
+    "contactId": "c17",
+    "dealId": "d11",
+    "owner": "u1",
+    "timestamp": "2025-01-10",
+    "done": false
+  },
+  {
+    "id": "a38",
+    "type": "meeting",
+    "subject": "QBR",
+    "contactId": "c18",
+    "dealId": null,
+    "owner": "u2",
+    "timestamp": "2025-02-11",
+    "done": true
+  },
+  {
+    "id": "a39",
+    "type": "task",
+    "subject": "Update CRM notes",
+    "contactId": "c19",
+    "dealId": "d13",
+    "owner": "u3",
+    "timestamp": "2025-03-12",
+    "done": true
+  },
+  {
+    "id": "a40",
+    "type": "note",
+    "subject": "Left voicemail",
+    "contactId": "c20",
+    "dealId": null,
+    "owner": "u4",
+    "timestamp": "2025-04-13",
+    "done": false
+  },
+  {
+    "id": "a41",
+    "type": "call",
+    "subject": "Follow-up call",
+    "contactId": "c01",
+    "dealId": "d15",
+    "owner": "u1",
+    "timestamp": "2025-05-14",
+    "done": true
+  },
+  {
+    "id": "a42",
+    "type": "email",
+    "subject": "Welcome sequence",
+    "contactId": "c02",
+    "dealId": null,
+    "owner": "u2",
+    "timestamp": "2025-06-15",
+    "done": true
+  },
+  {
+    "id": "a43",
+    "type": "meeting",
+    "subject": "Product demo",
+    "contactId": "c03",
+    "dealId": "d17",
+    "owner": "u3",
+    "timestamp": "2025-07-16",
+    "done": false
+  },
+  {
+    "id": "a44",
+    "type": "task",
+    "subject": "Schedule follow-up",
+    "contactId": "c04",
+    "dealId": null,
+    "owner": "u4",
+    "timestamp": "2025-08-17",
+    "done": true
+  },
+  {
+    "id": "a45",
+    "type": "note",
+    "subject": "Budget approved internally",
+    "contactId": "c05",
+    "dealId": "d19",
+    "owner": "u1",
+    "timestamp": "2025-09-18",
+    "done": true
+  },
+  {
+    "id": "a46",
+    "type": "call",
+    "subject": "Discovery call",
+    "contactId": "c06",
+    "dealId": null,
+    "owner": "u2",
+    "timestamp": "2025-01-19",
+    "done": false
+  },
+  {
+    "id": "a47",
+    "type": "email",
+    "subject": "Re: onboarding timeline",
+    "contactId": "c07",
+    "dealId": "d21",
+    "owner": "u3",
+    "timestamp": "2025-02-20",
+    "done": true
+  },
+  {
+    "id": "a48",
+    "type": "meeting",
+    "subject": "Contract review",
+    "contactId": "c08",
+    "dealId": null,
+    "owner": "u4",
+    "timestamp": "2025-03-21",
+    "done": true
+  }
+]
